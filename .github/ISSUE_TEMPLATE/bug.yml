@@ -1,0 +1,31 @@
+name: Ошибка в игре / Bug report
+description: Игра зависла, вылетела или ведёт себя не так / The game hung, crashed or misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что случилось / What happened
+      description: Что вы делали и что увидели / What you did and what you saw
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Система / System
+      options: [Android, Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Устройство / Device
+      description: Модель телефона или видеокарта / Phone model or graphics card
+  - type: input
+    id: version
+    attributes:
+      label: Версия / Version
+  - type: textarea
+    id: media
+    attributes:
+      label: Снимок или видео / Screenshot or video

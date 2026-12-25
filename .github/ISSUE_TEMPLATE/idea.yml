@@ -1,0 +1,10 @@
+name: Идея или отзыв / Idea or feedback
+description: Чего не хватает, что скучно или непонятно / What is missing, dull or unclear
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Текст / Text
+    validations:
+      required: true

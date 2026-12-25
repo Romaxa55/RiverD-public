@@ -1,0 +1,66 @@
+:root {
+  --plum: #2b141e; --plum-soft: #46242f; --cream: #fff0cd;
+  --sun: #ffc454; --coral: #f06e3a; --lagoon: #14676b;
+  --side: clamp(1.25rem, 6vw, 6rem);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--plum); color: var(--cream); font: 400 1.125rem/1.6 Onest, sans-serif; }
+img { display: block; width: 100%; height: auto; }
+h1, h2 { font: 400 clamp(1.9rem, 4.6vw, 3.6rem)/1.12 "Dela Gothic One", sans-serif; margin: 0 0 1.25rem; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 .4rem; }
+p { margin: 0 0 1rem; max-width: 62ch; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.band { padding: clamp(3rem, 7vw, 6rem) var(--side); }
+.stripes { height: 30px; background: linear-gradient(var(--sun) 0 10px, var(--coral) 10px 20px, #269696 20px 30px); }
+.lang { position: absolute; top: 1rem; right: var(--side); padding: .35rem .8rem; background: var(--plum); color: var(--cream); font-weight: 600; text-decoration: none; }
+
+.start { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem 4rem; align-items: end; }
+.start p { margin: 0; }
+.get { justify-self: end; text-align: right; }
+.button { display: inline-block; padding: 1rem 1.6rem; background: var(--sun); color: var(--plum); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.button:hover { background: var(--cream); }
+.get small { display: block; margin-top: .6rem; }
+
+.play { background: var(--sun); color: var(--plum); }
+.pair { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.play h2 { margin-bottom: 2.5rem; }
+.pair h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.2; margin-bottom: .7rem; }
+.pair + .pair { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.pair:nth-of-type(even) { grid-template-columns: 5fr 7fr; }
+.pair:nth-of-type(even) img { order: 2; }
+.pair p:last-child { margin: 0; }
+
+.online { background: var(--lagoon); }
+.online ol { margin: 2rem 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.online li { counter-increment: s; }
+.online li::before { content: counter(s); display: block; font: 400 3.2rem/1 "Dela Gothic One", sans-serif; color: var(--sun); margin-bottom: .6rem; }
+.modes { margin-top: 2.5rem; }
+
+.files { background: var(--cream); color: var(--plum); }
+.files ul { list-style: none; margin: 2rem 0; padding: 0; }
+.files li { display: grid; grid-template-columns: 11rem 1fr auto; gap: .5rem 2rem; align-items: center; padding: 1.2rem 0; border-top: 3px solid var(--plum); }
+.files li p { margin: 0; }
+.files .button { background: var(--plum); color: var(--cream); font-size: 1.05rem; min-width: 12rem; text-align: center; }
+.files .button:hover { background: var(--plum-soft); }
+.files .mine .button { background: var(--coral); color: var(--plum); }
+
+.keys table { border-collapse: collapse; width: 100%; max-width: 52rem; }
+.keys th, .keys td { text-align: left; padding: .6rem 1.5rem .6rem 0; border-bottom: 1px solid var(--plum-soft); vertical-align: top; }
+.keys td:first-child { font-weight: 600; }
+
+footer { padding: 2.5rem var(--side) 3rem; background: var(--plum-soft); font-size: 1rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-bottom: 1rem; }
+.text { max-width: 46rem; }
+.text h2 { font: 700 1.35rem/1.3 Onest, sans-serif; margin: 2rem 0 .5rem; }
+
+@media (max-width: 760px) {
+  .start, .pair, .pair:nth-of-type(even), .online ol { grid-template-columns: 1fr; }
+  .get { justify-self: start; text-align: left; }
+  .pair:nth-of-type(even) img { order: 0; }
+  .files li { grid-template-columns: 1fr; }
+  .stripes { height: 18px; background: linear-gradient(var(--sun) 0 6px, var(--coral) 6px 12px, #269696 12px 18px); }
+  .lang { position: static; display: block; width: max-content; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

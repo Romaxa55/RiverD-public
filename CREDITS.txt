@@ -1,0 +1,79 @@
+RiverD
+
+Built with the Godot Engine (godotengine.org), MIT licence, (c) Juan Linietsky, Ariel Manzur and the Godot
+contributors.
+
+Map data (c) OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright). Building footprints: Miami-Dade
+County Open Data.
+
+
+CC BY 4.0
+
+  American Muscle car by massive-graphisme (greg-l) - https://sketchfab.com/3d-models/american-muscle-car-35d0e4c2310344f88823d7dbf955af26
+  FREE 1950s American Taxi (based on Checker) by Libau Media (robinmikart) - https://sketchfab.com/3d-models/free-1950s-american-taxi-based-on-checker-d1b10defaed94a1094419e84ca9b0bf1
+  Oldsmobile Cutlass Supreme Sedan '71 by Barbo (barbo-autos) - https://sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab
+  FREE 1950s American Bus (Based on GMC) by Libau Media - https://sketchfab.com/3d-models/free-1950s-american-bus-based-on-gmc-1d25256110b3457cb6b611e28e22674b
+  Generic 70s Police Cruiser (+ Civillian Sedan) by TapeREC (taperec) - https://sketchfab.com/3d-models/generic-70s-police-cruiser-civillian-sedan-b16585738a284cafbb3c209766408b3a
+  Shvan '92 Ambulance - Low Poly model by Daniel Zhabotinsky - https://sketchfab.com/3d-models/shvan-92-ambulance-low-poly-model-2856dd3c61f940909dced9a5c0379484
+  kelapa ijo (green coconut) by RWA - https://sketchfab.com/3d-models/kelapa-ijo-green-coconut-30eeeda617d84e939af46ecac2c63175
+  Realistic Palm Tree 2 Free by Next Spring - https://sketchfab.com/3d-models/realistic-palm-tree-2-free-d05c8ffb6ec64a7184c4b673e21f7224
+  Realistic HD Butterfly palm (6/62) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-butterfly-palm-662-25ad87ca263c45e99739175acfb225ec
+  Realistic HD Common fig tree (24/30) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-common-fig-tree-2430-0b483d26bea04f89bd5878cadd462165
+  Realistic HD Common fig tree (25/30) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-common-fig-tree-2530-5bd03ddbf53e4c26b1c26b66c5f7285e
+  Realistic HD Frangipani tree (1/50) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-frangipani-tree-150-fce556a6365f40e6811f8f0246587340
+  Shrub tiles pack (3 vars, seamless) by LOLIPOP - https://sketchfab.com/3d-models/shrub-tiles-pack-3-vars-seamless-ce2fce219f634f328abc6280b2409613
+  Realistic HD Chinese hibiscus (6/20) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-chinese-hibiscus-620-805e6e8c0dad4860970a1588827a8c5a
+  Realistic HD Chinese hibiscus (11/20) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-chinese-hibiscus-1120-4a0a7b3480974f70b659569cfc6614b3
+  Realistic HD Chinese hibiscus (3/20) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-chinese-hibiscus-320-3663b72fa2274598930e5c902eed6893
+  Realistic HD Chinese jungle geranium (1/10) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-chinese-jungle-geranium-110-c3e52b42f2104991bc5f972cfab9c7ee
+  Realistic HD Chinese jungle geranium (6/10) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-chinese-jungle-geranium-610-38916dda0334496c98b3aa19772fb3c7
+  Realistic HD Hong Kong orchid tree (26/40) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-hong-kong-orchid-tree-2640-aeab03468429451187a679863dd0ff38
+  Realistic HD Hong Kong orchid tree (36/40) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-hong-kong-orchid-tree-3640-38d4e7b0be5f42059179b7c6dcd461aa
+  Realistic HD Japanese sago palm (21/40) by PlantCatalog - https://sketchfab.com/3d-models/realistic-hd-japanese-sago-palm-2140-cd2160f544654d5fa73c8b176c3f2d6b
+  Grass pack (lowpoly, game-ready) by LOLIPOP - https://sketchfab.com/3d-models/grass-pack-lowpoly-game-ready-422f42f618d342c6958b02613dc57403
+
+CC0 1.0 (public domain)
+
+  sky_day.hdr - https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+  Animated Human by Quaternius (https://quaternius.com, OpenGameArt "Animated Human Low Poly"). - https://quaternius.com
+  Textures from ambientCG (ambientcg.com): Asphalt031, Concrete042A, Grass004, Gravel023, Ground080, PavingStones128, Plaster001, Wood062
+
+CMU Graphics Lab Motion Capture Database (free for all uses)
+
+  Getting-up motion: the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), subject 140; the database was created with funding from NSF EIA-0196217
+
+MIT
+
+  gestures_m / gestures_f - the skeleton of Microsoft Rocketbox avatars male_adult_01, female_adult_01 (github.com/microso
+  People: 13 Microsoft Rocketbox avatars and their animations (github.com/microsoft/Microsoft-Rocketbox), (c) Microsoft Corporation
+  sitting_m / sitting_f - the skeleton of Microsoft Rocketbox avatars male_adult_01, female_adult_01 (github.com/microsoft
+  street_m / street_f - the skeleton of Microsoft Rocketbox avatars male_adult_01, female_adult_01 (github.com/microsoft/M
+
+SIL OFL 1.1
+
+  Road-closed barricade boards drawn by tools/make_barricade.py for this project (the 1971 MUTCD's - https://github.com/googlefonts/OswaldFont
+  Shop and hotel signs drawn by tools/make_signs.py for this project; the names are made up. - https://github.com/impallari/The-Lobster-Font
+  Road sign plates drawn by tools/make_street_signs.py for this project (the 1971 MUTCD's R1-1, R2-1, - https://github.com/googlefonts/OswaldFont
+
+Sonniss GDC Game Audio Bundle licence (royalty-free)
+
+  Sound effects from the Sonniss GDC Game Audio Bundles (sonniss.com/gameaudiogdc): the libraries and their authors are listed in game/audio/sfx/*/SOURCES.txt
+
+
+The MIT licence (Godot Engine; Microsoft Rocketbox):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Site fonts (docs/fonts): Dela Gothic One, Onest - SIL Open Font License 1.1.
