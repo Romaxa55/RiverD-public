@@ -38,9 +38,11 @@
 
 Кадры из игры. Обложка сверху — рисунок нейросети по одному из них.
 
-![Улица](docs/img/street.webp)
-![Ocean Drive](docs/img/ocean-drive.webp)
-![Перекрёсток](docs/img/corner.webp)
+![Ocean Drive с высоты](docs/img/drive.webp)
+![Пляж](docs/img/beach.webp)
+![Парк с пальмами у океана](docs/img/park.webp)
+![Улица с прохожими](docs/img/streets.webp)
+![Перекрёсток и патруль](docs/img/corner.webp)
 
 ## Авторы и лицензии
 
