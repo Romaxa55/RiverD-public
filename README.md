@@ -1,3 +1,5 @@
+<p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
+
 [![RiverD](docs/img/cover.jpg)](https://riverd.pages.dev)
 
 # <img src="docs/img/icon.png" width="56" align="center" alt=""> RiverD
@@ -49,5 +51,3 @@
 ---
 
 Здесь лежат сборки игры и сайт (`docs/`, страницы собирает `python3 -I tools/build.py`). Кода игры здесь нет.
-
-**In English.** RiverD is a free open-city driving game set in 1970s Miami Beach: traffic, police chases, crowds, crumpling cars, online rooms by code. Get it from [Releases](../../releases/latest). The interface is in Russian for now, English is on the way. [English page](https://riverd.pages.dev/en/).
