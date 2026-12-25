@@ -14,11 +14,11 @@ ASSETS = {o: f"RiverD-{o}.{'apk' if o == 'android' else 'zip'}" for o in FILES}
 RU = {
     "lang": "ru", "path": "/", "other": ("en/", "en", "English"), "up": "",
     "title": "RiverD — свободная езда по Майами-Бич 70-х",
-    "about": "Бесплатная игра: свободная езда по Майами-Бич 70-х, погони и игра по сети. Android, Windows, macOS и Linux.",
+    "about": "Свободная езда по Майами-Бич 70-х, погони и игра по сети. Android, Windows, macOS и Linux.",
     "cover": "Оранжевый маслкар уходит от двух полицейских машин по Ocean Drive. Рисунок по кадру из игры.",
     "h1": "Майами-Бич, семидесятые. Ключ в зажигании.",
     "lead": "Езжай куда хочешь: ни миссий, ни таймера, ни финиша. Одному или компанией до восьми человек по сети.",
-    "main": "Скачать", "get": "Скачать для", "free": "Бесплатно, без рекламы и покупок.", "version": "Версия",
+    "main": "Скачать", "get": "Скачать для", "version": "Версия",
     "play": "Что происходит в городе",
     "pairs": [
         ("police", "Патруль едет на вызов с мигалкой", "Полиция помнит, что ты сделал",
@@ -50,7 +50,7 @@ RU = {
     "foot": [(REPO + "/issues", "Сообщить об ошибке"), (REPO + "/releases", "Все версии"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
-        ("Что игра не делает", "Не просит аккаунт, не показывает рекламу, не собирает статистику и не читает контакты, фото и место."),
+        ("Что игра не делает", "Не просит аккаунт, не собирает статистику и не читает контакты, фото и место."),
         ("Что хранится на устройстве", "Настройки, имя для игры по сети, готовый город и журнал работы игры. Они удаляются вместе с данными игры."),
         ("Что уходит в сеть", "Только когда ты играешь по сети. Через сервер комнат проходят имя, которое ты ввёл, и ход игры: где машины и что с ними. Серверу виден твой IP-адрес, без него соединение невозможно."),
         ("Что остаётся на сервере", "Служебный журнал: когда создана комната, кто вошёл и вышел (имя и IP-адрес), отказы. Он нужен, чтобы чинить связь."),
@@ -60,12 +60,12 @@ RU = {
 }
 EN = {
     "lang": "en", "path": "/en/", "other": ("../", "ru", "Русский"), "up": "../",
-    "title": "RiverD: free driving in 1970s Miami Beach",
-    "about": "A free game: open driving in 1970s Miami Beach, police chases and online play. Android, Windows, macOS and Linux.",
+    "title": "RiverD: open driving in 1970s Miami Beach",
+    "about": "Open driving in 1970s Miami Beach, police chases and online play. Android, Windows, macOS and Linux.",
     "cover": "An orange muscle car outruns two police cars on Ocean Drive. Painted from a frame of the game.",
     "h1": "Miami Beach, the seventies. The key is in the ignition.",
     "lead": "Drive wherever you like: no missions, no timer, no finish line. Alone, or with up to eight people online.",
-    "main": "Download", "get": "Download for", "free": "Free, no ads, nothing to buy.", "version": "Version",
+    "main": "Download", "get": "Download for", "version": "Version",
     "play": "What goes on in the city",
     "pairs": [
         ("police", "A patrol car on a call, lights on", "The police remember what you did",
@@ -97,7 +97,7 @@ EN = {
     "foot": [(REPO + "/issues", "Report a bug"), (REPO + "/releases", "All versions"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
-        ("What the game does not do", "It asks for no account, shows no ads, collects no statistics and does not read your contacts, photos or location."),
+        ("What the game does not do", "It asks for no account, collects no statistics and does not read your contacts, photos or location."),
         ("What is kept on your device", "Settings, your online name, the city once built, and the game's log. They go away with the game's data."),
         ("What is sent", "Only when you play online. The room server passes on the name you typed and the course of the game: where the cars are and what happens to them. The server sees your IP address; no connection is possible without it."),
         ("What stays on the server", "A service log: when a room was made, who joined and left (name and IP address), refusals. It is there to fix connection problems."),
@@ -182,7 +182,7 @@ def index(t: dict) -> str:
 <div class="cover">{picture(t, "cover", t["cover"], 'fetchpriority="high"')}<canvas width="1600" height="900" data-mask="{u}img/smoke.png" aria-hidden="true"></canvas></div>
 <div class="deck"><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
 <nav><ul>{menu}</ul></nav>
-<p class="free">{e(t['free'])} <span hidden>{t['version']} <a id="version" href="{REPO}/releases/latest"></a></span></p></div>
+<p class="version"><span hidden>{t['version']} <a id="version" href="{REPO}/releases/latest"></a></span></p></div>
 <div class="loading" aria-hidden="true"><span>{t['loading']}</span><b>0 %</b><i></i></div>
 </section>
 {screen("trailer", f"""<h2>{e(t['trailer'])}</h2>

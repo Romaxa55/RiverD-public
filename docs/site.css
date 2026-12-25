@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .deck li a { display: block; padding: .35rem 1rem; text-decoration: none; font: 400 1.85rem/1.15 Lobster, cursive; transition: transform .15s; }
 .deck li small { display: block; font: 400 1rem/1.35 Onest, sans-serif; }
 .deck li a.on { background: var(--sun); color: var(--plum); }
-.free { margin: 0; }
+.version { margin: 0; }
 .loading { display: none; }
 
 .places { list-style: none; margin: 0; padding: 0; }

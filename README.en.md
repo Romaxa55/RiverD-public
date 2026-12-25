@@ -4,7 +4,7 @@
 
 # <img src="docs/img/icon.png" width="56" align="center" alt=""> RiverD
 
-Open driving in 1970s Miami Beach: traffic, police chases, people on the streets, cars that crumple, burn and blow up. Alone or online with friends. Free.
+Open driving in 1970s Miami Beach: traffic, police chases, people on the streets, cars that crumple, burn and blow up. Alone or online with friends.
 
 **[Site](https://riverd.pages.dev/en/)** · **[Download the latest version](../../releases/latest)**
 
