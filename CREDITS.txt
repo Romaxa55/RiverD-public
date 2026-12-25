@@ -1,5 +1,7 @@
 RiverD
 
+Created by Roman Shamagin - github.com/Romaxa55
+
 Built with the Godot Engine (godotengine.org), MIT licence, (c) Juan Linietsky, Ariel Manzur and the Godot
 contributors.
 

@@ -46,6 +46,8 @@ Frames of the game. The cover at the top is painted by a neural network from one
 
 ## Authors and licences
 
+The game is created by [Roman Shamagin](https://github.com/Romaxa55).
+
 The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt); the same list is in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs.
 
 This is an early version. Found a bug? [Tell us](../../issues) and name your device.

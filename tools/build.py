@@ -46,6 +46,7 @@ RU = {
              ("online", "По сети", "До восьми машин в одном городе"), ("controls", "Управление", "Клавиатура, геймпад, телефон")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
+    "maker": "Создатель —",
     "foot": [(REPO + "/issues", "Сообщить об ошибке"), (REPO + "/releases", "Все версии"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
@@ -92,6 +93,7 @@ EN = {
              ("online", "Multiplayer", "Up to eight cars in one city"), ("controls", "Controls", "Keyboard, gamepad, phone")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
+    "maker": "Created by",
     "foot": [(REPO + "/issues", "Report a bug"), (REPO + "/releases", "All versions"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
@@ -137,7 +139,7 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "") -> str:
 {body}
 <footer>
 <nav>{''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['foot'])}</nav>
-<p>{e(t['small'])}</p>
+<p>{maker(t)}. {e(t['small'])}</p>
 </footer>
 {script}</body>
 </html>
@@ -148,6 +150,10 @@ def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: 
     p = f"{t['up']}img/{name}"
     return (f'<img src="{p}.webp" srcset="{p}-800.webp 800w, {p}.webp 1600w" sizes="{sizes}" '
             f'width="1600" height="900" alt="{e(alt)}" {extra}>')
+
+
+def maker(t: dict) -> str:
+    return f'{t["maker"]} <a href="https://github.com/Romaxa55" rel="author">Roman Shamagin</a>'
 
 
 def screen(name: str, body: str) -> str:
@@ -191,6 +197,7 @@ def index(t: dict) -> str:
 <button type="button" id="power" data-on="{on}" data-off="{off}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <div class="dial"><span id="song"></span><i></i></div>
 <button type="button" id="next" aria-label="{other}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l9 7-9 7zM15 5h4v14h-4z" fill="currentColor"/></svg></button>
+<p class="maker">{maker(t)}</p>
 <label><input type="checkbox" id="sounds" checked> {t['sounds']}</label></div>
 <div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>"""
     return shell(t, t["title"], body, "", f'<script src="{u}site.js"></script>\n')

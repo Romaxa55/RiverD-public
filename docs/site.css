@@ -22,6 +22,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .screen:focus { outline: none; }
 .lang { position: fixed; z-index: 5; top: calc((var(--row) - 2.4rem) / 2); right: var(--side); padding: 0 .8rem; line-height: 2.4rem; background: var(--plum); font-weight: 600; text-decoration: none; }
+/* Scrolled, the menu leaves the language behind. */
+.in-menu .lang { position: absolute; }
 .inside { padding: 2rem var(--side); }
 .button { display: inline-block; padding: .8rem 1.4rem; background: var(--plum); color: var(--cream); font-weight: 700; text-decoration: none; text-align: center; }
 .button:hover { background: var(--plum-soft); }
@@ -70,6 +72,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .dial i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
 .dial i::before { content: ""; position: absolute; top: 1.55rem; bottom: 0; width: 4px; background: #d2391d; }
 .radio label { margin-left: auto; display: flex; gap: .5rem; align-items: center; cursor: pointer; }
+.maker { display: none; margin: 0 0 0 auto; white-space: nowrap; }
 .radio input { accent-color: var(--sun); width: 1.15rem; height: 1.15rem; }
 
 footer { padding: 1.5rem var(--side) 2rem; background: var(--plum-soft); font-size: 1rem; }
@@ -146,6 +149,8 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
 /* A desktop or a tablet on its side: the whole window is the game's screen. */
 @media (min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 5/4) {
   :root { --row: 4rem; }
+  .maker { display: block; }
+  .maker + label { margin-left: 1.2rem; }
   .inside { padding-top: 1.2rem; padding-bottom: 1.2rem; }
   .files { margin: .8rem 0; }
   .files li { padding: .75rem 0; }
