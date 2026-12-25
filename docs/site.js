@@ -1,5 +1,5 @@
 // The site as a game: one screen at a time, a menu for the keys, a car radio. Without this script - a plain page.
-const REPO = 'Romaxa55/RiverD';
+const REPO = 'Romaxa55/RiverD-public';
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kept = (key, value) => {

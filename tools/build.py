@@ -5,8 +5,8 @@ import pathlib
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.pages.dev"
-REPO = "https://github.com/Romaxa55/RiverD"
-PAGES = "https://romaxa55.github.io/RiverD"
+REPO = "https://github.com/Romaxa55/RiverD-public"
+PAGES = "https://romaxa55.github.io/RiverD-public"
 FILES = ["android", "windows", "macos", "linux"]
 NAMES = {"android": "Android", "windows": "Windows", "macos": "macOS", "linux": "Linux"}
 ASSETS = {o: f"RiverD-{o}.{'apk' if o == 'android' else 'zip'}" for o in FILES}
