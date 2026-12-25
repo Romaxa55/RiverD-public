@@ -17,7 +17,7 @@ Open driving in 1970s Miami Beach: traffic, police chases, people on the streets
 
 The first start takes longer than usual: the game prepares the city and the graphics. There is no iPhone build here.
 
-The menus are in Russian for now; English is on the way.
+The game speaks English and Russian: it follows the system's language, and the settings change it.
 
 ## Playing online
 

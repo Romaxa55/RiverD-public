@@ -19,36 +19,45 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../site.css">
+<script>document.documentElement.className = "js"</script>
 </head>
 <body>
 <a class="lang" href="../" hreflang="ru" lang="ru">Русский</a>
+<header class="bar"><a class="home" href="#menu">RiverD</a><nav><a href="#trailer">Trailer</a><a href="#city">City</a><a href="#online">Multiplayer</a><a href="#controls">Controls</a><a href="#download">Download</a></nav><a class="back" href="#menu"><kbd>Esc</kbd> Menu</a></header>
 <main>
+<section class="screen" id="menu" tabindex="-1">
 <img src="../img/cover.webp" srcset="../img/cover-800.webp 800w, ../img/cover.webp 1600w" sizes="100vw" width="1600" height="900" alt="An orange muscle car outruns two police cars on Ocean Drive. Painted from a frame of the game." fetchpriority="high">
-<div class="stripes"></div>
-<section class="band start">
-<div><h1>Miami Beach, the seventies. The key is in the ignition.</h1><p>Drive wherever you like: no missions, no timer, no finish line. Alone, or with up to eight people online.</p></div>
-<div class="get"><a class="button" id="main-button" href="#files" data-get="Download for">Download</a>
-<small>Free, no ads, nothing to buy. <span hidden>Version <a id="version" href="https://github.com/Romaxa55/RiverD/releases/latest"></a></span></small></div>
+<div class="deck"><h1>Miami Beach, the seventies. The key is in the ignition.</h1><p>Drive wherever you like: no missions, no timer, no finish line. Alone, or with up to eight people online.</p>
+<nav><ul><li><a href="#download">Download<small>Android, Windows, macOS, Linux</small></a></li><li><a href="#trailer">Trailer<small>A police chase, all of it filmed in the game</small></a></li><li><a href="#city">City<small>Police, wrecks, people</small></a></li><li><a href="#online">Multiplayer<small>Up to eight cars in one city</small></a></li><li><a href="#controls">Controls<small>Keyboard, gamepad, phone</small></a></li></ul></nav>
+<p class="free">Free, no ads, nothing to buy. <span hidden>Version <a id="version" href="https://github.com/Romaxa55/RiverD/releases/latest"></a></span></p></div>
+<div class="loading" aria-hidden="true"><span>Building the city…</span><b>0 %</b><i></i></div>
 </section>
-<section class="band play"><h2>What goes on in the city</h2>
-<div class="pair"><img src="../img/police.webp" srcset="../img/police-800.webp 800w, ../img/police.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw" width="1600" height="900" alt="A patrol car on a call, lights on" loading="lazy"><div><h3>The police remember what you did</h3><p>The more you wreck, the more of them come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you.</p></div></div>
-<div class="pair"><img src="../img/hydrant.webp" srcset="../img/hydrant-800.webp 800w, ../img/hydrant.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw" width="1600" height="900" alt="Water shoots out of a broken hydrant" loading="lazy"><div><h3>The city breaks</h3><p>Cars crumple where they were hit, lose doors and hoods, burn and blow up. Poles and palms come down, hydrants burst.</p></div></div>
-<div class="pair"><img src="../img/ocean-drive.webp" srcset="../img/ocean-drive-800.webp 800w, ../img/ocean-drive.webp 1600w" sizes="(max-width: 760px) 100vw, 55vw" width="1600" height="900" alt="Ocean Drive: hotels, palms, passers-by" loading="lazy"><div><h3>The streets live without you</h3><p>People jump aside, swear at you and call the police. Ambulances and fire engines turn up. The cafés are busy and so is the beach.</p></div></div>
-</section>
-<section class="band online"><h2>Bring your friends</h2><p>Phones, Windows, Mac and Linux play together. Everyone needs the internet and the same version of the game.</p>
-<ol><li><h3>Make a room</h3><p>Open the online menu, «По сети», and press «Создать комнату».</p></li><li><h3>Share the code</h3><p>Five letters. Your friends type them in.</p></li><li><h3>Drive</h3><p>Up to eight cars in one city.</p></li></ol><p class="modes">Just cruise, or play tag: hit another car and they are it. In Cop and Runner one patrol car hunts everybody else.</p></section>
-<img src="../img/corner.webp" srcset="../img/corner-800.webp 800w, ../img/corner.webp 1600w" sizes="100vw" width="1600" height="900" alt="A frame of the game: the crossing by the park" loading="lazy">
-<section class="band files" id="files"><h2>Download RiverD</h2>
-<ul>
-<li data-os="android"><h3>Android</h3><p>Android 10 or newer. Open the file on the phone and allow installing from this source.</p><a class="button" href="https://github.com/Romaxa55/RiverD/releases/latest/download/RiverD-android.apk">Download<span data-file="RiverD-android.apk" data-unit="MB"></span></a></li>
+<section class="screen" id="trailer" tabindex="-1"><div class="inside"><h2>Trailer</h2>
+<video controls playsinline preload="none" width="1920" height="1080" poster="../media/trailer.webp" aria-label="RiverD trailer: a chase through Miami Beach">
+<source src="https://romaxa55.github.io/RiverD/media/riverd-trailer.mp4" type="video/mp4"><source src="../media/riverd-trailer.mp4" type="video/mp4"></video><p>Everything is filmed in the game. The music is from it too.</p></div></section>
+
+<section class="screen" id="city" tabindex="-1"><div class="inside"><h2>What goes on in the city</h2><ul class="places"><li><h3><button type="button">The police remember what you did</button></h3><p>The more you wreck, the more of them come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you.</p><img src="../img/police.webp" srcset="../img/police-800.webp 800w, ../img/police.webp 1600w" sizes="(max-width: 599px) 100vw, 60vw" width="1600" height="900" alt="A patrol car on a call, lights on" loading="lazy"></li>
+<li><h3><button type="button">The city breaks</button></h3><p>Cars crumple where they were hit, lose doors and hoods, burn and blow up. Poles and palms come down, hydrants burst.</p><img src="../img/hydrant.webp" srcset="../img/hydrant-800.webp 800w, ../img/hydrant.webp 1600w" sizes="(max-width: 599px) 100vw, 60vw" width="1600" height="900" alt="Water shoots out of a broken hydrant" loading="lazy"></li>
+<li><h3><button type="button">The streets live without you</button></h3><p>People jump aside, swear at you and call the police. Ambulances and fire engines turn up. The cafés are busy and so is the beach.</p><img src="../img/ocean-drive.webp" srcset="../img/ocean-drive-800.webp 800w, ../img/ocean-drive.webp 1600w" sizes="(max-width: 599px) 100vw, 60vw" width="1600" height="900" alt="Ocean Drive: hotels, palms, passers-by" loading="lazy"></li>
+</ul></div></section>
+
+<section class="screen" id="online" tabindex="-1"><div class="inside"><h2>Bring your friends</h2><p>Phones, Windows, Mac and Linux play together. Everyone needs the internet and the same version of the game.</p><ol><li><h3>Make a room</h3><p>In Multiplayer, open More and press Create room.</p></li><li><h3>Share the code</h3><p>Five letters. Your friends type them in.</p></li><li><h3>Drive</h3><p>Up to eight cars in one city.</p></li></ol><p class="modes">Just cruise, or play tag: hit another car and they are it. In Cop and Runner one patrol car hunts everybody else.</p></div></section>
+
+<section class="screen" id="controls" tabindex="-1"><div class="inside"><h2>Controls</h2><table><thead><tr><td></td><th scope="col">Keyboard</th><th scope="col">Gamepad</th></tr></thead><tbody><tr><td>Throttle, brake, steering</td><td>WASD or arrows</td><td>Triggers, left stick</td></tr><tr><td>Handbrake</td><td>Space</td><td>A</td></tr><tr><td>Burnout</td><td>Shift</td><td>X</td></tr><tr><td>Horn</td><td>H</td><td>RB</td></tr><tr><td>Camera</td><td>C</td><td>Y</td></tr><tr><td>Pause</td><td>Esc</td><td>Start</td></tr></tbody></table><p>On a phone the buttons are on the screen; steer with a stick or by tilting.</p></div></section>
+
+<section class="screen" id="download" tabindex="-1"><div class="inside"><h2>Download RiverD</h2><ul class="files"><li data-os="android"><h3>Android</h3><p>Android 10 or newer. Open the file on the phone and allow installing from this source.</p><a class="button" href="https://github.com/Romaxa55/RiverD/releases/latest/download/RiverD-android.apk">Download<span data-file="RiverD-android.apk" data-unit="MB"></span></a></li>
 <li data-os="windows"><h3>Windows</h3><p>Windows 10 and 11. Unzip and run RiverD.exe. If SmartScreen appears, choose More info, then Run anyway.</p><a class="button" href="https://github.com/Romaxa55/RiverD/releases/latest/download/RiverD-windows.zip">Download<span data-file="RiverD-windows.zip" data-unit="MB"></span></a></li>
 <li data-os="macos"><h3>macOS</h3><p>Unzip and run RiverD. If macOS refuses, go to System Settings, Privacy &amp; Security, Open Anyway.</p><a class="button" href="https://github.com/Romaxa55/RiverD/releases/latest/download/RiverD-macos.zip">Download<span data-file="RiverD-macos.zip" data-unit="MB"></span></a></li>
 <li data-os="linux"><h3>Linux</h3><p>64-bit. Unzip and run RiverD.x86_64.</p><a class="button" href="https://github.com/Romaxa55/RiverD/releases/latest/download/RiverD-linux.zip">Download<span data-file="RiverD-linux.zip" data-unit="MB"></span></a></li>
-</ul><p>The first start takes longer than the next ones: the game builds the city and prepares the graphics. This is an early version and may stutter or crash. The game&#x27;s menus are in Russian for now; English is on the way. There is no iPhone build yet.</p></section>
-<section class="band keys"><h2>Controls</h2>
-<table><thead><tr><td></td><th scope="col">Keyboard</th><th scope="col">Gamepad</th></tr></thead><tbody><tr><td>Throttle, brake, steering</td><td>WASD or arrows</td><td>Triggers, left stick</td></tr><tr><td>Handbrake</td><td>Space</td><td>A</td></tr><tr><td>Burnout</td><td>Shift</td><td>X</td></tr><tr><td>Horn</td><td>H</td><td>RB</td></tr><tr><td>Camera</td><td>C</td><td>Y</td></tr><tr><td>Pause</td><td>Esc</td><td>Start</td></tr></tbody></table><p style="margin-top:1.5rem">On a phone the buttons are on the screen; steer with a stick or by tilting.</p></section>
-<div class="stripes"></div>
+</ul><p>The first start takes longer than the next ones: the game builds the city and prepares the graphics. This is an early version and may stutter or crash. The game is in English and Russian. There is no iPhone build yet.</p></div></section>
+
 </main>
+<div class="radio" role="group" aria-label="Radio" data-media="../media/" hidden>
+<button type="button" id="power" data-on="Turn the radio on" data-off="Turn the radio off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+<div class="dial"><span id="song"></span><i></i></div>
+<button type="button" id="next" aria-label="Another song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l9 7-9 7zM15 5h4v14h-4z" fill="currentColor"/></svg></button>
+<label><input type="checkbox" id="sounds" checked> Sounds</label></div>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
 <footer>
 <nav><a href="https://github.com/Romaxa55/RiverD/issues">Report a bug</a><a href="https://github.com/Romaxa55/RiverD/releases">All versions</a><a href="privacy.html">Privacy</a><a href="https://github.com/Romaxa55/RiverD/blob/main/CREDITS.txt">Authors and licences</a></nav>
 <p>The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.</p>
