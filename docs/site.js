@@ -118,7 +118,8 @@ addEventListener('keydown', (event) => {
 });
 go();
 
-// --- The cover's smoke rolls: the picture's own pixels carried along inside smoke.png, the rest of the cover is left alone ---
+// --- The cover lives: its smoke rolls (the picture's own pixels carried along inside smoke.png), the beacons on the police
+// cars turn. The rest of the cover is left alone ---
 const smoke = document.querySelector('.cover canvas'), cover = document.querySelector('.cover img');
 const gl = !still && smoke.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
 if (gl) {
@@ -142,10 +143,28 @@ if (gl) {
       float n = puffs(q), dx = puffs(q + vec2(.12, 0.)) - n, dy = puffs(q + vec2(0., .12)) - n;
       return on + vec2(dy, -dx) * 9.;
     }
+    // A lamp going round under its red dome (middle, half its size): the beam crosses the dome, the light falls about it.
+    void lamp(vec2 p, vec2 middle, vec2 dome, float start, inout vec3 light, inout float dark) {
+      float turn = time * 5.8 + start, facing = max(cos(turn), 0.);
+      vec2 d = abs(p - middle) / dome;
+      float inside = (1. - smoothstep(.8, 1.08, d.x)) * (1. - smoothstep(.75, 1.15, d.y));
+      dark = max(dark, inside * (.86 - .6 * facing));
+      vec2 beam = (p - middle - vec2(dome.x * .72 * sin(turn), 0.)) / vec2(8., 5.);
+      light += vec3(1., .62, .38) * exp(-dot(beam, beam)) * facing * inside * 1.3;
+      light += vec3(.9, .07, .03) * inside * facing * .45;
+      float far = length((p - middle) * vec2(.8, 1.)) / 50.;
+      light += vec3(1., .12, .05) * pow(max(1. - far, 0.), 2.2) * facing * facing * .6;
+    }
     void main() {
+      vec2 size = vec2(1600., 900.), p = v * size;
+      vec3 light = vec3(0.); float dark = 0.;
+      lamp(p, vec2(412.5, 497.), vec2(17., 6.5), 0., light, dark);
+      lamp(p, vec2(466., 497.), vec2(21., 6.5), 3.14, light, dark);
+      lamp(p, vec2(987.5, 499.), vec2(21., 7.), 1.9, light, dark);
+      lamp(p, vec2(1045., 500.), vec2(19., 7.), 5.04, light, dark);
       float here = texture2D(mask, v).r;
-      if (here < .004) { gl_FragColor = vec4(0.); return; }
-      vec2 size = vec2(1600., 900.), p = v * size, flow = wind(p) * 34.;
+      if (here < .004) { gl_FragColor = vec4(vec3(.3, .02, .02) * dark + light, dark); return; }
+      vec2 flow = wind(p) * 34.;
       vec4 sum = vec4(texture2D(cover, v).rgb, 1.) * .02;
       for (int i = 0; i < 3; i++) {
         float phase = fract(time / 3.6 + float(i) / 3. + noise(p / 90.) * .35), share = sin(phase * 3.14159);
@@ -155,7 +174,7 @@ if (gl) {
       vec3 colour = sum.rgb / sum.a;
       vec2 q = p / 38. - vec2(.8, -.7) * time * .9;
       colour *= 1. + (puffs(q) - puffs(q + vec2(-.35, -.35))) * .55;
-      gl_FragColor = vec4(colour * here, here);
+      gl_FragColor = vec4(colour * here + light, here);
     }`));
   gl.linkProgram(program); gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -172,15 +191,16 @@ if (gl) {
   outline.src = smoke.dataset.mask;
   Promise.all([cover.decode(), outline.decode()]).then(() => {
     upload(0, cover); upload(1, outline);
-    // Only the smoke's corner of the canvas is ever drawn, thirty times a second, and only while it is looked at.
-    gl.viewport(0, 0, 1600, 900); gl.enable(gl.SCISSOR_TEST); gl.scissor(596, 112, 372, 332);
+    // Only the smoke and the two cars' roofs are ever drawn, thirty times a second, and only while they are looked at.
+    const parts = [[596, 112, 372, 332], [340, 340, 205, 122], [905, 335, 220, 127]];
+    gl.viewport(0, 0, 1600, 900); gl.enable(gl.SCISSOR_TEST);
     let last = 0;
     const roll = (now) => {
       requestAnimationFrame(roll);
       if (now - last < 32 || current !== 'menu' || gl.isContextLost()) return;
       last = now;
       gl.uniform1f(time, now / 1000 % 3600);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      for (const part of parts) { gl.scissor(...part); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     };
     requestAnimationFrame(roll);
   }).catch(() => {});
