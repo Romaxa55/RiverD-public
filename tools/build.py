@@ -173,7 +173,7 @@ def index(t: dict) -> str:
     body = f"""<header class="bar"><a class="home" href="#menu">RiverD</a><nav>{tabs}</nav><a class="back" href="#menu"><kbd>Esc</kbd> {t['nav']}</a></header>
 <main>
 <section class="screen" id="menu" tabindex="-1">
-{picture(t, "cover", t["cover"], 'fetchpriority="high"')}
+<div class="cover">{picture(t, "cover", t["cover"], 'fetchpriority="high"')}<canvas width="1600" height="900" data-mask="{u}img/smoke.png" aria-hidden="true"></canvas></div>
 <div class="deck"><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
 <nav><ul>{menu}</ul></nav>
 <p class="free">{e(t['free'])} <span hidden>{t['version']} <a id="version" href="{REPO}/releases/latest"></a></span></p></div>

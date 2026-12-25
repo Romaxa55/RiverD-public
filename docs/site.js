@@ -118,6 +118,74 @@ addEventListener('keydown', (event) => {
 });
 go();
 
+// --- The cover's smoke rolls: the picture's own pixels carried along inside smoke.png, the rest of the cover is left alone ---
+const smoke = document.querySelector('.cover canvas'), cover = document.querySelector('.cover img');
+const gl = !still && smoke.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+if (gl) {
+  const make = (type, text) => { const part = gl.createShader(type); gl.shaderSource(part, text); gl.compileShader(part); return part; };
+  const program = gl.createProgram();
+  gl.attachShader(program, make(gl.VERTEX_SHADER, 'attribute vec2 a; varying vec2 v; void main() { v = vec2(a.x * .5 + .5, .5 - a.y * .5); gl_Position = vec4(a, 0., 1.); }'));
+  gl.attachShader(program, make(gl.FRAGMENT_SHADER, `
+    precision highp float;
+    varying vec2 v; uniform sampler2D cover, mask; uniform float time;
+    float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float noise(vec2 p) {
+      vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+      return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+    }
+    float puffs(vec2 p) { return noise(p) * .55 + noise(p * 2.1 + 7.3) * .3 + noise(p * 4.3 + 3.1) * .15; }
+    // Pixels of the 1600 x 900 cover: away from the wheels along the road, then up, turning over as it goes.
+    vec2 wind(vec2 p) {
+      float up = smoothstep(700., 520., p.y);
+      vec2 on = mix(vec2(1., -.35), vec2(.45, -.8), up) * mix(1., .6, up);
+      vec2 q = p / 46. - on * time * .55;
+      float n = puffs(q), dx = puffs(q + vec2(.12, 0.)) - n, dy = puffs(q + vec2(0., .12)) - n;
+      return on + vec2(dy, -dx) * 9.;
+    }
+    void main() {
+      float here = texture2D(mask, v).r;
+      if (here < .004) { gl_FragColor = vec4(0.); return; }
+      vec2 size = vec2(1600., 900.), p = v * size, flow = wind(p) * 34.;
+      vec4 sum = vec4(texture2D(cover, v).rgb, 1.) * .02;
+      for (int i = 0; i < 3; i++) {
+        float phase = fract(time / 3.6 + float(i) / 3. + noise(p / 90.) * .35), share = sin(phase * 3.14159);
+        vec2 from = (p - flow * (phase - .5)) / size;
+        sum += vec4(texture2D(cover, from).rgb, 1.) * share * share * smoothstep(.1, .7, texture2D(mask, from).r);
+      }
+      vec3 colour = sum.rgb / sum.a;
+      vec2 q = p / 38. - vec2(.8, -.7) * time * .9;
+      colour *= 1. + (puffs(q) - puffs(q + vec2(-.35, -.35))) * .55;
+      gl_FragColor = vec4(colour * here, here);
+    }`));
+  gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
+  const place = (name) => gl.getUniformLocation(program, name), time = place('time');
+  gl.uniform1i(place('cover'), 0); gl.uniform1i(place('mask'), 1);
+  const upload = (unit, image) => {
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
+    for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+  };
+  const outline = new Image();
+  outline.src = smoke.dataset.mask;
+  Promise.all([cover.decode(), outline.decode()]).then(() => {
+    upload(0, cover); upload(1, outline);
+    // Only the smoke's corner of the canvas is ever drawn, thirty times a second, and only while it is looked at.
+    gl.viewport(0, 0, 1600, 900); gl.enable(gl.SCISSOR_TEST); gl.scissor(596, 112, 372, 332);
+    let last = 0;
+    const roll = (now) => {
+      requestAnimationFrame(roll);
+      if (now - last < 32 || current !== 'menu' || gl.isContextLost()) return;
+      last = now;
+      gl.uniform1f(time, now / 1000 % 3600);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    requestAnimationFrame(roll);
+  }).catch(() => {});
+}
+
 // --- The first time: the cover and the game's own loading bar, while the page is still coming ---
 const body = document.body;
 let seen = still || current !== 'menu';

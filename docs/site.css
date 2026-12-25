@@ -26,7 +26,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .button { display: inline-block; padding: .8rem 1.4rem; background: var(--plum); color: var(--cream); font-weight: 700; text-decoration: none; text-align: center; }
 .button:hover { background: var(--plum-soft); }
 
-/* The menu: the cover as it is, the choices at its right. */
+/* The menu: the cover as it is, the choices at its right. The canvas over it holds the moving smoke alone. */
+.cover { position: relative; }
+.cover > * { width: 100%; height: 100%; object-fit: cover; }
+.cover canvas { position: absolute; inset: 0; pointer-events: none; }
 #menu { position: relative; }
 .deck { padding: 1.5rem var(--side) 2rem; }
 .deck h1 { font-size: 2.15rem; margin-bottom: .6rem; }
@@ -103,7 +106,8 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
 
 /* Upright: a phone, a tablet, a narrow window. The cover on top, the choices under it. */
 @media (max-aspect-ratio: 5/4) {
-  .js #menu > img { height: min(56.25vw, 44dvh); object-fit: cover; object-position: 50% 12%; }
+  .js .cover { height: min(56.25vw, 44dvh); }
+  .cover > * { object-position: 50% 12%; }
 }
 @media (min-width: 600px) {
   .deck ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
@@ -129,7 +133,8 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   :root { --row: 3rem; --radio: 3rem; }
   .inside { padding-top: 1.5rem; padding-bottom: 1.5rem; }
   .js #menu.on { display: grid; grid-template-columns: 54fr 46fr; }
-  .js #menu > img { position: sticky; top: 0; height: calc(100dvh - var(--radio)); object-fit: cover; object-position: 36% 40%; }
+  .js .cover { position: sticky; top: 0; height: calc(100dvh - var(--radio)); }
+  .cover > * { object-position: 36% 40%; }
   .js .deck { padding: 3.2rem var(--side) 1rem 1.2rem; }
   .deck h1 { font-size: 1.7rem; }
   .deck ul { display: block; }
@@ -154,8 +159,9 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js .in-menu footer { position: absolute; z-index: 3; left: 0; bottom: var(--radio); padding: .6rem var(--side); font-size: .88rem; background: none; text-shadow: 0 1px 4px var(--plum), 0 0 12px var(--plum); }
   .js .in-menu footer nav { margin: 0; }
   .js .in-menu footer p { display: none; }
-  .js #menu > img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 30% 40%; }
-  @media (max-aspect-ratio: 8/5) { .js #menu > img { object-position: 100% 40%; } }
+  .js .cover { position: absolute; inset: 0; }
+  .cover > * { object-position: 30% 40%; }
+  @media (max-aspect-ratio: 8/5) { .cover > * { object-position: 100% 40%; } }
   .deck li a.on { transform: translateX(-.6rem); }
   .js .deck { position: absolute; inset: 0 0 0 auto; width: min(31rem, 44vw); padding-top: 2.9rem; padding-bottom: .6rem; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, transparent, rgb(43 20 30 / .82) 22%, var(--plum)); padding-left: clamp(3rem, 6vw, 6rem); }
   .js .places { position: relative; min-height: min(62dvh, 40vw); }
