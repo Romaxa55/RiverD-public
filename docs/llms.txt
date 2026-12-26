@@ -1,0 +1,55 @@
+# RiverD
+
+> RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city.
+
+Updated 2026-12-27. Contact: support@riverd.org.
+
+## Pages
+
+- [Home](https://riverd.org/en/): trailer, city, multiplayer, controls
+- [Questions and answers](https://riverd.org/en/about.html)
+- [Privacy](https://riverd.org/en/privacy.html)
+- [Russian version](https://riverd.org/)
+- [Credits and licences](https://github.com/Romaxa55/RiverD-public/blob/main/CREDITS.txt)
+
+## Questions and answers
+
+### What is RiverD?
+
+RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city.
+
+### When does it come out, and on what?
+
+RiverD is still being made: there is no release date or price yet and nothing to download. Versions for Windows, macOS, Linux, Android and iPhone are in the works. The links will appear on riverd.org.
+
+### Is the city real?
+
+Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs.
+
+### How do the police work?
+
+The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you.
+
+### What can you destroy?
+
+Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water.
+
+### Is there multiplayer?
+
+Yes, for up to eight people. One makes a room and the others type in a five-letter code. You can just cruise, play tag, or play Cop and Runner, where one patrol car hunts everybody else. Phones and computers play together, and there is a push-to-talk radio.
+
+### Are there missions or a story?
+
+No. The game is about the driving itself: pick a street and go.
+
+### Do I need an account?
+
+No. The game asks for no registration and collects no statistics.
+
+### Who makes RiverD?
+
+It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: support@riverd.org.
+
+### Is RiverD related to riverd.com or riverd.app?
+
+No. riverd.com makes instruments for skin analysis and riverd.app is booking software. The game lives at riverd.org.
