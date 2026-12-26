@@ -1,12 +1,12 @@
 <p align="right"><a href="README.md">Русский</a> · <b>English</b></p>
 
-[![RiverD](docs/img/cover.jpg)](https://romaxa55.github.io/RiverD-public/en/)
+[![RiverD](docs/img/cover.jpg)](https://riverd.org/en/)
 
 # <img src="docs/img/icon.png" width="56" align="center" alt=""> RiverD
 
 Open driving in 1970s Miami Beach: traffic, police chases, people on the streets, cars that crumple, burn and blow up. Alone or online with friends.
 
-**[Site and trailer](https://romaxa55.github.io/RiverD-public/en/)**
+**[Site and trailer](https://riverd.org/en/)**
 
 **Coming soon.** The game is still being made, so there is nothing to download yet. Versions for Windows, macOS, Linux, Android and iPhone are in the works.
 

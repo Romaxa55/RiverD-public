@@ -4,7 +4,7 @@ import html
 import pathlib
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
-SITE = "https://romaxa55.github.io/RiverD-public"
+SITE = "https://riverd.org"
 REPO = "https://github.com/Romaxa55/RiverD-public"
 
 RU = {
@@ -201,6 +201,8 @@ for words, folder in ((RU, DOCS), (EN, DOCS / "en")):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(index(words), encoding="utf-8")
     (folder / "privacy.html").write_text(privacy(words), encoding="utf-8")
+# GitHub Pages: the address the site answers at (the old github.io one leads there by itself).
+(DOCS / "CNAME").write_text(SITE.removeprefix("https://") + "\n")
 (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                   + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ("/", "/en/")) + "</urlset>\n")

@@ -1,12 +1,12 @@
 <p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-[![RiverD](docs/img/cover.jpg)](https://romaxa55.github.io/RiverD-public)
+[![RiverD](docs/img/cover.jpg)](https://riverd.org)
 
 # <img src="docs/img/icon.png" width="56" align="center" alt=""> RiverD
 
 Свободная езда по Майами-Бич 70-х: трафик, полиция с погонями, живые люди на улицах, машины мнутся, горят и взрываются. Одному или с друзьями по сети.
 
-**[Сайт и трейлер](https://romaxa55.github.io/RiverD-public/)**
+**[Сайт и трейлер](https://riverd.org/)**
 
 **Скоро.** Игра ещё делается, скачать её пока нельзя. Готовим версии для Windows, macOS, Linux, Android и iPhone.
 

@@ -1,4 +1,4 @@
-# Запасной адрес: Cloudflare Pages, проект riverd. Сам сайт — GitHub Pages из docs/: https://romaxa55.github.io/RiverD-public/
+# Запасной адрес: Cloudflare Pages, проект riverd. Сам сайт — GitHub Pages из docs/: https://riverd.org
 # Без секретов ниже ничего не делает.
 # Секреты: CLOUDFLARE_API_TOKEN (одно право: Cloudflare Pages, Edit) и CLOUDFLARE_ACCOUNT_ID.
 # Actions прибиты к коммиту, wrangler к версии: новый выпуск не получит токен без правки этого файла.
