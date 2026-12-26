@@ -64,6 +64,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #controls table { border-collapse: collapse; width: 100%; max-width: 60rem; margin-bottom: 1.5rem; font-size: 1.15rem; }
 #controls th, #controls td { text-align: left; padding: .7rem 1.5rem .7rem 0; border-bottom: 1px solid var(--plum-soft); vertical-align: top; }
 #controls td:first-child { font-weight: 600; }
+#crash { background: var(--coral); color: var(--plum); --e1: var(--sun); --e2: var(--cream); --e3: var(--teal); }
+#crash h2 { margin-bottom: .8rem; }
+.shots { position: relative; }
+.shots figure { margin: 0 0 1.5rem; }
+.shots figcaption { padding: .7rem 0; font-size: 1.15rem; line-height: 1.4; }
+.shots b { margin-right: .4rem; }
+.speed { display: none; }
+.js .shots { display: grid; }
+.js .shots figure { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+.js .shots .on { z-index: 1; visibility: visible; opacity: 1; transition: opacity .35s; }
+.js .shots figcaption { background: var(--coral); min-height: 3.6rem; }
+.shots.hit img { animation: hit .3s; }
+@keyframes hit { 20% { transform: translate(-.5rem, .2rem); } 45% { transform: translate(.4rem, -.2rem); } 70% { transform: translate(-.2rem, .1rem); } }
+.js .speed { display: block; font-weight: 600; }
+.speed input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.6rem; margin: 0; background: none; cursor: pointer; }
+.speed input::-webkit-slider-runnable-track { height: .7rem; background: linear-gradient(90deg, var(--plum) var(--done, 0%), rgb(43 20 30 / .3) var(--done, 0%)); }
+.speed input::-moz-range-track { height: .7rem; background: linear-gradient(90deg, var(--plum) var(--done, 0%), rgb(43 20 30 / .3) var(--done, 0%)); }
+.speed input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.2rem; height: 2.2rem; margin-top: -.75rem; border-radius: 50%; border: .35rem solid var(--plum); background: var(--sun); }
+.speed input::-moz-range-thumb { box-sizing: border-box; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: .35rem solid var(--plum); background: var(--sun); }
+.speed i { display: flex; justify-content: space-between; font: 400 1.5rem/1.2 Lobster, cursive; }
+.speed i span { width: 2.2rem; display: flex; justify-content: center; }
+#crash .small { margin: .6rem 0 0; font-size: .95rem; }
 #soon { background: var(--cream); color: var(--plum); --e2: var(--sun); }
 
 .bar, .wipe { display: none; }
@@ -94,6 +116,7 @@ footer p { margin: 0; }
 .js .screen.on { display: block; }
 .screen { scroll-margin-top: var(--bar); }
 .js .screen .inside { min-height: calc(100dvh - var(--bar) - var(--radio)); display: flex; flex-direction: column; justify-content: center; }
+#crash .test { width: min(100%, calc((100dvh - var(--bar) - var(--radio) - 24rem) * 16 / 9)); min-width: min(100%, 26rem); }
 #trailer .inside { align-items: center; }
 #trailer h2 { display: none; }
 /* The trailer runs on a set of the seventies; the logo's stripes pass behind it from edge to edge. */
@@ -222,6 +245,29 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js .booting .loading { display: grid; }
   .js .booting .deck, .js .booting footer, .js .booting .radio, .js .booting .lang { visibility: hidden; }
   .js .booted .deck { animation: deck .45s cubic-bezier(.2, .9, .3, 1); }
+}
+@media (min-aspect-ratio: 5/4) and (min-width: 600px) {
+  .js #crash .inside { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto auto auto auto 1fr; column-gap: 3rem; }
+  .js #crash h2 { grid-area: 2 / 1; }
+  .js #crash .lead { grid-area: 3 / 1; font-size: 1.15rem; margin-bottom: 1.6rem; }
+  .js #crash .test, .js #crash .shots { display: contents; }
+  .js #crash figure { display: contents; }
+  .js #crash img { grid-area: 1 / 2 / 7 / 3; align-self: center; width: min(62vw, calc((100dvh - var(--bar) - var(--radio) - 5rem) * 16 / 9)); opacity: 0; transition: opacity .35s; }
+  .js #crash .on img { opacity: 1; }
+  .js #crash figcaption { grid-area: 5 / 1; visibility: hidden; min-height: 8.5rem; padding: 1.4rem 0 0; font-size: 1.25rem; background: none; }
+  .js #crash .on figcaption { visibility: visible; }
+  .js #crash figcaption b { display: block; font: 400 2.4rem/1.2 Lobster, cursive; }
+  .js #crash .speed { grid-area: 4 / 1; }
+  .js #crash .small { grid-area: 6 / 1; align-self: start; }
+}
+/* A phone on its side, a small window: the slider and its picture, no more words than fit. */
+@media (min-aspect-ratio: 5/4) and (max-width: 1199px), (min-aspect-ratio: 5/4) and (max-height: 719px) {
+  .js #crash .inside { column-gap: 1.5rem; }
+  .js #crash .lead, .js #crash .small { display: none; }
+  .js #crash h2 { font-size: 2rem; margin-bottom: .8rem; }
+  .js #crash img { width: min(56vw, calc((100dvh - var(--bar) - var(--radio) - 3rem) * 16 / 9)); }
+  .js #crash figcaption { min-height: 9rem; padding-top: .8rem; font-size: 1rem; }
+  .js #crash figcaption b { font-size: 1.6rem; }
 }
 @keyframes deck { from { transform: translateX(100%); } }
 

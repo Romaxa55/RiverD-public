@@ -46,11 +46,17 @@ RU = {
     ], "play_clip": "Включить ролик",
     "soon": ("Скоро", "RiverD ещё делается, скачать её пока нельзя.",
              "Готовим версии для Windows, macOS, Linux, Android и iPhone. Когда игра выйдет, ссылка появится здесь.", "Следить на GitHub"),
-    "keys": "Управление", "head": ["", "Клавиатура", "Геймпад"],
+    "crash": ("Краш-тест", "Одна машина, одна стена. Скорость выбираешь ты.", "Скорость удара", "км/ч", [
+        (0, "Оранжевый маслкар стоит на улице целый", "Ни царапины. Пока."),
+        (30, "Та же машина: погнута решётка, царапина на капоте", "Решётка погнулась, на капоте царапина. Скажем, что так и было."),
+        (60, "Капот и бампер лежат на асфальте, лобовое стекло треснуло, идёт пар", "Капот и бампер прилегли отдохнуть. Стекло в паутину, из-под фар пар."),
+        (120, "Нос машины смят, капот отлетел на встречную полосу, всё в пару", "Нос стал короче, капот уехал на встречную. Страховая не берёт трубку."),
+    ]), "crash_note": "Всё снято в игре: удар настоящий, вмятины считает физика.",
+    "keys": "Управление", "how": "Как управлять?", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
     "phone": "На телефоне кнопки на экране, рулить можно стиком или наклоном.",
     "menu": [("soon", "Скоро", "Игра ещё делается"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Байки с Ocean Drive"),
-             ("online", "По сети", "Езда, сифа, коп и беглец"), ("controls", "Управление", "Клавиатура, геймпад, телефон")],
+             ("online", "По сети", "Езда, сифа, коп и беглец"), ("crash", "Краш-тест", "Скорость удара выбираешь ты")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
@@ -114,11 +120,17 @@ EN = {
     ], "play_clip": "Play the clip",
     "soon": ("Coming soon", "RiverD is still being made, so there is nothing to download yet.",
              "Versions for Windows, macOS, Linux, Android and iPhone are in the works. The link will appear here when the game is out.", "Follow on GitHub"),
-    "keys": "Controls", "head": ["", "Keyboard", "Gamepad"],
+    "crash": ("Crash test", "One car, one wall. You pick the speed.", "Impact speed", "km/h", [
+        (0, "An orange muscle car standing in the street, whole", "Not a scratch. Yet."),
+        (30, "The same car: a bent grille, a scratch on the hood", "A bent grille and a scratch on the hood. Let's say it was like that already."),
+        (60, "The hood and the bumper lie on the asphalt, the windscreen is cracked, steam rises", "The hood and the bumper are having a lie-down. Cracked windscreen, steam from the nose."),
+        (120, "The nose is crushed, the hood has flown into the oncoming lane, steam everywhere", "The nose got shorter and the hood changed lanes. The insurance company isn't picking up."),
+    ]), "crash_note": "All of it filmed in the game: a real hit, the dents worked out by its physics.",
+    "keys": "Controls", "how": "What are the controls?", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
     "phone": "On a phone the buttons are on the screen; steer with a stick or by tilting.",
     "menu": [("soon", "Coming soon", "The game is still being made"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Tall tales from Ocean Drive"),
-             ("online", "Multiplayer", "Drive, tag, cop and robber"), ("controls", "Controls", "Keyboard, gamepad, phone")],
+             ("online", "Multiplayer", "Drive, tag, cop and robber"), ("crash", "Crash test", "You pick the speed")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
@@ -202,6 +214,24 @@ def screen(name: str, body: str) -> str:
     return f'<section class="screen" id="{name}" tabindex="-1"><div class="inside">{body}</div></section>\n'
 
 
+def crash(t: dict) -> str:
+    """One car after a hit at each speed, one over another; the slider shows one. Without the script - all four in a row."""
+    title, lead, label, unit, tests = t["crash"]
+    shots = "".join(f'<figure>{picture(t, f"crash-{v}", alt, sizes="(max-width: 1000px) 100vw, 70vw")}'
+                    f'<figcaption><b>{v} {unit}</b> {e(line)}</figcaption></figure>\n' for v, alt, line in tests)
+    marks = "".join(f"<span>{v}</span>" for v, _, _ in tests)
+    return (f'<h2>{e(title)}</h2><p class="lead">{e(lead)}</p><div class="test"><div class="shots">{shots}</div>'
+            f'<label class="speed"><span>{e(label)}, {unit}</span><input type="range" id="speed" min="0" max="{len(tests) - 1}" step="1" value="0">'
+            f'<i aria-hidden="true">{marks}</i></label></div><p class="small">{e(t["crash_note"])}</p>')
+
+
+def controls(t: dict) -> str:
+    head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
+    return (f'<section id="controls"><h2>{e(t["how"])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+            f'<p>{e(t["phone"])}</p></section>')
+
+
 def index(t: dict) -> str:
     u = t["up"]
     menu = "".join(f'<li><a href="#{i}">{e(n)}<small>{e(h)}</small></a></li>' for i, n, h in t["menu"])
@@ -212,8 +242,6 @@ def index(t: dict) -> str:
     modes = "".join(f'<li><div class="clip"><video muted loop playsinline preload="none" width="960" height="540" poster="{u}media/net-{n}.webp" '
                     f'data-src="{u}media/net-{n}.mp4" aria-label="{e(a)}"></video><button type="button" aria-label="{e(t["play_clip"])}: {e(h)}"></button></div>'
                     f'<h3>{e(h)}</h3><p>{e(p)}</p></li>' for n, h, a, p in t["modes"])
-    head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
-    rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
     video = "riverd-trailer.mp4"
     radio, on, off, other = t["radio"]
     soon, state, plans, follow = t["soon"]
@@ -232,7 +260,7 @@ def index(t: dict) -> str:
 <p>{e(t['trailer_note'])}</p>""")}
 {screen("city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places">{places}</ul>')}
 {screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
-{screen("controls", f"""<h2>{e(t['keys'])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><p>{e(t['phone'])}</p>""")}
+{screen("crash", crash(t))}
 {screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>')}
 </main>
 <div class="radio" role="group" aria-label="{radio}" data-media="{u}media/" hidden>
@@ -262,7 +290,7 @@ def faq(t: dict) -> str:
     title, updated, parts = t["faq"]
     words = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in parts)
     return shell(t, f"{title} — {t['title'].split(' — ')[-1].split(': ')[-1]}", f'<main class="band text"><p><a href="./">{t["home"]}</a></p>'
-                 f'<h1>{title}</h1><p>{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p>{words}</main>', "about.html",
+                 f'<h1>{title}</h1><p>{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p>{words}{controls(t)}</main>', "about.html",
                  marked=markup(t), about=parts[0][1])
 
 
@@ -287,9 +315,11 @@ for words, folder in ((RU, DOCS), (EN, DOCS / "en")):
 # The same answers as one plain file, for assistants (llmstxt.org).
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
-    f"- [Home]({SITE}/en/): trailer, city, multiplayer, controls\n- [Questions and answers]({SITE}/en/about.html)\n"
+    f"- [Home]({SITE}/en/): trailer, city, multiplayer, crash test\n- [Questions and answers]({SITE}/en/about.html)\n"
     f"- [Privacy]({SITE}/en/privacy.html)\n- [Russian version]({SITE}/)\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
-    "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2]), encoding="utf-8")
+    "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
+    + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
+    + f"\n{EN['phone']}\n", encoding="utf-8")
 # IndexNow: the key that proves the site is ours to Bing (ChatGPT and Copilot search through it) and Yandex.
 (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW)
 (DOCS / ".nojekyll").touch()

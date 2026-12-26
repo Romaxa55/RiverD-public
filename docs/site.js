@@ -88,6 +88,7 @@ function show(name) {
   scrollTo(0, 0);
 }
 function go() {
+  if (location.hash === '#controls') { location.replace('about.html#controls'); return; }
   const name = names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'menu';
   if (name === current) return;
   if (!current || still) { show(name); return; }
@@ -120,12 +121,33 @@ function look(i) {
 places.forEach((li, i) => li.querySelector('button').addEventListener('click', () => look(i)));
 look(0);
 
+// --- The crash test: the slider lays one picture over another ---
+const speed = $('speed'), hits = [...document.querySelectorAll('.shots figure')], shots = document.querySelector('.shots');
+function drive(i, quiet) {
+  speed.value = i;
+  hits.forEach((shot, n) => shot.classList.toggle('on', n === +speed.value));
+  speed.setAttribute('aria-valuetext', hits[speed.value].querySelector('figcaption').textContent);
+  speed.style.setProperty('--done', `${speed.value / speed.max * 100}%`);
+  if (quiet) return;
+  noise(.12 + speed.value * .12, 900, 90, .3 + speed.value * .35);
+  shots.classList.remove('hit');
+  if (+speed.value) { void shots.offsetWidth; shots.classList.add('hit'); }
+}
+speed.addEventListener('input', () => drive(speed.value));
+document.querySelectorAll('.speed i span').forEach((mark, i) => mark.addEventListener('click', (event) => { event.preventDefault(); if (i !== +speed.value) drive(i); speed.focus(); }));
+drive(0, true);
+
 addEventListener('keydown', (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('video, input')) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.closest('video, input:not(#speed)')) return;
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key], turn = { KeyE: 1, KeyQ: -1 }[event.code];
   if (event.key === 'Escape' && current !== 'menu') location.hash = 'menu';
   else if (current === 'menu' && step) { event.preventDefault(); items[(chosen + step + items.length) % items.length].focus({ preventScroll: true }); }
   else if (current === 'city' && step) { event.preventDefault(); look(place + step); }
+  else if (current === 'crash' && event.target !== speed && /^Arrow(Left|Right)$/.test(event.key)) {
+    event.preventDefault();
+    const to = Math.min(speed.max, Math.max(0, +speed.value + (event.key === 'ArrowRight' ? 1 : -1)));
+    if (to !== +speed.value) drive(to);
+  }
   else if (current !== 'menu' && turn) location.hash = order[(order.indexOf(current) + turn + order.length) % order.length];
 });
 go();

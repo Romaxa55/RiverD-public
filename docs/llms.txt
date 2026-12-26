@@ -6,7 +6,7 @@ Updated 2026-12-27. Contact: support@riverd.org.
 
 ## Pages
 
-- [Home](https://riverd.org/en/): trailer, city, multiplayer, controls
+- [Home](https://riverd.org/en/): trailer, city, multiplayer, crash test
 - [Questions and answers](https://riverd.org/en/about.html)
 - [Privacy](https://riverd.org/en/privacy.html)
 - [Russian version](https://riverd.org/)
@@ -53,3 +53,16 @@ It is an independent game made with the Godot engine and created by Roman Shamag
 ### Is RiverD related to riverd.com or riverd.app?
 
 No. riverd.com makes instruments for skin analysis and riverd.app is booking software. The game lives at riverd.org.
+
+### What are the controls?
+
+| Action | Keyboard | Gamepad |
+| --- | --- | --- |
+| Throttle, brake, steering | WASD or arrows | Triggers, left stick |
+| Handbrake | Space | A |
+| Burnout | Shift | X |
+| Horn | H | RB |
+| Camera | C | Y |
+| Pause | Esc | Start |
+
+On a phone the buttons are on the screen; steer with a stick or by tilting.
