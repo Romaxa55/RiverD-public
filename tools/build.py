@@ -34,16 +34,23 @@ RU = {
         ("hydrant", "Из сбитого гидранта бьёт вода, рядом оранжевая машина", "Фонтан на углу",
          "Гидрант на этом углу сбивают так часто, что соседи зовут его фонтаном. В жару кто-нибудь обязательно вздыхает: «Скорей бы опять не вписались»."),
     ],
-    "online": "Позови друзей", "online_lead": "Телефон, Windows, Mac и Linux играют вместе. Нужны интернет и одинаковая версия игры у всех.",
-    "steps": [("Создай комнату", "В меню «По сети» открой «Ещё» и нажми «Создать комнату»."), ("Скажи код", "Пять букв. Друзья вводят их у себя."), ("Поехали", "До восьми машин в одном городе.")],
-    "modes": "Можно просто кататься. Можно играть в сифу: ударил другого — водит он. А в «Копе и беглеце» один на патрульной машине ловит остальных.",
+    "online": "Позови друзей", "online_lead": "До восьми машин в одном городе. Телефон, Windows, Mac и Linux играют вместе.",
+    "steps": [("Создай игру", "В меню «По сети»."), ("Позови", "По общему Wi-Fi друзья увидят её в списке, а издалека войдут по коду из пяти букв."), ("Поехали", "По Wi-Fi уже играем. Сервер для игры через интернет ещё готовим.")],
+    "modes": [
+        ("drive", "Езда", "Три машины друзей едут колонной по пляжу между зонтиками",
+         "Правил нет. Собрались втроём посмотреть на закат, поехали по пляжу колонной и всю дорогу сигналили. Заката никто не помнит, зато зонтики до сих пор ищут."),
+        ("tag", "Сифа", "Машина с красной меткой над крышей догоняет другую",
+         "Над одной машиной висит красная метка. Догони кого-нибудь и ударь: теперь сифа он, а его ответный удар три секунды не считается. Побеждает тот, кто дольше ходил чистым. Дружба обычно держится до второго удара."),
+        ("cop", "Коп и беглец", "Патрульная машина гонится за беглецом к морю",
+         "Один садится в патрульную с сиреной, остальные удирают. Развернул беглеца ударом или прижал на три секунды — поймал, и теперь ловит он. Побеждает тот, кто дольше был на свободе. Один коп так увлёкся, что догонял уже вплавь."),
+    ], "play_clip": "Включить ролик",
     "soon": ("Скоро", "RiverD ещё делается, скачать её пока нельзя.",
              "Готовим версии для Windows, macOS, Linux, Android и iPhone. Когда игра выйдет, ссылка появится здесь.", "Следить на GitHub"),
     "keys": "Управление", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
     "phone": "На телефоне кнопки на экране, рулить можно стиком или наклоном.",
     "menu": [("soon", "Скоро", "Игра ещё делается"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Байки с Ocean Drive"),
-             ("online", "По сети", "До восьми машин в одном городе"), ("controls", "Управление", "Клавиатура, геймпад, телефон")],
+             ("online", "По сети", "Езда, сифа, коп и беглец"), ("controls", "Управление", "Клавиатура, геймпад, телефон")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
@@ -65,7 +72,7 @@ RU = {
         ("Город настоящий?", "Да, это Саут-Бич, южная часть Майами-Бич, примерно 2 на 4 километра. Улицы взяты из OpenStreetMap, контуры и высоты домов — из открытых данных округа Майами-Дейд, а вид возвращён в семидесятые. В городе 2256 домов, 4013 пальм и 2778 машин у обочин."),
         ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз."),
         ("Что можно сломать?", "Машины мнутся там, куда пришёлся удар, теряют двери и капоты, горят и взрываются. Падают фонарные столбы, провода и пальмы, из сбитых гидрантов бьёт вода."),
-        ("Есть ли игра по сети?", "Да, до восьми человек. Один создаёт комнату, остальные вводят код из пяти букв. Можно просто кататься, играть в сифу или в «Копа и беглеца», где один патруль ловит остальных. Телефоны и компьютеры играют вместе, есть рация по кнопке."),
+        ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. По общему Wi-Fi игра уже работает; для игры через интернет, по коду из пяти букв, ещё готовится сервер."),
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет. Игра не просит регистрации и не собирает статистику."),
         ("Кто делает RiverD?", f"Независимая игра на движке Godot. Создатель — Roman Shamagin. Написать: {MAIL}."),
@@ -95,16 +102,23 @@ EN = {
         ("hydrant", "Water shoots out of a broken hydrant, an orange car beside it", "The corner fountain",
          "The hydrant on this corner gets knocked over so often that the neighbours call it the fountain. On a hot day somebody always sighs: \u201cIsn't it time someone missed the turn again?\u201d"),
     ],
-    "online": "Bring your friends", "online_lead": "Phones, Windows, Mac and Linux play together. Everyone needs the internet and the same version of the game.",
-    "steps": [("Make a room", "In Multiplayer, open More and press Create room."), ("Share the code", "Five letters. Your friends type them in."), ("Drive", "Up to eight cars in one city.")],
-    "modes": "Just cruise, or play tag: hit another car and they are it. In Cop and Runner one patrol car hunts everybody else.",
+    "online": "Bring your friends", "online_lead": "Up to eight cars in one city. Phones, Windows, Mac and Linux play together.",
+    "steps": [("Make a game", "In the Multiplayer menu."), ("Call your friends", "On the same Wi-Fi they see it in the list; from afar they join by a five-letter code."), ("Drive", "Over Wi-Fi it already works. The server for playing over the internet is still being set up.")],
+    "modes": [
+        ("drive", "Drive", "Three friends' cars in a convoy along the beach, between the parasols",
+         "No rules. Three of us went to watch the sunset, drove down the beach in a line and honked all the way. Nobody remembers the sunset. They are still looking for the parasols."),
+        ("tag", "Tag", "A car with a red marker over its roof catches up with another",
+         "A red marker hangs over one car. Catch somebody, bump them, and they are it; their bump back does not count for three seconds. Whoever stays clean the longest wins. Friendship usually lasts until the second bump."),
+        ("cop", "Cop and robber", "A patrol car chases a runaway towards the sea",
+         "One of you gets the patrol car and the siren, the rest run. Spin a runaway round or pin him for three seconds and he is caught, so now he does the chasing. Whoever stays free the longest wins. One cop got so carried away that he finished the chase swimming."),
+    ], "play_clip": "Play the clip",
     "soon": ("Coming soon", "RiverD is still being made, so there is nothing to download yet.",
              "Versions for Windows, macOS, Linux, Android and iPhone are in the works. The link will appear here when the game is out.", "Follow on GitHub"),
     "keys": "Controls", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
     "phone": "On a phone the buttons are on the screen; steer with a stick or by tilting.",
     "menu": [("soon", "Coming soon", "The game is still being made"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Tall tales from Ocean Drive"),
-             ("online", "Multiplayer", "Up to eight cars in one city"), ("controls", "Controls", "Keyboard, gamepad, phone")],
+             ("online", "Multiplayer", "Drive, tag, cop and robber"), ("controls", "Controls", "Keyboard, gamepad, phone")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
@@ -125,7 +139,7 @@ EN = {
         ("Is the city real?", "Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs."),
         ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you."),
         ("What can you destroy?", "Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water."),
-        ("Is there multiplayer?", "Yes, for up to eight people. One makes a room and the others type in a five-letter code. You can just cruise, play tag, or play Cop and Runner, where one patrol car hunts everybody else. Phones and computers play together, and there is a push-to-talk radio."),
+        ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. It already works over a shared Wi-Fi; the server for playing over the internet, with a five-letter code, is still being set up."),
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No. The game asks for no registration and collects no statistics."),
         ("Who makes RiverD?", f"It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: {MAIL}."),
@@ -195,6 +209,9 @@ def index(t: dict) -> str:
     places = "".join(f'<li><h3><button type="button">{e(h)}</button></h3><p>{e(p)}</p>{picture(t, n, a, sizes="(max-width: 599px) 100vw, 60vw")}</li>\n'
                      for n, a, h, p in t["pairs"])
     steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
+    modes = "".join(f'<li><div class="clip"><video muted loop playsinline preload="none" width="960" height="540" poster="{u}media/net-{n}.webp" '
+                    f'data-src="{u}media/net-{n}.mp4" aria-label="{e(a)}"></video><button type="button" aria-label="{e(t["play_clip"])}: {e(h)}"></button></div>'
+                    f'<h3>{e(h)}</h3><p>{e(p)}</p></li>' for n, h, a, p in t["modes"])
     head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
     rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
     video = "riverd-trailer.mp4"
@@ -214,7 +231,7 @@ def index(t: dict) -> str:
 <div class="panel" aria-hidden="true"><b>RiverD</b><i></i><i></i><s></s><u></u></div></div>
 <p>{e(t['trailer_note'])}</p>""")}
 {screen("city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places">{places}</ul>')}
-{screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ol>{steps}</ol><p class="modes">{e(t['modes'])}</p>""")}
+{screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
 {screen("controls", f"""<h2>{e(t['keys'])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><p>{e(t['phone'])}</p>""")}
 {screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>')}
 </main>

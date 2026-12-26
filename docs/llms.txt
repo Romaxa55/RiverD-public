@@ -36,7 +36,7 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 
 ### Is there multiplayer?
 
-Yes, for up to eight people. One makes a room and the others type in a five-letter code. You can just cruise, play tag, or play Cop and Runner, where one patrol car hunts everybody else. Phones and computers play together, and there is a push-to-talk radio.
+Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. It already works over a shared Wi-Fi; the server for playing over the internet, with a five-letter code, is still being set up.
 
 ### Are there missions or a story?
 

@@ -55,11 +55,21 @@ const wake = (event) => {
 };
 addEventListener('pointerup', wake, true); addEventListener('keydown', wake, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); else air(); });
-const trailer = document.querySelector('video');
+const trailer = document.querySelector('#trailer video');
 trailer.addEventListener('play', () => { video = true; air(); });
 // The set's lamp burns and its knobs turn while the film runs.
 for (const now of ['play', 'pause', 'ended']) trailer.addEventListener(now, () => trailer.parentElement.classList.toggle('playing', !trailer.paused));
 for (const end of ['pause', 'ended']) trailer.addEventListener(end, () => { video = false; air(); });
+
+// --- The modes' clips: silent, fetched and run only while their screen is open; a press stops one or starts it ---
+const clips = [...document.querySelectorAll('.clip')].map((box) => {
+  const film = box.querySelector('video'), button = box.querySelector('button');
+  const run = () => { if (!film.src) film.src = film.dataset.src; film.play().catch(() => {}); };
+  for (const now of ['play', 'pause']) film.addEventListener(now, () => box.classList.toggle('playing', !film.paused));
+  button.addEventListener('click', () => { if (film.paused) run(); else film.pause(); });
+  return { film, run };
+});
+function screenClips(on) { for (const { film, run } of clips) if (on && !still) run(); else film.pause(); }
 
 // --- Screens ---
 const names = [...document.querySelectorAll('.screen')].map((s) => s.id);
@@ -72,6 +82,7 @@ function show(name) {
   for (const id of names) $(id).classList.toggle('on', id === name);
   for (const tab of tabs) tab.classList.toggle('on', tab.hash === `#${name}`);
   if (name !== 'trailer') trailer.pause();
+  screenClips(name === 'online');
   const tab = tabs.find((a) => a.hash === `#${name}`), row = tab && tab.parentElement;
   if (row) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
   scrollTo(0, 0);
