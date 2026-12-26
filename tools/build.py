@@ -12,7 +12,7 @@ UPDATED = "2026-12-27"  # the day the words last changed: the about page, the si
 REPO = "https://github.com/Romaxa55/RiverD-public"
 
 RU = {
-    "lang": "ru", "path": "/", "other": ("en/", "en", "English"), "up": "",
+    "lang": "ru", "path": "/ru/", "other": ("../", "en", "English"), "up": "../",
     "title": "RiverD — игра про свободную езду по Майами-Бич 70-х",
     "about": "Свободная езда по Майами-Бич 70-х, погони и игра по сети. Скоро.",
     "cover": "Оранжевый маслкар уходит от двух полицейских машин по Ocean Drive. Рисунок по кадру из игры.",
@@ -35,7 +35,7 @@ RU = {
          "Гидрант на этом углу сбивают так часто, что соседи зовут его фонтаном. В жару кто-нибудь обязательно вздыхает: «Скорей бы опять не вписались»."),
     ],
     "online": "Позови друзей", "online_lead": "До восьми машин в одном городе. Телефон, Windows, Mac и Linux играют вместе.",
-    "steps": [("Создай игру", "В меню «По сети»."), ("Позови", "По общему Wi-Fi друзья увидят её в списке, а издалека войдут по коду из пяти букв."), ("Поехали", "По Wi-Fi уже играем. Сервер для игры через интернет ещё готовим.")],
+    "steps": [("Создай игру", "В меню «По сети»."), ("Позови", "Друзья увидят её в списке или войдут по коду из пяти букв."), ("Поехали", "По домашнему Wi-Fi или через интернет, хоть с телефона в дороге.")],
     "modes": [
         ("drive", "Езда", "Три машины друзей едут колонной по пляжу между зонтиками",
          "Правил нет. Собрались втроём посмотреть на закат, поехали по пляжу колонной и всю дорогу сигналили. Заката никто не помнит, зато зонтики до сих пор ищут."),
@@ -68,7 +68,7 @@ RU = {
         ("Что уходит в сеть", "Только когда ты играешь по сети. Через сервер комнат проходят имя, которое ты ввёл, и ход игры: где машины и что с ними. Серверу виден твой IP-адрес, без него соединение невозможно."),
         ("Рация", "Микрофон работает, только пока ты держишь кнопку рации в игре по сети. Голос слышат игроки твоей комнаты. Он идёт к ним напрямую или через сервер комнат и нигде не записывается."),
         ("Что остаётся на сервере", "Служебный журнал: когда создана комната, кто вошёл и вышел (имя и IP-адрес), отказы. Он нужен, чтобы чинить связь."),
-        ("Сайт", "Сайт не ставит cookies и счётчики. В браузере он запоминает только, включены ли радио и звуки. Сайт лежит на GitHub, поэтому GitHub видит твой IP-адрес."),
+        ("Сайт", "Сайт не ставит cookies и счётчики. В браузере он запоминает только язык и включены ли радио и звуки. Сайт лежит на GitHub, поэтому GitHub видит твой IP-адрес."),
         ("Вопросы", f"Напиши на {MAIL} или в раздел ошибок на GitHub. Ссылка внизу страницы."),
     ]), "home": "На главную",
     # Plain answers for people and for the assistants people ask: each stands on its own, only what is true today.
@@ -78,7 +78,7 @@ RU = {
         ("Город настоящий?", "Да, это Саут-Бич, южная часть Майами-Бич, примерно 2 на 4 километра. Улицы взяты из OpenStreetMap, контуры и высоты домов — из открытых данных округа Майами-Дейд, а вид возвращён в семидесятые. В городе 2256 домов, 4013 пальм и 2778 машин у обочин."),
         ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз."),
         ("Что можно сломать?", "Машины мнутся там, куда пришёлся удар, теряют двери и капоты, горят и взрываются. Падают фонарные столбы, провода и пальмы, из сбитых гидрантов бьёт вода."),
-        ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. По общему Wi-Fi игра уже работает; для игры через интернет, по коду из пяти букв, ещё готовится сервер."),
+        ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв."),
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет. Игра не просит регистрации и не собирает статистику."),
         ("Кто делает RiverD?", f"Независимая игра на движке Godot. Создатель — Roman Shamagin. Написать: {MAIL}."),
@@ -86,7 +86,7 @@ RU = {
     ]),
 }
 EN = {
-    "lang": "en", "path": "/en/", "other": ("../", "ru", "Русский"), "up": "../",
+    "lang": "en", "path": "/", "other": ("ru/", "ru", "Русский"), "up": "",
     "title": "RiverD: open-world driving game set in 1970s Miami Beach",
     "about": "Open driving in 1970s Miami Beach, police chases and online play. Coming soon.",
     "cover": "An orange muscle car outruns two police cars on Ocean Drive. Painted from a frame of the game.",
@@ -109,7 +109,7 @@ EN = {
          "The hydrant on this corner gets knocked over so often that the neighbours call it the fountain. On a hot day somebody always sighs: \u201cIsn't it time someone missed the turn again?\u201d"),
     ],
     "online": "Bring your friends", "online_lead": "Up to eight cars in one city. Phones, Windows, Mac and Linux play together.",
-    "steps": [("Make a game", "In the Multiplayer menu."), ("Call your friends", "On the same Wi-Fi they see it in the list; from afar they join by a five-letter code."), ("Drive", "Over Wi-Fi it already works. The server for playing over the internet is still being set up.")],
+    "steps": [("Make a game", "In the Multiplayer menu."), ("Call your friends", "They see it in the list or join by a five-letter code."), ("Drive", "Over home Wi-Fi or over the internet, even from a phone on the road.")],
     "modes": [
         ("drive", "Drive", "Three friends' cars in a convoy along the beach, between the parasols",
          "No rules. Three of us went to watch the sunset, drove down the beach in a line and honked all the way. Nobody remembers the sunset. They are still looking for the parasols."),
@@ -142,7 +142,7 @@ EN = {
         ("What is sent", "Only when you play online. The room server passes on the name you typed and the course of the game: where the cars are and what happens to them. The server sees your IP address; no connection is possible without it."),
         ("The radio", "The microphone works only while you hold the radio button in an online game. The players in your room hear you. Your voice reaches them directly or through the room server and is not recorded anywhere."),
         ("What stays on the server", "A service log: when a room was made, who joined and left (name and IP address), refusals. It is there to fix connection problems."),
-        ("This site", "It sets no cookies and has no counters. Your browser only remembers whether the radio and the sounds are on. The site is hosted on GitHub, so GitHub sees your IP address."),
+        ("This site", "It sets no cookies and has no counters. Your browser only remembers the language and whether the radio and the sounds are on. The site is hosted on GitHub, so GitHub sees your IP address."),
         ("Questions", f"Write to {MAIL} or in the issues section on GitHub. The link is below."),
     ]), "home": "Home",
     "faq": ("What is RiverD", "Updated", [
@@ -151,19 +151,37 @@ EN = {
         ("Is the city real?", "Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs."),
         ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you."),
         ("What can you destroy?", "Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water."),
-        ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. It already works over a shared Wi-Fi; the server for playing over the internet, with a five-letter code, is still being set up."),
+        ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code."),
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No. The game asks for no registration and collects no statistics."),
         ("Who makes RiverD?", f"It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: {MAIL}."),
         ("Is RiverD related to riverd.com or riverd.app?", "No. riverd.com makes instruments for skin analysis and riverd.app is booking software. The game lives at riverd.org."),
     ]),
 }
+RU["readme"] = {
+    "langs": '<a href="README.md">English</a> · <b>Русский</b>', "nav": ("Трейлер", "Город", "По сети", "Краш-тест", "Вопросы"),
+    "platforms": "Скоро: Windows, macOS, Linux, Android, iPhone", "slider": "Подвигай ползунок скорости на сайте", "online": "По сети, до восьми машин",
+    "city": "Город", "numbers": "2256 домов, 4013 пальм, 2778 машин у обочин, 2 × 4 км Саут-Бич, до 8 машин по сети",
+    "tales": "Настоящий Саут-Бич по открытым картам, возвращённый в семидесятые. А истории про него — выдуманные:", "asks": "Вопросы и ответы",
+    "foot": "**Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues).\n\nСоздатель — [Roman Shamagin](https://github.com/Romaxa55). Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.",
+}
+EN["readme"] = {
+    "langs": '<b>English</b> · <a href="README.ru.md">Русский</a>', "nav": ("Trailer", "The city", "Multiplayer", "Crash test", "Questions"),
+    "platforms": "Coming soon: Windows, macOS, Linux, Android, iPhone", "slider": "Drag the speed slider on the site", "online": "Multiplayer, up to eight cars",
+    "city": "The city", "numbers": "2,256 buildings, 4,013 palms, 2,778 parked cars, 2 × 4 km of South Beach, up to 8 cars online",
+    "tales": "The real South Beach from open maps, taken back to the seventies. The stories about it are made up:", "asks": "Questions and answers",
+    "foot": "**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues).\n\nCreated by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.",
+}
 e = html.escape
 
 
 def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: str = "", about: str = "") -> str:
     u, (href, code, name) = t["up"], t["other"]
-    ru, en = SITE + "/" + page, SITE + "/en/" + page
+    ru, en = SITE + "/ru/" + page, SITE + "/" + page
+    # The first page is in English; a Russian browser coming from outside is led to its own, until the language is chosen by hand.
+    to_russian = "" if t["lang"] != "en" else (
+        '; try { if (!localStorage.lang && /^ru/i.test(navigator.language) && !document.referrer.startsWith(location.origin)) '
+        f'location.replace("ru/{page}" + location.hash) }} catch {{}}')
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -186,10 +204,10 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
 <link rel="apple-touch-icon" href="{u}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{u}fonts/fonts.css">
 <link rel="stylesheet" href="{u}site.css">
-<script>document.documentElement.className = "js"</script>
+<script>document.documentElement.className = "js"{to_russian}</script>
 {marked}</head>
 <body{' class="page"' if page else ''}>
-<a class="lang" href="{href}{page}" hreflang="{code}" lang="{code}">{name}</a>
+<a class="lang" href="{href}{page}" hreflang="{code}" lang="{code}" onclick="try {{ localStorage.lang = '{code}' }} catch {{}}">{name}</a>
 {body}
 <footer>
 <nav>{''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['foot'])}</nav>
@@ -301,26 +319,104 @@ def privacy(t: dict) -> str:
                  f"<h1>{title}</h1>{words}</main>", "privacy.html")
 
 
-for words, folder in ((RU, DOCS), (EN, DOCS / "en")):
+def readme(t: dict) -> str:
+    """The repository's front page, of the site's own words; its pictures - tools/readme_art.py."""
+    lang, home, art = t["lang"], SITE + t["path"], "docs/img/readme/"
+    w = t["readme"]
+    nav = "".join(f'<a href="{home}{to}"><img src="{art}nav-{i}-{lang}.png" width="168" alt="{e(name)}"></a>\n'
+                  for i, (name, to) in enumerate(zip(w["nav"], ("#trailer", "#city", "#online", "#crash", "about.html"))))
+    stripes = f'<img src="{art}stripes.png" width="100%" alt="">'
+    _, crash_lead, _, unit, hits = t["crash"]
+    crashes = ("<table>\n<tr>" + "".join(f'<td width="25%"><img src="docs/img/crash-{v}-800.webp" alt="{e(a)}"></td>' for v, a, _ in hits)
+               + "</tr>\n<tr>" + "".join(f'<td align="center" valign="top"><b>{v} {unit}</b><br>{e(p)}</td>' for v, _, p in hits) + "</tr>\n</table>")
+    modes = ("<table>\n<tr>" + "".join(f'<td width="33%"><a href="{home}#online"><img src="{art}{n}.webp" alt="{e(a)}"></a></td>' for n, _, a, _ in t["modes"])
+             + "</tr>\n<tr>" + "".join(f'<td valign="top"><b>{e(h)}</b><br>{e(p)}</td>' for _, h, _, p in t["modes"]) + "</tr>\n</table>")
+    tales = ("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%" valign="top"><img src="docs/img/{n}-800.webp" alt="{e(a)}"><br><b>{e(h)}</b><br>{e(p)}</td>'
+                                                       for n, a, h, p in t["pairs"][i:i + 2]) + "</tr>\n" for i in (0, 2, 4)) + "</table>")
+    keys = "| | " + " | ".join(t["head"][1:]) + " |\n| :- | :- | :- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in t["rows"])
+    asks = "\n".join(f"<details>\n<summary><b>{e(h)}</b></summary>\n\n{p}\n\n</details>\n" for h, p in t["faq"][2][1:])
+    return f"""<!-- Made by tools/build.py from the site's words: change them there. -->
+<p align="right">{w['langs']}</p>
+
+<p align="center"><a href="{home}"><img src="docs/img/cover.jpg" alt="{e(t['cover'])}"></a></p>
+
+<h1 align="center">{e(t['h1'])}</h1>
+
+<p align="center">{e(t['faq'][2][0][1])}</p>
+
+<p align="center">
+{nav}</p>
+
+<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w['platforms'])}"></p>
+
+## {t['crash'][0]}
+
+{crash_lead} {t['crash_note']} **[{w['slider']}]({home}#crash)**
+
+{crashes}
+
+{stripes}
+
+## {w['online']}
+
+{t['online_lead']}
+
+{modes}
+
+{stripes}
+
+## {w['city']}
+
+<p align="center"><img src="{art}numbers-{lang}.png" width="880" alt="{e(w['numbers'])}"></p>
+
+{w['tales']}
+
+{tales}
+
+{stripes}
+
+## {t['keys']}
+
+{keys}
+{t['phone']}
+
+## {w['asks']}
+
+{asks}
+{stripes}
+
+{w['foot']}
+"""
+
+
+for words, folder in ((RU, DOCS / "ru"), (EN, DOCS)):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(index(words), encoding="utf-8")
     (folder / "privacy.html").write_text(privacy(words), encoding="utf-8")
     (folder / "about.html").write_text(faq(words), encoding="utf-8")
+# The English pages lived in /en/ till 2026-12-27.
+(DOCS / "en").mkdir(exist_ok=True)
+for page in ("index.html", "about.html", "privacy.html"):
+    to = f"{SITE}/{page.removeprefix('index.html')}"
+    (DOCS / "en" / page).write_text(f'<!doctype html><meta charset="utf-8"><title>RiverD</title><link rel="canonical" href="{to}">'
+                                    f'<script>location.replace("{to}" + location.hash)</script><meta http-equiv="refresh" content="0; url={to}"><a href="{to}">RiverD</a>\n')
 # GitHub Pages: the address the site answers at (the old github.io one leads there by itself).
 (DOCS / "CNAME").write_text(SITE.removeprefix("https://") + "\n")
 (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                   + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>"
-                                            for p in ("/", "/en/", "/about.html", "/en/about.html")) + "</urlset>\n")
+                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html")) + "</urlset>\n")
 # The same answers as one plain file, for assistants (llmstxt.org).
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
-    f"- [Home]({SITE}/en/): trailer, city, multiplayer, crash test\n- [Questions and answers]({SITE}/en/about.html)\n"
-    f"- [Privacy]({SITE}/en/privacy.html)\n- [Russian version]({SITE}/)\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
+    f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n- [Questions and answers]({SITE}/about.html)\n"
+    f"- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
     + f"\n{EN['phone']}\n", encoding="utf-8")
 # IndexNow: the key that proves the site is ours to Bing (ChatGPT and Copilot search through it) and Yandex.
 (DOCS / f"{INDEXNOW}.txt").write_text(INDEXNOW)
 (DOCS / ".nojekyll").touch()
+(DOCS.parent / "README.md").write_text(readme(EN), encoding="utf-8")
+(DOCS.parent / "README.ru.md").write_text(readme(RU), encoding="utf-8")
 print("built")

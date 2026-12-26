@@ -1,50 +1,138 @@
-<p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
+<!-- Made by tools/build.py from the site's words: change them there. -->
+<p align="right"><b>English</b> · <a href="README.ru.md">Русский</a></p>
 
-[![RiverD](docs/img/cover.jpg)](https://riverd.org)
+<p align="center"><a href="https://riverd.org/"><img src="docs/img/cover.jpg" alt="An orange muscle car outruns two police cars on Ocean Drive. Painted from a frame of the game."></a></p>
 
-# <img src="docs/img/icon.png" width="56" align="center" alt=""> RiverD
+<h1 align="center">Miami Beach, the seventies. The key is in the ignition.</h1>
 
-Свободная езда по Майами-Бич 70-х: трафик, полиция с погонями, живые люди на улицах, машины мнутся, горят и взрываются. Одному или с друзьями по сети.
+<p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city.</p>
 
-**[Сайт и трейлер](https://riverd.org/)**
+<p align="center">
+<a href="https://riverd.org/#trailer"><img src="docs/img/readme/nav-0-en.png" width="168" alt="Trailer"></a>
+<a href="https://riverd.org/#city"><img src="docs/img/readme/nav-1-en.png" width="168" alt="The city"></a>
+<a href="https://riverd.org/#online"><img src="docs/img/readme/nav-2-en.png" width="168" alt="Multiplayer"></a>
+<a href="https://riverd.org/#crash"><img src="docs/img/readme/nav-3-en.png" width="168" alt="Crash test"></a>
+<a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="168" alt="Questions"></a>
+</p>
 
-**Скоро.** Игра ещё делается, скачать её пока нельзя. Готовим версии для Windows, macOS, Linux, Android и iPhone.
+<p align="center"><img src="docs/img/readme/platforms-en.png" width="880" alt="Coming soon: Windows, macOS, Linux, Android, iPhone"></p>
 
-## Игра по сети
+## Crash test
 
-До восьми машин, три режима: «Езда», «Сифа», «Коп и беглец». По общему Wi-Fi друзья увидят игру в списке; сервер для игры через интернет, по коду из пяти букв, ещё готовим. Нужна **одинаковая версия игры у всех**.
+One car, one wall. You pick the speed. All of it filmed in the game: a real hit, the dents worked out by its physics. **[Drag the speed slider on the site](https://riverd.org/#crash)**
 
-## Управление
+<table>
+<tr><td width="25%"><img src="docs/img/crash-0-800.webp" alt="An orange muscle car standing in the street, whole"></td><td width="25%"><img src="docs/img/crash-30-800.webp" alt="The same car: a bent grille, a scratch on the hood"></td><td width="25%"><img src="docs/img/crash-60-800.webp" alt="The hood and the bumper lie on the asphalt, the windscreen is cracked, steam rises"></td><td width="25%"><img src="docs/img/crash-120-800.webp" alt="The nose is crushed, the hood has flown into the oncoming lane, steam everywhere"></td></tr>
+<tr><td align="center" valign="top"><b>0 km/h</b><br>Not a scratch. Yet.</td><td align="center" valign="top"><b>30 km/h</b><br>A bent grille and a scratch on the hood. Let&#x27;s say it was like that already.</td><td align="center" valign="top"><b>60 km/h</b><br>The hood and the bumper are having a lie-down. Cracked windscreen, steam from the nose.</td><td align="center" valign="top"><b>120 km/h</b><br>The nose got shorter and the hood changed lanes. The insurance company isn&#x27;t picking up.</td></tr>
+</table>
 
-| | Клавиатура | Геймпад |
-|---|---|---|
-| Газ, тормоз, руль | WASD или стрелки | Курки, левый стик |
-| Ручник | Пробел | A |
-| Пробуксовка | Shift | X |
-| Гудок | H | RB |
-| Камера | C | Y |
-| Пауза | Esc | Start |
+<img src="docs/img/readme/stripes.png" width="100%" alt="">
 
-На телефоне кнопки на экране.
+## Multiplayer, up to eight cars
 
-## Как выглядит
+Up to eight cars in one city. Phones, Windows, Mac and Linux play together.
 
-Кадры из игры. Обложка сверху — рисунок нейросети по одному из них.
+<table>
+<tr><td width="33%"><a href="https://riverd.org/#online"><img src="docs/img/readme/drive.webp" alt="Three friends&#x27; cars in a convoy along the beach, between the parasols"></a></td><td width="33%"><a href="https://riverd.org/#online"><img src="docs/img/readme/tag.webp" alt="A car with a red marker over its roof catches up with another"></a></td><td width="33%"><a href="https://riverd.org/#online"><img src="docs/img/readme/cop.webp" alt="A patrol car chases a runaway towards the sea"></a></td></tr>
+<tr><td valign="top"><b>Drive</b><br>No rules. Three of us went to watch the sunset, drove down the beach in a line and honked all the way. Nobody remembers the sunset. They are still looking for the parasols.</td><td valign="top"><b>Tag</b><br>A red marker hangs over one car. Catch somebody, bump them, and they are it; their bump back does not count for three seconds. Whoever stays clean the longest wins. Friendship usually lasts until the second bump.</td><td valign="top"><b>Cop and robber</b><br>One of you gets the patrol car and the siren, the rest run. Spin a runaway round or pin him for three seconds and he is caught, so now he does the chasing. Whoever stays free the longest wins. One cop got so carried away that he finished the chase swimming.</td></tr>
+</table>
 
-![Ocean Drive с высоты](docs/img/drive.webp)
-![Пляж](docs/img/beach.webp)
-![Парк с пальмами у океана](docs/img/park.webp)
-![Улица с прохожими](docs/img/streets.webp)
-![Перекрёсток и патруль](docs/img/corner.webp)
+<img src="docs/img/readme/stripes.png" width="100%" alt="">
 
-## Авторы и лицензии
+## The city
 
-Создатель игры — [Roman Shamagin](https://github.com/Romaxa55).
+<p align="center"><img src="docs/img/readme/numbers-en.png" width="880" alt="2,256 buildings, 4,013 palms, 2,778 parked cars, 2 × 4 km of South Beach, up to 8 cars online"></p>
 
-Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt), тот же список есть в самой игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs.
+The real South Beach from open maps, taken back to the seventies. The stories about it are made up:
 
-Вопрос или идея — [напишите](../../issues).
+<table>
+<tr><td width="50%" valign="top"><img src="docs/img/veranda-800.webp" alt="Three men sit in the sun by a shop window"><br><b>A dollar on the hood</b><br>The old men by the window know a chase by its sound. They bet a dollar on which corner the patrol car will lose its hood. Once the hood landed right at their feet. They still argue over whose dollar it was.</td><td width="50%" valign="top"><img src="docs/img/busker-800.webp" alt="A street musician with a guitar on the pavement"><br><b>The same old song</b><br>The guitarist is here every day. They say five patrol cars once tore past and a pole came down, and he played on to the chorus before he looked up. Then he asked them to keep it down.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/img/domino-800.webp" alt="A game of dominoes at a table in the park"><br><b>The endless game</b><br>This game of dominoes is older than the traffic light on the corner. Cars have flattened the table twice. The players jumped aside, swore, stood it up again and remembered whose turn it was.</td><td width="50%" valign="top"><img src="docs/img/sea-800.webp" alt="An orange car with black stripes sinking in the sea"><br><b>He drove into the sea</b><br>They chased him right across the beach and he never turned. The car floated a little and went down. The police waited on the shore till evening. Next morning an orange one just like it was seen in town.</td></tr>
+<tr><td width="50%" valign="top"><img src="docs/img/garage-800.webp" alt="A repair shop under a canopy: the lift and the mechanics"><br><b>No questions asked</b><br>The car crawled in all dents, smoke pouring from under the hood. The mechanic walked round it and said: “Parking, were you?” Up it went, a bit of banging, down again: good as new. They ask nothing else here.</td><td width="50%" valign="top"><img src="docs/img/hydrant-800.webp" alt="Water shoots out of a broken hydrant, an orange car beside it"><br><b>The corner fountain</b><br>The hydrant on this corner gets knocked over so often that the neighbours call it the fountain. On a hot day somebody always sighs: “Isn&#x27;t it time someone missed the turn again?”</td></tr>
+</table>
 
----
+<img src="docs/img/readme/stripes.png" width="100%" alt="">
 
-Здесь лежит сайт игры (`docs/`, страницы собирает `python3 -I tools/build.py`). Кода игры здесь нет.
+## Controls
+
+| | Keyboard | Gamepad |
+| :- | :- | :- |
+| Throttle, brake, steering | WASD or arrows | Triggers, left stick |
+| Handbrake | Space | A |
+| Burnout | Shift | X |
+| Horn | H | RB |
+| Camera | C | Y |
+| Pause | Esc | Start |
+
+On a phone the buttons are on the screen; steer with a stick or by tilting.
+
+## Questions and answers
+
+<details>
+<summary><b>When does it come out, and on what?</b></summary>
+
+RiverD is still being made: there is no release date or price yet and nothing to download. Versions for Windows, macOS, Linux, Android and iPhone are in the works. The links will appear on riverd.org.
+
+</details>
+
+<details>
+<summary><b>Is the city real?</b></summary>
+
+Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs.
+
+</details>
+
+<details>
+<summary><b>How do the police work?</b></summary>
+
+The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you.
+
+</details>
+
+<details>
+<summary><b>What can you destroy?</b></summary>
+
+Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water.
+
+</details>
+
+<details>
+<summary><b>Is there multiplayer?</b></summary>
+
+Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code.
+
+</details>
+
+<details>
+<summary><b>Are there missions or a story?</b></summary>
+
+No. The game is about the driving itself: pick a street and go.
+
+</details>
+
+<details>
+<summary><b>Do I need an account?</b></summary>
+
+No. The game asks for no registration and collects no statistics.
+
+</details>
+
+<details>
+<summary><b>Who makes RiverD?</b></summary>
+
+It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: support@riverd.org.
+
+</details>
+
+<details>
+<summary><b>Is RiverD related to riverd.com or riverd.app?</b></summary>
+
+No. riverd.com makes instruments for skin analysis and riverd.app is booking software. The game lives at riverd.org.
+
+</details>
+
+<img src="docs/img/readme/stripes.png" width="100%" alt="">
+
+**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues).
+
+Created by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.

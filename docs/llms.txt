@@ -6,10 +6,10 @@ Updated 2026-12-27. Contact: support@riverd.org.
 
 ## Pages
 
-- [Home](https://riverd.org/en/): trailer, city, multiplayer, crash test
-- [Questions and answers](https://riverd.org/en/about.html)
-- [Privacy](https://riverd.org/en/privacy.html)
-- [Russian version](https://riverd.org/)
+- [Home](https://riverd.org/): trailer, city, multiplayer, crash test
+- [Questions and answers](https://riverd.org/about.html)
+- [Privacy](https://riverd.org/privacy.html)
+- [Russian version](https://riverd.org/ru/)
 - [Credits and licences](https://github.com/Romaxa55/RiverD-public/blob/main/CREDITS.txt)
 
 ## Questions and answers
@@ -36,7 +36,7 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 
 ### Is there multiplayer?
 
-Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. It already works over a shared Wi-Fi; the server for playing over the internet, with a five-letter code, is still being set up.
+Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code.
 
 ### Are there missions or a story?
 
