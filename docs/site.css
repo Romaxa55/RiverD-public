@@ -188,7 +188,9 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .deck li a.on { transform: translateX(-.6rem); }
   .js .deck { position: absolute; inset: 0 0 0 auto; width: min(31rem, 44vw); padding-top: 2.9rem; padding-bottom: .6rem; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, transparent, rgb(43 20 30 / .82) 22%, var(--plum)); padding-left: clamp(3rem, 6vw, 6rem); }
   .js .places { position: relative; min-height: min(62dvh, 40vw); }
-  .js .places li { width: 34%; margin: 0 0 1rem; padding: .8rem 1rem .8rem 0; }
+  .js .places li { width: 34%; margin: 0 0 .5rem; padding: .3rem 1rem .3rem 0; }
+  .js .places li.on { padding-top: .5rem; padding-bottom: .6rem; line-height: 1.45; }
+  #city h2 { margin-bottom: .9rem; }
   .js .places h3 { font-size: 1.4rem; line-height: 1.2; }
   .js .places li p { display: none; }
   .js .places li img { position: absolute; top: 0; right: 0; width: 62%; opacity: 0; transition: opacity .25s; }
