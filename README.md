@@ -133,6 +133,6 @@ No. riverd.com makes instruments for skin analysis and riverd.app is booking sof
 
 <img src="docs/img/readme/stripes.png" width="100%" alt="">
 
-**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues).
+**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues). **Videos:** [YouTube](https://www.youtube.com/@RiverDGame).
 
 Created by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.

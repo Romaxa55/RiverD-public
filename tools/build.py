@@ -10,6 +10,7 @@ MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
 UPDATED = "2026-12-27"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
+TUBE = "https://www.youtube.com/@RiverDGame"
 
 RU = {
     "lang": "ru", "path": "/ru/", "other": ("../", "en", "English"), "up": "../",
@@ -60,7 +61,7 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("about.html", "Об игре: вопросы и ответы"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
+    "foot": [("about.html", "Об игре: вопросы и ответы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
         ("Что игра не делает", "Не просит аккаунт, не собирает статистику и не читает контакты, фото и место."),
@@ -134,7 +135,7 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("about.html", "About the game: questions and answers"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
+    "foot": [("about.html", "About the game: questions and answers"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
         ("What the game does not do", "It asks for no account, collects no statistics and does not read your contacts, photos or location."),
@@ -163,14 +164,14 @@ RU["readme"] = {
     "platforms": "Скоро: Windows, macOS, Linux, Android, iPhone", "slider": "Подвигай ползунок скорости на сайте", "online": "По сети, до восьми машин",
     "city": "Город", "numbers": "2256 домов, 4013 пальм, 2778 машин у обочин, 2 × 4 км Саут-Бич, до 8 машин по сети",
     "tales": "Настоящий Саут-Бич по открытым картам, возвращённый в семидесятые. А истории про него — выдуманные:", "asks": "Вопросы и ответы",
-    "foot": "**Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues).\n\nСоздатель — [Roman Shamagin](https://github.com/Romaxa55). Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.",
+    "foot": "**Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues). **Ролики:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nСоздатель — [Roman Shamagin](https://github.com/Romaxa55). Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.",
 }
 EN["readme"] = {
     "langs": '<b>English</b> · <a href="README.ru.md">Русский</a>', "nav": ("Trailer", "The city", "Multiplayer", "Crash test", "Questions"),
     "platforms": "Coming soon: Windows, macOS, Linux, Android, iPhone", "slider": "Drag the speed slider on the site", "online": "Multiplayer, up to eight cars",
     "city": "The city", "numbers": "2,256 buildings, 4,013 palms, 2,778 parked cars, 2 × 4 km of South Beach, up to 8 cars online",
     "tales": "The real South Beach from open maps, taken back to the seventies. The stories about it are made up:", "asks": "Questions and answers",
-    "foot": "**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues).\n\nCreated by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.",
+    "foot": "**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues). **Videos:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nCreated by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.",
 }
 e = html.escape
 
@@ -300,7 +301,7 @@ def markup(t: dict) -> str:
             "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "creativeWorkStatus": "In development",
             "gameLocation": {"@type": "Place", "name": "South Beach, Miami Beach, Florida, 1970s"},
             "author": {"@type": "Person", "name": "Roman Shamagin", "url": "https://github.com/Romaxa55"},
-            "sameAs": [REPO], "dateModified": UPDATED}
+            "sameAs": [REPO, TUBE], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED}
     return f'<script type="application/ld+json">{json.dumps(game, ensure_ascii=False)}</script>\n'
 
 
@@ -410,7 +411,7 @@ for page in ("index.html", "about.html", "privacy.html"):
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
     f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n- [Questions and answers]({SITE}/about.html)\n"
-    f"- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
+    f"- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
     + f"\n{EN['phone']}\n", encoding="utf-8")
