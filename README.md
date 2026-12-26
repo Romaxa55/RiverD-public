@@ -8,11 +8,11 @@
 <p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city.</p>
 
 <p align="center">
-<a href="https://riverd.org/#trailer"><img src="docs/img/readme/nav-0-en.png" width="168" alt="Trailer"></a>
-<a href="https://riverd.org/#city"><img src="docs/img/readme/nav-1-en.png" width="168" alt="The city"></a>
-<a href="https://riverd.org/#online"><img src="docs/img/readme/nav-2-en.png" width="168" alt="Multiplayer"></a>
-<a href="https://riverd.org/#crash"><img src="docs/img/readme/nav-3-en.png" width="168" alt="Crash test"></a>
-<a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="168" alt="Questions"></a>
+<a href="https://riverd.org/#trailer"><img src="docs/img/readme/nav-0-en.png" width="19%" alt="Trailer"></a>
+<a href="https://riverd.org/#city"><img src="docs/img/readme/nav-1-en.png" width="19%" alt="The city"></a>
+<a href="https://riverd.org/#online"><img src="docs/img/readme/nav-2-en.png" width="19%" alt="Multiplayer"></a>
+<a href="https://riverd.org/#crash"><img src="docs/img/readme/nav-3-en.png" width="19%" alt="Crash test"></a>
+<a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
 <p align="center"><img src="docs/img/readme/platforms-en.png" width="880" alt="Coming soon: Windows, macOS, Linux, Android, iPhone"></p>

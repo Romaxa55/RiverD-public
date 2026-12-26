@@ -324,7 +324,7 @@ def readme(t: dict) -> str:
     """The repository's front page, of the site's own words; its pictures - tools/readme_art.py."""
     lang, home, art = t["lang"], SITE + t["path"], "docs/img/readme/"
     w = t["readme"]
-    nav = "".join(f'<a href="{home}{to}"><img src="{art}nav-{i}-{lang}.png" width="168" alt="{e(name)}"></a>\n'
+    nav = "".join(f'<a href="{home}{to}"><img src="{art}nav-{i}-{lang}.png" width="19%" alt="{e(name)}"></a>\n'
                   for i, (name, to) in enumerate(zip(w["nav"], ("#trailer", "#city", "#online", "#crash", "about.html"))))
     stripes = f'<img src="{art}stripes.png" width="100%" alt="">'
     _, crash_lead, _, unit, hits = t["crash"]

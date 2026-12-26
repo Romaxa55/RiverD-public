@@ -8,11 +8,11 @@
 <p align="center">RiverD — игра про свободную езду по Майами-Бич семидесятых: открытый город, трафик, прохожие, полицейские погони и машины, которые мнутся и разваливаются от ударов. Миссий, таймера и финиша нет. Играть можно одному или по сети, до восьми машин в одном городе.</p>
 
 <p align="center">
-<a href="https://riverd.org/ru/#trailer"><img src="docs/img/readme/nav-0-ru.png" width="168" alt="Трейлер"></a>
-<a href="https://riverd.org/ru/#city"><img src="docs/img/readme/nav-1-ru.png" width="168" alt="Город"></a>
-<a href="https://riverd.org/ru/#online"><img src="docs/img/readme/nav-2-ru.png" width="168" alt="По сети"></a>
-<a href="https://riverd.org/ru/#crash"><img src="docs/img/readme/nav-3-ru.png" width="168" alt="Краш-тест"></a>
-<a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="168" alt="Вопросы"></a>
+<a href="https://riverd.org/ru/#trailer"><img src="docs/img/readme/nav-0-ru.png" width="19%" alt="Трейлер"></a>
+<a href="https://riverd.org/ru/#city"><img src="docs/img/readme/nav-1-ru.png" width="19%" alt="Город"></a>
+<a href="https://riverd.org/ru/#online"><img src="docs/img/readme/nav-2-ru.png" width="19%" alt="По сети"></a>
+<a href="https://riverd.org/ru/#crash"><img src="docs/img/readme/nav-3-ru.png" width="19%" alt="Краш-тест"></a>
+<a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
 <p align="center"><img src="docs/img/readme/platforms-ru.png" width="880" alt="Скоро: Windows, macOS, Linux, Android, iPhone"></p>
