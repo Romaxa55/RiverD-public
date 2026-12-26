@@ -84,7 +84,23 @@ footer p { margin: 0; }
 .js .screen .inside { min-height: calc(100dvh - var(--bar) - var(--radio)); display: flex; flex-direction: column; justify-content: center; }
 #trailer .inside { align-items: center; }
 #trailer h2 { display: none; }
-#trailer video { width: min(100%, calc((100dvh - var(--bar) - var(--radio) - 7rem) * 16 / 9)); margin-bottom: 1rem; }
+/* The trailer runs on a set of the seventies; the logo's stripes pass behind it from edge to edge. */
+#trailer { --edge: .7rem; --panel: 0rem; --rest: 9rem; }
+#trailer .inside { position: relative; isolation: isolate; overflow: hidden; }
+#trailer p { margin: 0; }
+.tv { position: relative; width: min(100%, calc((100dvh - var(--bar) - var(--radio) - var(--rest)) * 16 / 9 + var(--panel) + 2 * var(--edge))); margin-bottom: 1.6rem; padding: var(--edge); display: flex; flex-direction: column; background: linear-gradient(#fff8e6, var(--cream) 12%, #ecd3a0); border-radius: 1.6rem; box-shadow: inset 0 -.3rem 0 #cfae74, 0 1rem 2.2rem rgb(0 0 0 / .45); }
+.tv::before { content: ""; position: absolute; z-index: -1; left: -100vw; right: -100vw; top: 50%; height: 7.5rem; transform: translateY(-50%); background: linear-gradient(var(--sun) 0 30%, transparent 30% 35%, var(--coral) 35% 65%, transparent 65% 70%, var(--teal) 70%); }
+.tv video { flex: 1; min-width: 0; aspect-ratio: 16 / 9; background: #000; border-radius: 1.1rem; box-shadow: 0 0 0 .3rem var(--plum); }
+.tv video:fullscreen { border-radius: 0; box-shadow: none; }
+.panel { display: flex; align-items: center; gap: .8rem; padding: .8rem .4rem .2rem; color: var(--plum); }
+.panel b { margin-right: auto; font: 400 1.5rem/1 Lobster, cursive; }
+.panel i { width: 1.5rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(90deg, transparent 44%, var(--sun) 44% 56%, transparent 56%) 50% 0 / 100% 45% no-repeat, var(--plum); transform: rotate(-50deg); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.panel i + i { transform: rotate(20deg); }
+.playing .panel i { transform: rotate(40deg); }
+.playing .panel i + i { transform: rotate(110deg); }
+.panel s { display: none; flex: 1; width: 100%; background: repeating-linear-gradient(var(--plum) 0 .2rem, transparent .2rem .55rem); }
+.panel u { width: .7rem; aspect-ratio: 1; border-radius: 50%; background: #7d3a2c; }
+.playing .panel u { background: #ff5a2e; box-shadow: 0 0 .7rem #ff5a2e; }
 .js body:not(.page):not(.in-menu) { padding-top: var(--bar); }
 .js body:not(.in-menu) .bar { position: fixed; z-index: 4; inset: 0 0 auto; height: var(--bar); display: flex; flex-wrap: wrap; align-items: center; align-content: start; column-gap: 1.6rem; padding: 0 var(--side); background: var(--plum); }
 .bar a { text-decoration: none; }
@@ -137,6 +153,9 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .deck li a { font-size: 1.5rem; }
   .deck li small { font-size: .95rem; }
   .bar nav a { padding: .4rem .6rem; }
+  #trailer { --edge: .5rem; --rest: 7rem; }
+  .tv { margin-bottom: .8rem; }
+  .panel { display: none; }
 }
 
 /* A desktop or a tablet on its side: the whole window is the game's screen. */
@@ -145,6 +164,14 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .maker { display: block; }
   .maker + label { margin-left: 1.2rem; }
   .inside { padding-top: 1.2rem; padding-bottom: 1.2rem; }
+  #trailer { --edge: 1.2rem; --panel: 9rem; --rest: 9.6rem; }
+  .tv { flex-direction: row; margin-bottom: 2.2rem; }
+  /* Its feet. */
+  .tv::after { content: ""; position: absolute; z-index: -1; left: 12%; right: 12%; bottom: -.7rem; height: 1.2rem; background: linear-gradient(90deg, #7d3a2c 0 5rem, transparent 5rem calc(100% - 5rem), #7d3a2c calc(100% - 5rem)); }
+  .panel { flex: 0 0 var(--panel); flex-direction: column; gap: 1.2rem; padding: .6rem 0 .6rem var(--edge); }
+  .panel b { margin: 0 0 .4rem; font-size: 2rem; }
+  .panel i { width: 4.2rem; }
+  .panel s { display: block; }
   .deck ul { margin: .7rem 0; }
   .deck li a { padding: .1rem 1rem .2rem; }
   .deck p { margin-bottom: .6rem; }

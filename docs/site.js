@@ -57,6 +57,8 @@ addEventListener('pointerup', wake, true); addEventListener('keydown', wake, tru
 document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); else air(); });
 const trailer = document.querySelector('video');
 trailer.addEventListener('play', () => { video = true; air(); });
+// The set's lamp burns and its knobs turn while the film runs.
+for (const now of ['play', 'pause', 'ended']) trailer.addEventListener(now, () => trailer.parentElement.classList.toggle('playing', !trailer.paused));
 for (const end of ['pause', 'ended']) trailer.addEventListener(end, () => { video = false; air(); });
 
 // --- Screens ---

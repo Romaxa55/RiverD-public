@@ -203,8 +203,10 @@ def index(t: dict) -> str:
 <div class="loading" aria-hidden="true"><span>{t['loading']}</span><b>0 %</b><i></i></div>
 </section>
 {screen("trailer", f"""<h2>{e(t['trailer'])}</h2>
-<video controls playsinline preload="none" width="1920" height="1080" poster="{u}media/trailer.webp" aria-label="{e(t['trailer_alt'])}">
-<source src="{u}media/{video}" type="video/mp4"></video><p>{e(t['trailer_note'])}</p>""")}
+<div class="tv"><video controls playsinline preload="none" width="1920" height="1080" poster="{u}media/trailer.webp" aria-label="{e(t['trailer_alt'])}">
+<source src="{u}media/{video}" type="video/mp4"></video>
+<div class="panel" aria-hidden="true"><b>RiverD</b><i></i><i></i><s></s><u></u></div></div>
+<p>{e(t['trailer_note'])}</p>""")}
 {screen("city", f'<h2>{e(t["play"])}</h2><ul class="places">{places}</ul>')}
 {screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ol>{steps}</ol><p class="modes">{e(t['modes'])}</p>""")}
 {screen("controls", f"""<h2>{e(t['keys'])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><p>{e(t['phone'])}</p>""")}
