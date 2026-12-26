@@ -28,7 +28,18 @@ function click(pitch) {
 }
 
 // --- The radio: on from the first press, unless it was turned off here before ---
-const SONGS = [['Manhunt on 5th Avenue', 'manhunt-5th-avenue', 18], ["Cruisin' F Major", 'cruisin-f-major', 47], ['Smoky Night Cruise', 'smoky-night', 79]];
+const SONGS = [
+  ['Manhunt on 5th Avenue', 'manhunt-5th-avenue', 8],
+  ["Cruisin' F Major", 'cruisin-f-major', 17],
+  ['Smoky Night Cruise', 'smoky-night', 26],
+  ['Pursuit in A Minor', 'pursuit-a-minor', 35],
+  ['Dusk on the Causeway', 'dusk-on-the-causeway', 44],
+  ['Downtown Pursuit', 'downtown-pursuit', 53],
+  ['Beach Boulevard Cruise', 'beach-boulevard', 62],
+  ['Chase Momentum', 'chase-momentum', 71],
+  ['Dusk Patrol', 'dusk-patrol', 80],
+  ['Sunny Afternoon Cruise', 'sunny-afternoon', 89],
+];
 const radio = document.querySelector('.radio'), power = $('power'), player = new Audio();
 let song = 0, wanted = kept('radio') !== 'off', video = false;
 player.preload = 'none'; player.volume = .45;
