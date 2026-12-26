@@ -4,21 +4,16 @@ import html
 import pathlib
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
-SITE = "https://riverd.pages.dev"
+SITE = "https://romaxa55.github.io/RiverD-public"
 REPO = "https://github.com/Romaxa55/RiverD-public"
-PAGES = "https://romaxa55.github.io/RiverD-public"
-FILES = ["android", "windows", "macos", "linux"]
-NAMES = {"android": "Android", "windows": "Windows", "macos": "macOS", "linux": "Linux"}
-ASSETS = {o: f"RiverD-{o}.{'apk' if o == 'android' else 'zip'}" for o in FILES}
 
 RU = {
     "lang": "ru", "path": "/", "other": ("en/", "en", "English"), "up": "",
     "title": "RiverD — свободная езда по Майами-Бич 70-х",
-    "about": "Свободная езда по Майами-Бич 70-х, погони и игра по сети. Android, Windows, macOS и Linux.",
+    "about": "Свободная езда по Майами-Бич 70-х, погони и игра по сети. Скоро.",
     "cover": "Оранжевый маслкар уходит от двух полицейских машин по Ocean Drive. Рисунок по кадру из игры.",
     "h1": "Майами-Бич, семидесятые. Ключ в зажигании.",
     "lead": "Езжай куда хочешь: ни миссий, ни таймера, ни финиша. Одному или компанией до восьми человек по сети.",
-    "main": "Скачать", "get": "Скачать для", "version": "Версия",
     "play": "Что происходит в городе",
     "pairs": [
         ("drive", "Ocean Drive с высоты: отели, пальмы, машины и океан", "Ocean Drive, 1970-е",
@@ -35,41 +30,35 @@ RU = {
     "online": "Позови друзей", "online_lead": "Телефон, Windows, Mac и Linux играют вместе. Нужны интернет и одинаковая версия игры у всех.",
     "steps": [("Создай комнату", "В меню «По сети» открой «Ещё» и нажми «Создать комнату»."), ("Скажи код", "Пять букв. Друзья вводят их у себя."), ("Поехали", "До восьми машин в одном городе.")],
     "modes": "Можно просто кататься. Можно играть в сифу: ударил другого — водит он. А в «Копе и беглеце» один на патрульной машине ловит остальных.",
-    "files": "Скачать RiverD", "unit": "МБ",
-    "how": {
-        "android": "Android 10 и новее. Открой файл на телефоне и разреши установку из этого источника.",
-        "windows": "Windows 10 и 11. Распакуй и запусти RiverD.exe. Если появится SmartScreen: «Подробнее», потом «Выполнить в любом случае».",
-        "macos": "Распакуй и запусти RiverD. Если macOS не даёт открыть: «Системные настройки», «Конфиденциальность и безопасность», «Всё равно открыть».",
-        "linux": "64 бита. Распакуй и запусти RiverD.x86_64.",
-    },
-    "file": "Скачать", "first": "Первый запуск дольше следующих: игра строит город и готовит графику. Это ранняя версия, она может тормозить и падать. Сборки для iPhone пока нет.",
+    "soon": ("Скоро", "RiverD ещё делается, скачать её пока нельзя.",
+             "Готовим версии для Windows, macOS, Linux, Android и iPhone. Когда игра выйдет, ссылка появится здесь.", "Следить на GitHub"),
     "keys": "Управление", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
     "phone": "На телефоне кнопки на экране, рулить можно стиком или наклоном.",
-    "menu": [("download", "Скачать", "Android, Windows, macOS, Linux"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Полиция, разрушения, прохожие"),
+    "menu": [("soon", "Скоро", "Игра ещё делается"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Полиция, разрушения, прохожие"),
              ("online", "По сети", "До восьми машин в одном городе"), ("controls", "Управление", "Клавиатура, геймпад, телефон")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [(REPO + "/issues", "Сообщить об ошибке"), (REPO + "/releases", "Все версии"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
+    "foot": [(REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
         ("Что игра не делает", "Не просит аккаунт, не собирает статистику и не читает контакты, фото и место."),
         ("Что хранится на устройстве", "Настройки, имя для игры по сети, готовый город и журнал работы игры. Они удаляются вместе с данными игры."),
         ("Что уходит в сеть", "Только когда ты играешь по сети. Через сервер комнат проходят имя, которое ты ввёл, и ход игры: где машины и что с ними. Серверу виден твой IP-адрес, без него соединение невозможно."),
+        ("Рация", "Микрофон работает, только пока ты держишь кнопку рации в игре по сети. Голос слышат игроки твоей комнаты. Он идёт к ним напрямую или через сервер комнат и нигде не записывается."),
         ("Что остаётся на сервере", "Служебный журнал: когда создана комната, кто вошёл и вышел (имя и IP-адрес), отказы. Он нужен, чтобы чинить связь."),
-        ("Сайт", "Сайт не ставит cookies и счётчики. В браузере он запоминает только, включены ли радио и звуки. Номер версии и размеры файлов он спрашивает у GitHub, файлы тоже лежат там, поэтому GitHub видит твой IP-адрес."),
+        ("Сайт", "Сайт не ставит cookies и счётчики. В браузере он запоминает только, включены ли радио и звуки. Сайт лежит на GitHub, поэтому GitHub видит твой IP-адрес."),
         ("Вопросы", "Напиши в раздел ошибок на GitHub. Ссылка внизу страницы."),
     ]), "home": "На главную",
 }
 EN = {
     "lang": "en", "path": "/en/", "other": ("../", "ru", "Русский"), "up": "../",
     "title": "RiverD: open driving in 1970s Miami Beach",
-    "about": "Open driving in 1970s Miami Beach, police chases and online play. Android, Windows, macOS and Linux.",
+    "about": "Open driving in 1970s Miami Beach, police chases and online play. Coming soon.",
     "cover": "An orange muscle car outruns two police cars on Ocean Drive. Painted from a frame of the game.",
     "h1": "Miami Beach, the seventies. The key is in the ignition.",
     "lead": "Drive wherever you like: no missions, no timer, no finish line. Alone, or with up to eight people online.",
-    "main": "Download", "get": "Download for", "version": "Version",
     "play": "What goes on in the city",
     "pairs": [
         ("drive", "Ocean Drive from above: hotels, palms, cars and the ocean", "Ocean Drive, 1970s",
@@ -86,30 +75,25 @@ EN = {
     "online": "Bring your friends", "online_lead": "Phones, Windows, Mac and Linux play together. Everyone needs the internet and the same version of the game.",
     "steps": [("Make a room", "In Multiplayer, open More and press Create room."), ("Share the code", "Five letters. Your friends type them in."), ("Drive", "Up to eight cars in one city.")],
     "modes": "Just cruise, or play tag: hit another car and they are it. In Cop and Runner one patrol car hunts everybody else.",
-    "files": "Download RiverD", "unit": "MB",
-    "how": {
-        "android": "Android 10 or newer. Open the file on the phone and allow installing from this source.",
-        "windows": "Windows 10 and 11. Unzip and run RiverD.exe. If SmartScreen appears, choose More info, then Run anyway.",
-        "macos": "Unzip and run RiverD. If macOS refuses, go to System Settings, Privacy & Security, Open Anyway.",
-        "linux": "64-bit. Unzip and run RiverD.x86_64.",
-    },
-    "file": "Download", "first": "The first start takes longer than the next ones: the game builds the city and prepares the graphics. This is an early version and may stutter or crash. The game is in English and Russian. There is no iPhone build yet.",
+    "soon": ("Coming soon", "RiverD is still being made, so there is nothing to download yet.",
+             "Versions for Windows, macOS, Linux, Android and iPhone are in the works. The link will appear here when the game is out.", "Follow on GitHub"),
     "keys": "Controls", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
     "phone": "On a phone the buttons are on the screen; steer with a stick or by tilting.",
-    "menu": [("download", "Download", "Android, Windows, macOS, Linux"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Police, wrecks, people"),
+    "menu": [("soon", "Coming soon", "The game is still being made"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Police, wrecks, people"),
              ("online", "Multiplayer", "Up to eight cars in one city"), ("controls", "Controls", "Keyboard, gamepad, phone")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [(REPO + "/issues", "Report a bug"), (REPO + "/releases", "All versions"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
+    "foot": [(REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
         ("What the game does not do", "It asks for no account, collects no statistics and does not read your contacts, photos or location."),
         ("What is kept on your device", "Settings, your online name, the city once built, and the game's log. They go away with the game's data."),
         ("What is sent", "Only when you play online. The room server passes on the name you typed and the course of the game: where the cars are and what happens to them. The server sees your IP address; no connection is possible without it."),
+        ("The radio", "The microphone works only while you hold the radio button in an online game. The players in your room hear you. Your voice reaches them directly or through the room server and is not recorded anywhere."),
         ("What stays on the server", "A service log: when a room was made, who joined and left (name and IP address), refusals. It is there to fix connection problems."),
-        ("This site", "It sets no cookies and has no counters. Your browser only remembers whether the radio and the sounds are on. It asks GitHub for the version and the file sizes, and the files are there too, so GitHub sees your IP address."),
+        ("This site", "It sets no cookies and has no counters. Your browser only remembers whether the radio and the sounds are on. The site is hosted on GitHub, so GitHub sees your IP address."),
         ("Questions", "Write in the issues section on GitHub. The link is below."),
     ]), "home": "Home",
 }
@@ -175,31 +159,26 @@ def index(t: dict) -> str:
     places = "".join(f'<li><h3><button type="button">{e(h)}</button></h3><p>{e(p)}</p>{picture(t, n, a, sizes="(max-width: 599px) 100vw, 60vw")}</li>\n'
                      for n, a, h, p in t["pairs"])
     steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
-    files = "".join(
-        f'<li data-os="{o}"><h3>{NAMES[o]}</h3><p>{e(t["how"][o])}</p><a class="button" '
-        f'href="{REPO}/releases/latest/download/{ASSETS[o]}">{t["file"]}<span data-file="{ASSETS[o]}" '
-        f'data-unit="{t["unit"]}"></span></a></li>\n' for o in FILES)
     head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
     rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
     video = "riverd-trailer.mp4"
     radio, on, off, other = t["radio"]
-    # Safari wants ranges (206), which GitHub's pages answer and Cloudflare's do not: that address first.
+    soon, state, plans, follow = t["soon"]
     body = f"""<header class="bar"><a class="home" href="#menu">RiverD</a><nav>{tabs}</nav><a class="back" href="#menu"><kbd>Esc</kbd> {t['nav']}</a></header>
 <main>
 <section class="screen" id="menu" tabindex="-1">
 <div class="cover">{picture(t, "cover", t["cover"], 'fetchpriority="high"')}<canvas width="1600" height="900" data-mask="{u}img/smoke.png" aria-hidden="true"></canvas></div>
 <div class="deck"><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
-<nav><ul>{menu}</ul></nav>
-<p class="version"><span hidden>{t['version']} <a id="version" href="{REPO}/releases/latest"></a></span></p></div>
+<nav><ul>{menu}</ul></nav></div>
 <div class="loading" aria-hidden="true"><span>{t['loading']}</span><b>0 %</b><i></i></div>
 </section>
 {screen("trailer", f"""<h2>{e(t['trailer'])}</h2>
 <video controls playsinline preload="none" width="1920" height="1080" poster="{u}media/trailer.webp" aria-label="{e(t['trailer_alt'])}">
-<source src="{PAGES}/media/{video}" type="video/mp4"><source src="{u}media/{video}" type="video/mp4"></video><p>{e(t['trailer_note'])}</p>""")}
+<source src="{u}media/{video}" type="video/mp4"></video><p>{e(t['trailer_note'])}</p>""")}
 {screen("city", f'<h2>{e(t["play"])}</h2><ul class="places">{places}</ul>')}
 {screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ol>{steps}</ol><p class="modes">{e(t['modes'])}</p>""")}
 {screen("controls", f"""<h2>{e(t['keys'])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table><p>{e(t['phone'])}</p>""")}
-{screen("download", f'<h2>{e(t["files"])}</h2><ul class="files">{files}</ul><p>{e(t["first"])}</p>')}
+{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>')}
 </main>
 <div class="radio" role="group" aria-label="{radio}" data-media="{u}media/" hidden>
 <button type="button" id="power" data-on="{on}" data-off="{off}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>

@@ -1,5 +1,4 @@
 // The site as a game: one screen at a time, a menu for the keys, a car radio. Without this script - a plain page.
-const REPO = 'Romaxa55/RiverD-public';
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kept = (key, value) => {
@@ -226,20 +225,3 @@ if (!seen) {
   };
   requestAnimationFrame(tick);
 }
-
-// --- The visitor's own system first; the version and the sizes of the latest release ---
-const agent = navigator.userAgent;
-const own = /Android/.test(agent) ? 'android' : /iPhone|iPad/.test(agent) ? '' : /Windows/.test(agent) ? 'windows'
-  : /Mac/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : '';
-const row = own && document.querySelector(`[data-os="${own}"]`);
-if (row) { row.classList.add('mine'); row.parentElement.prepend(row); }
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => (r.ok ? r.json() : null)).then((release) => {
-  if (!release) return;
-  const version = $('version');
-  version.textContent = release.tag_name;
-  version.parentElement.hidden = false;
-  for (const asset of release.assets) {
-    const size = document.querySelector(`[data-file="${asset.name}"]`);
-    if (size) size.textContent = ` ${Math.round(asset.size / 1048576)} ${size.dataset.unit}`;
-  }
-}).catch(() => {});

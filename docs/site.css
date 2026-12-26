@@ -39,7 +39,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .deck li a { display: block; padding: .35rem 1rem; text-decoration: none; font: 400 1.85rem/1.15 Lobster, cursive; transition: transform .15s; }
 .deck li small { display: block; font: 400 1rem/1.35 Onest, sans-serif; }
 .deck li a.on { background: var(--sun); color: var(--plum); }
-.version { margin: 0; }
 .loading { display: none; }
 
 .places { list-style: none; margin: 0; padding: 0; }
@@ -53,12 +52,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #controls table { border-collapse: collapse; width: 100%; max-width: 60rem; margin-bottom: 1.5rem; font-size: 1.15rem; }
 #controls th, #controls td { text-align: left; padding: .7rem 1.5rem .7rem 0; border-bottom: 1px solid var(--plum-soft); vertical-align: top; }
 #controls td:first-child { font-weight: 600; }
-#download { background: var(--cream); color: var(--plum); --e2: var(--sun); }
-.files { list-style: none; margin: 1.5rem 0; padding: 0; }
-.files li { display: grid; grid-template-columns: 7rem 1fr auto; gap: .4rem 2rem; align-items: center; padding: .9rem 0; border-top: 3px solid var(--plum); }
-.files li p { margin: 0; }
-.files .button { min-width: 10rem; }
-.files .mine .button { background: var(--coral); color: var(--plum); }
+#soon { background: var(--cream); color: var(--plum); --e2: var(--sun); }
 
 .bar, .wipe { display: none; }
 .radio { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; height: var(--radio); display: flex; align-items: center; gap: 1rem; padding: 0 var(--side); background: var(--plum); border-top: 3px solid var(--coral); }
@@ -119,7 +113,6 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .places li img { grid-area: 1 / 2 / 3 / 3; }
 }
 @media (max-width: 699px) {
-  .files li { grid-template-columns: 1fr; }
   #controls table { font-size: 1rem; }
   #controls th, #controls td { padding-right: .7rem; }
   #controls th:last-child, #controls td:last-child { padding-right: 0; }
@@ -152,8 +145,6 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .maker { display: block; }
   .maker + label { margin-left: 1.2rem; }
   .inside { padding-top: 1.2rem; padding-bottom: 1.2rem; }
-  .files { margin: .8rem 0; }
-  .files li { padding: .75rem 0; }
   .deck ul { margin: .7rem 0; }
   .deck li a { padding: .1rem 1rem .2rem; }
   .deck p { margin-bottom: .6rem; }

@@ -1,4 +1,5 @@
-# Сайт (docs/) на Cloudflare Pages, проект riverd: https://riverd.pages.dev. На каждый push в main, где менялся сайт.
+# Запасной адрес: Cloudflare Pages, проект riverd. Сам сайт — GitHub Pages из docs/: https://romaxa55.github.io/RiverD-public/
+# Без секретов ниже ничего не делает.
 # Секреты: CLOUDFLARE_API_TOKEN (одно право: Cloudflare Pages, Edit) и CLOUDFLARE_ACCOUNT_ID.
 # Actions прибиты к коммиту, wrangler к версии: новый выпуск не получит токен без правки этого файла.
 name: Site
