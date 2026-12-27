@@ -17,6 +17,7 @@ UPDATED = "2026-12-27"  # the day the words last changed: the about page, the si
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
+COUNT = "phc_A4TeouvoVaedqgnxVRdWw5Q5WnBq7XD9oGrcCSF49dy8"  # PostHog project (EU), public by design: it can only add events
 
 RU = {
     "lang": "ru", "path": "/ru/", "other": ("../", "en", "English"), "up": "../",
@@ -89,7 +90,7 @@ RU = {
         ("Что уходит в сеть", "Только когда ты играешь по сети. Через сервер комнат проходят имя, которое ты ввёл, и ход игры: где машины и что с ними. Серверу виден твой IP-адрес, без него соединение невозможно."),
         ("Рация", "Микрофон работает, только пока ты держишь кнопку рации в игре по сети. Голос слышат игроки твоей комнаты. Он идёт к ним напрямую или через сервер комнат и нигде не записывается."),
         ("Что остаётся на сервере", "Служебный журнал: когда создана комната, кто вошёл и вышел (имя и IP-адрес), отказы. Он нужен, чтобы чинить связь."),
-        ("Сайт", "Сайт не ставит cookies и счётчики. В браузере он запоминает только язык и включены ли радио и звуки. Сайт лежит на GitHub, поэтому GitHub видит твой IP-адрес."),
+        ("Сайт", "Сайт не ставит cookies. Он считает заходы: откуда пришли, примерное место, систему, язык, какие окна открыли и что скачали. Кто именно пришёл, мы не знаем, IP-адрес не сохраняется. Считает PostHog на серверах в Европе. Если в браузере включён запрет отслеживания, сайт не считает ничего. В браузере он запоминает только язык и включены ли радио и звуки. Сайт лежит на GitHub, поэтому GitHub видит твой IP-адрес."),
         ("Вопросы", f"Напиши на {MAIL} или в раздел ошибок на GitHub. Ссылка внизу страницы."),
     ]), "home": "На главную",
     # Plain answers for people and for the assistants people ask: each stands on its own, only what is true today.
@@ -178,7 +179,7 @@ EN = {
         ("What is sent", "Only when you play online. The room server passes on the name you typed and the course of the game: where the cars are and what happens to them. The server sees your IP address; no connection is possible without it."),
         ("The radio", "The microphone works only while you hold the radio button in an online game. The players in your room hear you. Your voice reaches them directly or through the room server and is not recorded anywhere."),
         ("What stays on the server", "A service log: when a room was made, who joined and left (name and IP address), refusals. It is there to fix connection problems."),
-        ("This site", "It sets no cookies and has no counters. Your browser only remembers the language and whether the radio and the sounds are on. The site is hosted on GitHub, so GitHub sees your IP address."),
+        ("This site", "It sets no cookies. It counts visits: where they came from, the rough place, the system, the language, the windows opened and what was downloaded. We do not know who came, and the IP address is not kept. PostHog does the counting, on servers in the EU. If your browser asks not to be tracked, nothing is counted. Your browser only remembers the language and whether the radio and the sounds are on. The site is hosted on GitHub, so GitHub sees your IP address."),
         ("Questions", f"Write to {MAIL} or in the issues section on GitHub. The link is below."),
     ]), "home": "Home",
     "faq": ("What is RiverD", "Updated", [
@@ -250,7 +251,8 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
 <nav>{''.join(foot_link(h, n) for h, n in t['foot'])}</nav>
 <p>{maker(t)}. {e(t['small'])}</p>
 </footer>
-{script}</body>
+{script}<script src="{u}count.js" data-key="{COUNT}" defer></script>
+</body>
 </html>
 """
 
