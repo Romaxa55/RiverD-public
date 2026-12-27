@@ -129,7 +129,7 @@
 <details>
 <summary><b>Кто делает RiverD?</b></summary>
 
-Kerbside Games, маленькая семейная студия. Игра независимая, на движке Godot. Написать: support@riverd.org.
+Автор игры — Roman Shamagin (github.com/Romaxa55). Издаёт Kerbside Games, маленькая семейная студия. Движок — Godot. Написать: support@riverd.org.
 
 </details>
 
@@ -144,4 +144,4 @@ Kerbside Games, маленькая семейная студия. Игра не�
 
 **Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues). **Ролики:** [YouTube](https://www.youtube.com/@RiverDGame).
 
-Создатель — Kerbside Games. Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.
+Автор — [Roman Shamagin](https://github.com/Romaxa55), издатель — Kerbside Games. Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.

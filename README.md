@@ -129,7 +129,7 @@ We read RiverD as River Drive: a road by the water, like the ones the city is ma
 <details>
 <summary><b>Who makes RiverD?</b></summary>
 
-Kerbside Games, a small family studio. It is an independent game made with the Godot engine. Contact: support@riverd.org.
+RiverD is created by Roman Shamagin (github.com/Romaxa55) and published by Kerbside Games, a small family studio. It is made with the Godot engine. Contact: support@riverd.org.
 
 </details>
 
@@ -144,4 +144,4 @@ No. riverd.com makes instruments for skin analysis and riverd.app is booking sof
 
 **Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues). **Videos:** [YouTube](https://www.youtube.com/@RiverDGame).
 
-Created by Kerbside Games. The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.
+Created by [Roman Shamagin](https://github.com/Romaxa55), published by Kerbside Games. The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.

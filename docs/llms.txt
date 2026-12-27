@@ -55,7 +55,7 @@ We read RiverD as River Drive: a road by the water, like the ones the city is ma
 
 ### Who makes RiverD?
 
-Kerbside Games, a small family studio. It is an independent game made with the Godot engine. Contact: support@riverd.org.
+RiverD is created by Roman Shamagin (github.com/Romaxa55) and published by Kerbside Games, a small family studio. It is made with the Godot engine. Contact: support@riverd.org.
 
 ### Is RiverD related to riverd.com or riverd.app?
 
