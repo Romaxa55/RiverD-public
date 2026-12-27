@@ -5,7 +5,7 @@ import zipfile
 
 e = html.escape
 DIR = pathlib.Path(__file__).resolve().parent.parent / "docs" / "press"
-SHOTS = ("chase-police", "crash-police", "crash-pole", "drive-ocean", "drive-shops", "drive-park")
+SHOTS = ("jump-dune", "chase-roof", "into-the-sea", "car-fire", "hydrant-wreck", "past-the-cafe")
 VIDEOS = (("Z05d4XQd9QE", 0), ("Pi1dRqxBvZU", 1), ("n9uL_PmUrps", 2))
 WORDS = {
     "en": {
@@ -23,8 +23,7 @@ WORDS = {
         "made": ("How it is made", "The cover is painted by a neural network from a frame of the game; the screenshots are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. All the authors and licences are in {credits}."),
         "credits": "the credits", "shots": "Screenshots", "shots_note": "1920 by 1080. Press a picture to open it in full size.",
         "art": ("Logo and cover", [("logo.png", "Logo, transparent PNG"), ("cover.jpg", "Cover"), ("icon.png", "Icon")]),
-        "alts": ("A police car beside the orange muscle car", "The orange car and a police car collide at a crossing", "The car on its nose against a broken street pole",
-                 "The orange car drives by the park and the hotels", "A street with shops and traffic", "A pink hotel and palms by the park"),
+        "alts": ("The orange muscle car in the air over a dune", "Four patrol cars chase the orange car and a taxi, seen from a roof", "The orange car drives into the sea by the beach", "A wrecked car burns by a cafe, a fireman beside it", "The orange car crushed at a broken hydrant", "The orange car passes a street cafe"),
         "videos": ("Videos", ("Trailer", "A rookie cop misses the turn", "Smoke off the line")),
         "use": ("How you may use this", "The pictures and videos on this page may be used in articles, reviews and videos about RiverD. You may also record and stream the game. A link to riverd.org is welcome."),
         "about": "RiverD press kit: facts, descriptions, screenshots, logo and videos of the open-world driving game set in 1970s Miami Beach.", "foot": "Press kit"},
@@ -43,8 +42,7 @@ WORDS = {
         "made": ("Как сделано", "Обложка — рисунок нейросети по кадру из игры, снимки сделаны в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Все авторы и лицензии — {credits}."),
         "credits": "в списке авторов", "shots": "Снимки", "shots_note": "1920 на 1080. Нажми на картинку, чтобы открыть её целиком.",
         "art": ("Логотип и обложка", [("logo.png", "Логотип, прозрачный PNG"), ("cover.jpg", "Обложка"), ("icon.png", "Значок")]),
-        "alts": ("Полицейская машина рядом с оранжевым маслкаром", "Оранжевая и полицейская машины столкнулись на перекрёстке", "Машина уткнулась носом в сломанный столб",
-                 "Оранжевая машина едет между парком и отелями", "Улица с магазинами и трафиком", "Розовый отель и пальмы у парка"),
+        "alts": ("Оранжевый маслкар в воздухе над дюной", "Четыре патруля гонятся за оранжевой машиной, рядом такси, вид с крыши", "Оранжевая машина въезжает в море у пляжа", "У кафе горит разбитая машина, рядом пожарный", "Оранжевая машина разбита о сбитый гидрант", "Оранжевая машина едет мимо уличного кафе"),
         "videos": ("Ролики", ("Трейлер", "Коп-новичок проскочил поворот", "Дым на старте")),
         "use": ("Как это можно использовать", "Картинки и ролики с этой страницы можно брать для статей, обзоров и видео о RiverD. Игру можно записывать и показывать в эфире. Ссылка на riverd.org приветствуется."),
         "about": "RiverD для прессы: факты, описания, снимки, логотип и ролики игры со свободной ездой по Майами-Бич семидесятых.", "foot": "Для прессы"}}
