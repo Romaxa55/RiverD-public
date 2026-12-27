@@ -87,13 +87,13 @@ const wide = matchMedia('(min-width: 900px) and (min-height: 560px) and (min-asp
 const names = [...document.querySelectorAll('.screen')].map((s) => s.id);
 const tabs = [...document.querySelectorAll('.bar nav a')], order = tabs.map((a) => a.hash.slice(1));
 const items = [...document.querySelectorAll('.deck li a')], wipe = document.querySelector('.wipe');
-let current = '';
+let current = '', goal = '', turning = 0;
 function show(name) {
   current = name;
   document.body.classList.toggle('in-menu', wide.matches || name === 'menu');
   document.body.classList.toggle('open', wide.matches && name !== 'menu');
   for (const id of names) $(id).classList.toggle('on', id === name || (wide.matches && id === 'menu'));
-  for (const a of items) a.toggleAttribute('aria-current', a.hash === `#${name}`);
+  for (const a of items) { if (a.hash === `#${name}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
   for (const tab of tabs) tab.classList.toggle('on', tab.hash === `#${name}`);
   if (name !== 'trailer') trailer.pause();
   screenClips(name === 'online');
@@ -104,20 +104,23 @@ function show(name) {
 }
 function go() {
   const name = names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'menu';
-  if (name === current) return;
-  if (!current || still) { show(name); return; }
-  const back = name === 'menu';
+  if (name === goal) return;
+  const first = !goal, back = name === 'menu';
+  goal = name;
+  clearTimeout(turning);
+  const land = () => { show(name); if (!first) (back ? items[chosen] : $(name)).focus({ preventScroll: true }); };
+  if (first || still) { land(); return; }
   noise(.5, back ? 2600 : 500, back ? 500 : 2600, .4);
-  if (wide.matches) { show(name); (back ? items[chosen] : $(name)).focus({ preventScroll: true }); return; }
+  if (wide.matches) { land(); return; }
   wipe.className = 'wipe';
   void wipe.offsetWidth;
   wipe.className = back ? 'wipe go back' : 'wipe go';
-  setTimeout(() => { show(name); if (name !== 'menu') $(name).focus({ preventScroll: true }); else items[chosen].focus({ preventScroll: true }); }, 300);
+  turning = setTimeout(land, 300);
 }
 addEventListener('hashchange', go);
-wide.addEventListener('change', () => show(current));
+wide.addEventListener('change', () => { show(current); for (const pick of picks.values()) pick.look(pick.at); });
 // The site's own pages, opened here as windows. The address changes without a jump: a file on its way is not cut off.
-function open(name) { history.pushState(null, '', `#${name}`); go(); }
+function open(name) { if (location.hash !== `#${name}`) history.pushState(null, '', `#${name}`); go(); }
 for (const link of document.querySelectorAll('[data-open]')) {
   link.href = `#${link.dataset.open}`;
   link.removeAttribute('target');
@@ -139,7 +142,10 @@ const picks = new Map([...document.querySelectorAll('.picks')].map((list) => {
   pick.look = (i) => {
     if (i !== pick.at) click(430);
     pick.at = (i + rows.length) % rows.length;
-    rows.forEach((li, n) => { li.classList.toggle('on', n === pick.at); li.querySelector('button').setAttribute('aria-expanded', String(n === pick.at)); });
+    rows.forEach((li, n) => { li.classList.toggle('on', n === pick.at); const button = li.querySelector('button');
+      // On a narrow screen the tales and the answers all lie open: nothing to unfold.
+      if (list.matches('.systems') || wide.matches) button.setAttribute('aria-expanded', String(n === pick.at)); else button.removeAttribute('aria-expanded');
+    });
   };
   rows.forEach((li, i) => li.querySelector('button').addEventListener('click', () => pick.look(i)));
   pick.look(0);
@@ -180,7 +186,7 @@ addEventListener('keydown', (event) => {
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key], turn = { KeyE: 1, KeyQ: -1 }[event.code];
   if (event.key === 'Escape' && current !== 'menu') location.hash = 'menu';
   else if (current === 'menu' && step) { event.preventDefault(); items[(chosen + step + items.length) % items.length].focus({ preventScroll: true }); }
-  else if (picks.has(current) && (step || /^Arrow(Left|Right)$/.test(event.key))) {
+  else if (picks.has(current) && (current === 'install' ? !step && /^Arrow/.test(event.key) : wide.matches && (step || /^Arrow/.test(event.key)))) {
     event.preventDefault();
     picks.get(current).look(picks.get(current).at + (step || (event.key === 'ArrowRight' ? 1 : -1)));
   }
