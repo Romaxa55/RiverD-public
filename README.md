@@ -15,7 +15,7 @@
 <a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.6/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.6/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.6/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.6/RiverD-android.apk">Android</a></h3>
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/download.html">How to install</a></p>
 
