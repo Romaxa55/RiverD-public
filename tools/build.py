@@ -72,7 +72,7 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("#about", "Об игре"), ("#press", "Для прессы"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Сообщить об ошибке"), ("#privacy", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("#controls", "Управление")],
+    "foot": [("#about", "Об игре"), ("#controls", "Управление"), ("#press", "Для прессы"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Нашли ошибку?"), ("#privacy", "Приватность"), (REPO + "/blob/main/CREDITS.txt", "Лицензии")],
     "shut": "Закрыть",
     "all": "Все вопросы",
     "cards": ("Коротко об игре", [
@@ -168,7 +168,7 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("#about", "About the game"), ("#press", "Press kit"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Report a bug"), ("#privacy", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("#controls", "Controls")],
+    "foot": [("#about", "About"), ("#controls", "Controls"), ("#press", "Press kit"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Report a bug"), ("#privacy", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Licences")],
     "shut": "Close",
     "all": "All the questions",
     "cards": ("The short version", [

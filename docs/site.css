@@ -271,8 +271,9 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js .in-menu { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
   .js .in-menu main, .js .in-menu .screen { flex: 1; min-height: 0; }
   .js .in-menu main { display: flex; }
-  .js .in-menu footer { position: absolute; z-index: 3; left: 0; right: min(31rem, 44vw); bottom: var(--radio); padding: .6rem 0 .6rem var(--side); font-size: .88rem; background: none; text-shadow: 0 1px 4px var(--plum), 0 0 12px var(--plum); }
-  .js .in-menu footer nav { margin: 0; gap: .2rem 1.4rem; }
+  .js .in-menu footer { position: absolute; z-index: 3; left: 0; right: min(31rem, 44vw); bottom: var(--radio); padding: .6rem 0 .6rem var(--side); container-type: inline-size; font-size: .88rem; background: none; text-shadow: 0 1px 4px var(--plum), 0 0 12px var(--plum); }
+  .js .in-menu footer nav { margin: 0; flex-wrap: nowrap; justify-content: space-between; gap: 1em; max-width: 58rem; font-size: clamp(.72rem, 1.75cqi, 1rem); white-space: nowrap; }
+  @container (max-width: 37rem) { .js .in-menu footer nav { display: grid; grid-template-columns: repeat(4, auto); gap: .2rem 1em; font-size: .8rem; } }
   .js .in-menu footer p { display: none; }
   .js .cover { position: absolute; inset: 0; }
   .cover > * { object-position: 30% 40%; }
