@@ -66,7 +66,21 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("about.html", "Об игре: вопросы и ответы"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
+    "foot": [("about.html", "Об игре"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("about.html#controls", "Управление")],
+    "shut": "Закрыть",
+    "cards": ("Коротко об игре", [
+        ("img/streets", "Перекрёсток с пальмами и прохожими", "Город настоящий?",
+         "Да, это Саут-Бич в Майами-Бич, два на четыре километра. 2256 домов и 4013 пальм. Пальмы считали до того, как ты сел за руль."),
+        ("img/corner", "Оранжевая машина и патруль у перекрёстка, вид с крыши", "А что там делать?",
+         "Ничего не должен. Ни миссий, ни таймера, ни финиша. Обычно всё начинается со слов «просто прокачусь» и заканчивается сиреной."),
+        ("press/riverd-chase-police", "Полицейская машина рядом с оранжевым маслкаром", "Копы злые?",
+         "Чем больше разгрома, тем больше патрулей: таранят, зажимают, ставят блокпосты. Спрячься, заглуши мотор и не дыши: могут проехать мимо."),
+        ("press/riverd-crash-pole", "Машина уткнулась носом в сломанный столб", "Что можно сломать?",
+         "Машину, столб, провода, пальму, гидрант. Капот обычно уходит первым, двери за ним."),
+        ("img/beach", "Пляж с зонтиками и море", "Нужен аккаунт?",
+         "Нет. Ни регистрации, ни слежки. Имя спросим, только если поедешь к друзьям по сети, да и то можно соврать."),
+        ("img/park", "Отели, парк с пальмами и море, вид сверху", "Кто это сделал?",
+         "Roman Shamagin и маленькая семейная студия Kerbside Games, на движке Godot. Название читай как River Drive, «дорога у воды».")]),
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
         ("Что игра не делает", "Не просит аккаунт, не собирает статистику и не читает контакты, фото и место."),
@@ -141,7 +155,21 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("about.html", "About the game: questions and answers"), ("press.html", "Press kit"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
+    "foot": [("about.html", "About the game"), ("press.html", "Press kit"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("about.html#controls", "Controls")],
+    "shut": "Close",
+    "cards": ("The short version", [
+        ("img/streets", "A crossing with palms and people", "Is the city real?",
+         "Yes: South Beach in Miami Beach, two kilometres by four. 2,256 buildings and 4,013 palms. The palms were counted before you got behind the wheel."),
+        ("img/corner", "An orange car and a patrol car near a crossing, seen from a roof", "So what do I do there?",
+         "Nothing you have to. No missions, no timer, no finish line. It usually starts with \u201cjust a quick drive\u201d and ends with a siren."),
+        ("press/riverd-chase-police", "A police car beside an orange muscle car", "Are the cops mean?",
+         "The more you wreck, the more of them come: they ram, box you in and set up roadblocks. Hide, cut the engine and hold your breath: they may drive right past."),
+        ("press/riverd-crash-pole", "A car with its nose against a broken pole", "What can I break?",
+         "The car, a pole, its wires, a palm, a hydrant. The hood usually leaves first, the doors go after it."),
+        ("img/beach", "The beach with parasols and the sea", "Do I need an account?",
+         "No. No sign-up, no tracking. We ask for a name only when you join friends online, and you can make one up."),
+        ("img/park", "Hotels, the palm park and the sea from above", "Who made this?",
+         "Roman Shamagin and Kerbside Games, a small family studio, with the Godot engine. Read the name as River Drive: a road by the water.")]),
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
         ("What the game does not do", "It asks for no account, collects no statistics and does not read your contacts, photos or location."),
@@ -218,12 +246,19 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
 <a class="lang" href="{href}{page}" hreflang="{code}" lang="{code}" onclick="try {{ localStorage.lang = '{code}' }} catch {{}}">{name}</a>
 {body}
 <footer>
-<nav>{''.join(f'<a href="{h}">{e(n)}</a>' for h, n in t['foot'])}</nav>
+<nav>{''.join(foot_link(h, n) for h, n in t['foot'])}</nav>
 <p>{maker(t)}. {e(t['small'])}</p>
 </footer>
 {script}</body>
 </html>
 """
+
+
+def foot_link(to: str, name: str) -> str:
+    """The site's own pages open as windows on the first screen (site.js, data-open); others' sites in a new tab."""
+    page, _, part = to.partition("#")
+    way = f' data-open="{part or page.removesuffix(".html")}"' if page.endswith(".html") else ' target="_blank" rel="noopener"'
+    return f'<a href="{to}"{way}>{e(name)}</a>'
 
 
 def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: str = "100vw") -> str:
@@ -233,11 +268,23 @@ def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: 
 
 
 def maker(t: dict) -> str:
-    return f'{t["maker"]} <a href="{t["up"]}{"" if t["lang"] == "en" else "ru/"}about.html" rel="author">Roman Shamagin</a>, Kerbside Games'
+    return f'{t["maker"]} <a href="{t["up"]}{"" if t["lang"] == "en" else "ru/"}about.html" rel="author" data-open="about">Roman Shamagin</a>, Kerbside Games'
 
 
-def screen(name: str, body: str) -> str:
-    return f'<section class="screen" id="{name}" tabindex="-1"><div class="inside">{body}</div></section>\n'
+def screen(t: dict, name: str, body: str) -> str:
+    return (f'<section class="screen" id="{name}" tabindex="-1"><a class="shut" href="#menu" aria-label="{t["shut"]}">\u00d7</a>'
+            f'<div class="inside">{body}</div></section>\n')
+
+
+def cards(t: dict) -> str:
+    """The game in six postcards: a question to press, a frame of the game, two lines of answer."""
+    def shot(n: str, alt: str) -> str:
+        big = f'{t["up"]}{n}.{"jpg" if n.startswith("press/") else "webp"}'
+        return (f'<img src="{big}" srcset="{t["up"]}{n}-800.webp 800w, {big} {1920 if big.endswith("jpg") else 1600}w" '
+                f'sizes="(max-width: 599px) 100vw, 60vw" width="1600" height="900" alt="{e(alt)}" loading="lazy">')
+    title, rows = t["cards"]
+    return f'<h2>{e(title)}</h2><ul class="places picks">' + "".join(
+        f'<li><h3><button type="button">{e(h)}</button></h3><p>{e(p)}</p>{shot(n, a)}</li>\n' for n, a, h, p in rows) + "</ul>"
 
 
 def crash(t: dict) -> str:
@@ -251,11 +298,11 @@ def crash(t: dict) -> str:
             f'<i aria-hidden="true">{marks}</i></label></div><p class="small">{e(t["crash_note"])}</p>')
 
 
-def controls(t: dict) -> str:
+def keys(t: dict) -> str:
     head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
     rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
-    return (f'<section id="controls"><h2>{e(t["how"])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
-            f'<p>{e(t["phone"])}</p></section>')
+    return (f'<h2>{e(t["how"])}</h2><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+            f'<p>{e(t["phone"])}</p>')
 
 
 def index(t: dict) -> str:
@@ -279,15 +326,20 @@ def index(t: dict) -> str:
 <nav><ul>{menu}</ul></nav></div>
 <div class="loading" aria-hidden="true"><span>{t['loading']}</span><b>0 %</b><i></i></div>
 </section>
-{screen("trailer", f"""<h2>{e(t['trailer'])}</h2>
+{screen(t, "trailer", f"""<h2>{e(t['trailer'])}</h2>
 <div class="tv"><video controls playsinline preload="none" width="1920" height="1080" poster="{u}media/trailer.webp" aria-label="{e(t['trailer_alt'])}">
 <source src="{u}media/{video}" type="video/mp4"></video>
 <div class="panel" aria-hidden="true"><b>RiverD</b><i></i><i></i><s></s><u></u></div></div>
 <p>{e(t['trailer_note'])}</p>""")}
-{screen("city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places">{places}</ul>')}
-{screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
-{screen("crash", crash(t))}
-{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t, REPO))}
+{screen(t, "city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places picks">{places}</ul>')}
+{screen(t, "online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
+{screen(t, "crash", crash(t))}
+{screen(t, "soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t, REPO))}
+{screen(t, "install", early.steps(t, REPO, MAIL)) if early.NOW else ""}
+{screen(t, "about", cards(t))}
+{screen(t, "controls", keys(t))}
+{screen(t, "press", press.window(t, MAIL, KIT))}
+{screen(t, "privacy", f'<h2>{t["privacy"][0]}</h2><ul class="rules">' + "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["privacy"][1]) + "</ul>")}
 </main>
 <div class="radio" role="group" aria-label="{radio}" data-media="{u}media/" hidden>
 <button type="button" id="power" data-on="{on}" data-off="{off}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -321,7 +373,7 @@ def faq(t: dict) -> str:
     title, updated, parts = t["faq"]
     words = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in parts)
     return shell(t, f"{title} — {t['title'].split(' — ')[-1].split(': ')[-1]}", f'<main class="band text"><p><a href="./">{t["home"]}</a></p>'
-                 f'<h1>{title}</h1><p>{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p>{words}{controls(t)}</main>', "about.html",
+                 f'<h1>{title}</h1><p>{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p>{words}<section id="controls">{keys(t)}</section></main>', "about.html",
                  marked=markup(t), about=parts[0][1])
 
 

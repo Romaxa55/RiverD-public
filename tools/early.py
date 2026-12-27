@@ -79,7 +79,7 @@ def amend(t: dict) -> None:
     title, updated, parts = t["faq"]
     t["faq"] = (title, updated, [parts[0], (w["ask"], w["when"]), *parts[2:]])
     name, rules = t["privacy"]
-    t["privacy"] = (name, [*rules[:-2], (t["online"], w["direct"]), w["check"], *rules[-2:]])
+    t["privacy"] = (name, [*rules[:-2], (w["more"][2][0], w["direct"]), w["check"], *rules[-2:]])
 
 
 def url(repo: str, system: str) -> str:
@@ -90,7 +90,7 @@ def buttons(t: dict, repo: str) -> str:
     """One press and the file comes. Then the line under the buttons leads to that system's steps (site.js)."""
     w = WORDS[t["lang"]]
     gets = "".join(f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
-    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="download.html" data-went="{w["went"]}">{w["how"]}</a></p></div>'
+    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="download.html" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p></div>'
 
 
 def teaser(t: dict, repo: str) -> str:
@@ -98,14 +98,28 @@ def teaser(t: dict, repo: str) -> str:
     return f'<h2>{w["title"]}</h2><p>{e(w["state"])}</p><p>{e(w["lead"])}</p>{buttons(t, repo)}'
 
 
+def terminal(w: dict) -> str:
+    how, copy, copied = w["terminal"]
+    return (f'<p>{e(how)}</p><p class="command"><code>{TERMINAL}</code><button type="button" class="button" hidden onclick="navigator.clipboard.writeText(this.previousSibling.textContent).then(() => {{ this.textContent = \'{copied}\' }})">{copy}</button></p>'
+            '<script>if (navigator.clipboard) document.querySelector(".command button").hidden = false</script>')
+
+
+def steps(t: dict, repo: str, mail: str) -> str:
+    """The window on the first screen: a system to press, its steps, the rest folded away."""
+    w = WORDS[t["lang"]]
+    kinds = "".join(
+        f'<li data-system="{k}"><h3><button type="button">{n}</button></h3><div><ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>'
+        f'{terminal(w) if k == "macos" else ""}<p class="note">{e(w["systems"][k][0])}</p>'
+        f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p></div></li>' for k, n in SYSTEMS)
+    more = "".join(f'<details><summary>{e(h)}</summary><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p></details>' for h, p in w["more"])
+    return f'<h2>{w["how"]}</h2><ul class="systems picks">{kinds}</ul><div class="more">{more}</div><p class="note">{e(w["until"])}</p>'
+
+
 def body(t: dict, repo: str, mail: str) -> str:
     w = WORDS[t["lang"]]
-    how, copy, copied = w["terminal"]
-    terminal = (f'<p>{e(how)}</p><p class="command"><code>{TERMINAL}</code><button type="button" class="button" hidden onclick="navigator.clipboard.writeText(this.previousSibling.textContent).then(() => {{ this.textContent = \'{copied}\' }})">{copy}</button></p>'
-                '<script>if (navigator.clipboard) document.querySelector(".command button").hidden = false</script>')
     cards = "".join(
         f'<section id="{k}"><h2>{n}</h2><p>{e(w["systems"][k][0])}</p><p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>'
-        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>{terminal if k == "macos" else ""}</section>' for k, n in SYSTEMS)
+        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>{terminal(w) if k == "macos" else ""}</section>' for k, n in SYSTEMS)
     more = "".join(f'<h2>{e(h)}</h2><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p>' for h, p in w["more"])
     return (f'<main class="band text"><p><a href="./">{t["home"]}</a></p><h1>{w["title"]}</h1><p>{e(w["lead"])}</p>'
             f'<p><b>{e(w["until"])}</b></p>{cards}{more}</main>')

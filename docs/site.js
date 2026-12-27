@@ -82,35 +82,46 @@ const clips = [...document.querySelectorAll('.clip')].map((box) => {
 });
 function screenClips(on) { for (const { film, run } of clips) if (on && !still) run(); else film.pause(); }
 
-// --- Screens ---
+// --- Screens. On a wide window the menu stays and the others open over its cover; elsewhere one at a time ---
+const wide = matchMedia('(min-width: 900px) and (min-height: 560px) and (min-aspect-ratio: 5/4)');
 const names = [...document.querySelectorAll('.screen')].map((s) => s.id);
 const tabs = [...document.querySelectorAll('.bar nav a')], order = tabs.map((a) => a.hash.slice(1));
 const items = [...document.querySelectorAll('.deck li a')], wipe = document.querySelector('.wipe');
 let current = '';
 function show(name) {
   current = name;
-  document.body.classList.toggle('in-menu', name === 'menu');
-  for (const id of names) $(id).classList.toggle('on', id === name);
+  document.body.classList.toggle('in-menu', wide.matches || name === 'menu');
+  document.body.classList.toggle('open', wide.matches && name !== 'menu');
+  for (const id of names) $(id).classList.toggle('on', id === name || (wide.matches && id === 'menu'));
+  for (const a of items) a.toggleAttribute('aria-current', a.hash === `#${name}`);
   for (const tab of tabs) tab.classList.toggle('on', tab.hash === `#${name}`);
   if (name !== 'trailer') trailer.pause();
   screenClips(name === 'online');
   const tab = tabs.find((a) => a.hash === `#${name}`), row = tab && tab.parentElement;
   if (row) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
   scrollTo(0, 0);
+  $(name).scrollTop = 0;
 }
 function go() {
-  if (location.hash === '#controls') { location.replace('about.html#controls'); return; }
   const name = names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'menu';
   if (name === current) return;
   if (!current || still) { show(name); return; }
   const back = name === 'menu';
   noise(.5, back ? 2600 : 500, back ? 500 : 2600, .4);
+  if (wide.matches) { show(name); (back ? items[chosen] : $(name)).focus({ preventScroll: true }); return; }
   wipe.className = 'wipe';
   void wipe.offsetWidth;
   wipe.className = back ? 'wipe go back' : 'wipe go';
   setTimeout(() => { show(name); if (name !== 'menu') $(name).focus({ preventScroll: true }); else items[chosen].focus({ preventScroll: true }); }, 300);
 }
 addEventListener('hashchange', go);
+wide.addEventListener('change', () => show(current));
+// The site's own pages, opened here as windows. The address changes without a jump: a file on its way is not cut off.
+function open(name) { history.pushState(null, '', `#${name}`); go(); }
+for (const link of document.querySelectorAll('[data-open]')) {
+  link.href = `#${link.dataset.open}`;
+  link.removeAttribute('target');
+}
 history.scrollRestoration = 'manual';
 let chosen = 0;
 function choose(i, sound = true) {
@@ -122,21 +133,30 @@ function choose(i, sound = true) {
 items.forEach((a, i) => { a.addEventListener('pointerenter', () => choose(i)); a.addEventListener('focus', () => choose(i)); });
 choose(0, false);
 
-const places = [...document.querySelectorAll('.places li')];
-let place = 0;
-function look(i) {
-  if (i !== place) click(430);
-  place = (i + places.length) % places.length;
-  places.forEach((li, n) => li.classList.toggle('on', n === place));
+// Lists where one thing shows at a time: the city's tales, the short answers, the systems.
+const picks = new Map([...document.querySelectorAll('.picks')].map((list) => {
+  const rows = [...list.children], pick = { at: 0 };
+  pick.look = (i) => {
+    if (i !== pick.at) click(430);
+    pick.at = (i + rows.length) % rows.length;
+    rows.forEach((li, n) => { li.classList.toggle('on', n === pick.at); li.querySelector('button').setAttribute('aria-expanded', String(n === pick.at)); });
+  };
+  rows.forEach((li, i) => li.querySelector('button').addEventListener('click', () => pick.look(i)));
+  pick.look(0);
+  return [list.closest('.screen').id, pick];
+}));
+const systems = picks.get('install');
+if (systems) {
+  const agent = navigator.userAgent, mine = /Android/.test(agent) ? 'android' : /Windows/.test(agent) ? 'windows' : /Mac OS/.test(agent) ? 'macos' : /Linux/.test(agent) ? 'linux' : '';
+  systems.look(Math.max(0, [...document.querySelectorAll('.systems > li')].findIndex((li) => li.dataset.system === mine)));
 }
-places.forEach((li, i) => li.querySelector('button').addEventListener('click', () => look(i)));
-look(0);
 
 // --- The early version: the file is coming, now the way to that system's steps ---
 for (const get of document.querySelectorAll('.gets a')) get.addEventListener('click', () => {
   const how = get.closest('.early').querySelector('[data-went]');
   how.textContent = `${how.dataset.went} ${get.firstChild.textContent}`;
-  how.href = `download.html#${get.dataset.system}`;
+  systems.look([...document.querySelectorAll('.systems > li')].findIndex((li) => li.dataset.system === get.dataset.system));
+  open('install');
 });
 
 // --- The crash test: the slider lays one picture over another ---
@@ -160,13 +180,16 @@ addEventListener('keydown', (event) => {
   const step = { ArrowDown: 1, ArrowUp: -1 }[event.key], turn = { KeyE: 1, KeyQ: -1 }[event.code];
   if (event.key === 'Escape' && current !== 'menu') location.hash = 'menu';
   else if (current === 'menu' && step) { event.preventDefault(); items[(chosen + step + items.length) % items.length].focus({ preventScroll: true }); }
-  else if (current === 'city' && step) { event.preventDefault(); look(place + step); }
+  else if (picks.has(current) && (step || /^Arrow(Left|Right)$/.test(event.key))) {
+    event.preventDefault();
+    picks.get(current).look(picks.get(current).at + (step || (event.key === 'ArrowRight' ? 1 : -1)));
+  }
   else if (current === 'crash' && event.target !== speed && /^Arrow(Left|Right)$/.test(event.key)) {
     event.preventDefault();
     const to = Math.min(speed.max, Math.max(0, +speed.value + (event.key === 'ArrowRight' ? 1 : -1)));
     if (to !== +speed.value) drive(to);
   }
-  else if (current !== 'menu' && turn) location.hash = order[(order.indexOf(current) + turn + order.length) % order.length];
+  else if (order.includes(current) && turn) location.hash = order[(order.indexOf(current) + turn + order.length) % order.length];
 });
 go();
 

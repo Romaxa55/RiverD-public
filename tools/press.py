@@ -72,3 +72,11 @@ def body(t: dict, repo: str, mail: str, size: int) -> str:
             f"<h2>{art}</h2><ul>" + "".join(f'<li><a href="{u}{f}">{e(n)}</a></li>' for f, n in files) + f"</ul><h2>{videos}</h2><ul>"
             + "".join(f'<li><a href="https://youtu.be/{i}">{e(names[n])}</a></li>' for i, n in VIDEOS)
             + f"</ul><h2>{numbers}</h2><p>{e(city)}</p><h2>{made}</h2><p>{e(how).replace('{credits}', credits)}</p><h2>{use}</h2><p>{e(rule)}</p></main>")
+
+
+def window(t: dict, mail: str, size: int) -> str:
+    """The same for the first screen: the pictures, the archive, the words to copy. The whole page is press.html."""
+    w, u = WORDS[t["lang"]], t["up"] + "press/riverd-"
+    shots = "".join(f'<a href="{u}{n}.jpg" target="_blank" rel="noopener"><img src="{u}{n}-800.webp" width="800" height="450" alt="{e(a)}" loading="lazy"></a>' for n, a in zip(SHOTS, w["alts"]))
+    return (f'<h2>{w["title"]}</h2><div class="shelf">{shots}</div><p>{e(w["texts"][1][1][1])}</p>'
+            f'<p class="kit"><a class="button" href="{u}press-kit.zip">{w["all"]}, {size} {"MB" if t["lang"] == "en" else "МБ"}</a> <a href="mailto:{mail}">{mail}</a></p>')
