@@ -233,7 +233,7 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
     # The first page is in English; a Russian browser coming from outside is led to its own, until the language is chosen by hand.
     to_russian = "" if t["lang"] != "en" else (
         '; try { if (!localStorage.lang && /^ru/i.test(navigator.language) && !document.referrer.startsWith(location.origin)) '
-        f'location.replace("ru/{page}" + location.hash) }} catch {{}}')
+        f'location.replace("ru/{page}" + location.search + location.hash) }} catch {{}}')
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
