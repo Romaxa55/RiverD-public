@@ -6,7 +6,10 @@ import pathlib
 
 FILE = pathlib.Path(__file__).resolve().parent / "release.json"
 NOW = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else None
-SYSTEMS = (("windows", "Windows"), ("macos", "macOS"), ("linux", "Linux"))
+# A system is on the site when release.json has its size.
+SYSTEMS = tuple((k, n) for k, n in (("windows", "Windows"), ("macos", "macOS"), ("linux", "Linux"), ("android", "Android")) if NOW and k in NOW["sizes"])
+ANDROID = any(k == "android" for k, _ in SYSTEMS)
+FILES = {"macos": "dmg", "android": "apk"}  # the others are zip
 e = html.escape
 WORDS = {
     "en": {
@@ -18,10 +21,11 @@ WORDS = {
         "ask": "Where can I get RiverD?",
         "systems": {
             "windows": ("64-bit Windows, best with a graphics card that supports Vulkan. Without Vulkan the game opens with simpler graphics. Not yet tried on a Windows computer with a real graphics card, so your report matters.", ["Unpack the whole archive into a folder.", "Start RiverD.exe.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
-            "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Unpack the archive and move RiverD to Applications.", "Open it. macOS will refuse the first time, because the early version is not notarized by Apple.",
+            "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Open the downloaded file and drag RiverD onto the Applications folder.", "Open the game from Applications. macOS will refuse the first time, because the early version is not notarized by Apple.",
                       "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
-            "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."])},
-        "terminal": ("Or do it with one command. Move the game to Applications, open Terminal, paste this and press Return. It removes the mark macOS puts on downloaded files, from RiverD only. Then open the game as usual.", "Copy", "Copied"),
+            "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."]),
+            "android": ("Android 7 or newer, 64-bit ARM. Tried only on a POCO M7 with Android 14. A big file: better over Wi-Fi. The game is heavy for a phone: on a simple one it may stutter.", ["Open this page on the phone and download the file.", "Open it. Android will ask you to allow your browser to install apps: allow it, and turn that off again afterwards if you like.", "Press Install, then open RiverD. The version from Google Play, when it comes, will install separately."])},
+        "terminal": ("Or do it with one command. Once the game is in Applications, open Terminal, paste this and press Return. It removes the mark macOS puts on downloaded files, from RiverD only. Then open the game as usual.", "Copy", "Copied"),
         "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
                  ("Playing online", "Online play is experimental. Bumps between friends' cars and the radio still misbehave, and we are fixing them. Everybody in the room needs the same version. On macOS, to talk on the radio, turn the microphone on in the settings and restart the game."),
                  ("Something went wrong?", "Write to {mail}: what you did, what happened, your computer and its graphics card. A screenshot helps."),
@@ -37,10 +41,11 @@ WORDS = {
         "ask": "Где скачать RiverD?",
         "systems": {
             "windows": ("64-битная Windows, лучше с видеокартой, которая поддерживает Vulkan. Без Vulkan игра откроется с упрощённой графикой. На Windows с настоящей видеокартой ещё не проверяли, поэтому твой отзыв очень важен.", ["Распакуй весь архив в папку.", "Запусти RiverD.exe.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
-            "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Распакуй архив и перенеси RiverD в «Программы».", "Открой игру. В первый раз macOS откажет: ранняя версия не заверена в Apple.",
+            "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Открой скачанный файл и перетащи RiverD на папку «Программы».", "Открой игру из «Программ». В первый раз macOS откажет: ранняя версия не заверена в Apple.",
                       "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
-            "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."])},
-        "terminal": ("Или одной командой. Перенеси игру в «Программы», открой «Терминал», вставь эту строку и нажми Return. Она снимает отметку, которую macOS ставит на скачанные файлы, и только с RiverD. Потом открывай игру как обычно.", "Скопировать", "Скопировано"),
+            "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."]),
+            "android": ("Android 7 и новее, 64-битный ARM. Проверяли только на POCO M7 с Android 14. Файл большой, лучше качать по Wi-Fi. Для телефона игра тяжёлая: на простом может подтормаживать.", ["Открой эту страницу на телефоне и скачай файл.", "Открой его. Android попросит разрешить браузеру устанавливать приложения: разреши, потом можно выключить обратно.", "Нажми «Установить» и открой RiverD. Версия из Google Play, когда выйдет, поставится отдельно."])},
+        "terminal": ("Или одной командой. Когда игра уже в «Программах», открой «Терминал», вставь эту строку и нажми Return. Она снимает отметку, которую macOS ставит на скачанные файлы, и только с RiverD. Потом открывай игру как обычно.", "Скопировать", "Скопировано"),
         "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
                  ("Игра по сети", "Игра по сети пока экспериментальная. Удары между машинами друзей и рация ещё шалят, мы их чиним. Версия у всех в комнате должна быть одна. На macOS, чтобы говорить по рации, включи микрофон в настройках и перезапусти игру."),
                  ("Что-то пошло не так?", "Напиши на {mail}: что делал, что случилось, какой компьютер и видеокарта. Скриншот очень поможет."),
@@ -52,11 +57,23 @@ WORDS = {
 TERMINAL = "xattr -dr com.apple.quarantine /Applications/RiverD.app"
 
 
+# With Android on the site: every place that says it is only for computers, or that Android comes later.
+WITH_ANDROID = {
+    "en": (("Early version for computers", "Early version"), ("Windows, macOS and Linux is", "Windows, macOS, Linux and Android is"), ("Android and iPhone come later", "iPhone comes later"), ("the finished game, Android or iPhone", "the finished game or iPhone")),
+    "ru": (("Ранняя версия для компьютера", "Ранняя версия"), ("Windows, macOS и Linux", "Windows, macOS, Linux и Android"), ("Android и iPhone будут позже", "iPhone будет позже"), ("версий для Android и iPhone пока нет", "версии для iPhone пока нет"))}
+if ANDROID:
+    for lang, pairs in WITH_ANDROID.items():
+        for key in ("menu", "state", "when"):
+            for old, new in pairs:
+                WORDS[lang][key] = WORDS[lang][key].replace(old, new)
+        WORDS[lang]["more"].pop()
+
+
 def amend(t: dict) -> None:
     """The words that say there is nothing to download, put right."""
     w = WORDS[t["lang"]]
     t["menu"] = [(i, w["tab"], w["menu"]) if i == "soon" else (i, n, h) for i, n, h in t["menu"]]
-    t["about"] = t["about"].replace("Coming soon.", "Early version for computers.").replace("Скоро.", "Ранняя версия для компьютера.")
+    t["about"] = t["about"].replace("Coming soon.", w["menu"] + ".").replace("Скоро.", w["menu"] + ".")
     title, updated, parts = t["faq"]
     t["faq"] = (title, updated, [parts[0], (w["ask"], w["when"]), *parts[2:]])
     name, rules = t["privacy"]
@@ -64,7 +81,7 @@ def amend(t: dict) -> None:
 
 
 def url(repo: str, system: str) -> str:
-    return f'{repo}/releases/download/{NOW["tag"]}/RiverD-{system}.zip'
+    return f'{repo}/releases/download/{NOW["tag"]}/RiverD-{system}.{FILES.get(system, "zip")}'
 
 
 def buttons(t: dict, repo: str) -> str:

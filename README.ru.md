@@ -15,9 +15,9 @@
 <a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
-<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-macos.zip">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-linux.zip">Linux</a></h3>
+<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.5/RiverD-android.apk">Android</a></h3>
 
-<p align="center">Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже. <a href="https://riverd.org/ru/download.html">Как установить</a></p>
+<p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/download.html">Как установить</a></p>
 
 ## Краш-тест
 
@@ -73,7 +73,7 @@
 <details>
 <summary><b>Где скачать RiverD?</b></summary>
 
-Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.
+Ранняя версия для Windows, macOS, Linux и Android лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версии для iPhone пока нет.
 
 </details>
 
