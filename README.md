@@ -115,7 +115,7 @@ No. The game is about the driving itself: pick a street and go.
 <details>
 <summary><b>Do I need an account?</b></summary>
 
-No. The game asks for no registration and collects no statistics.
+No, the game asks for no registration.
 
 </details>
 
