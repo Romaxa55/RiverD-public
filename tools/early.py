@@ -1,0 +1,73 @@
+"""The early version's words and page. tools/release.json turns them on: without the file the site says "coming soon".
+  {"tag": "v0.2.0", "sizes": {"windows": 480, "macos": 500, "linux": 450}}   MB; sizes and tag come out of RELEASE.json"""
+import html
+import json
+import pathlib
+
+FILE = pathlib.Path(__file__).resolve().parent / "release.json"
+NOW = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else None
+SYSTEMS = (("windows", "Windows"), ("macos", "macOS"), ("linux", "Linux"))
+e = html.escape
+WORDS = {
+    "en": {
+        "title": "Get the early version", "menu": "Early version for computers", "button": "Get the early version", "mb": "MB", "get": "Download for",
+        "lead": "Drive around the whole city: traffic, police, crashes. It is an early version, so something will break, and not only the cars.",
+        "until": "It plays without the internet for 14 days, then asks to connect once. When a newer version is out, the old one asks to be updated; your settings stay.",
+        "state": "The early version for Windows, macOS and Linux is out. Android and iPhone come later.",
+        "when": "The early version for Windows, macOS and Linux is on riverd.org/download.html. There is no date yet for the finished game, Android or iPhone.",
+        "ask": "Where can I get RiverD?",
+        "systems": {
+            "windows": ("64-bit Windows.", ["Unpack the whole archive into a folder.", "Start RiverD.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
+            "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Unpack the archive and move RiverD to Applications.", "Open it. macOS will refuse the first time, because the early version is not notarized by Apple.",
+                      "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
+            "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD. If it does not start, allow the file to run as a program in its properties."])},
+        "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
+                 ("Playing online", "Online play is experimental. Bumps between friends' cars and the radio still misbehave, and we are fixing them. Everybody in the room needs the same version."),
+                 ("Something went wrong?", "Write to {mail}: what you did, what happened, your computer and its graphics card. A screenshot helps."),
+                 ("Have an Android phone?", "We are gathering people to test the phone version. Write to {mail} with the word Android, and we will tell you when it starts.")],
+        "direct": "In an online game the players in your room may connect to you directly, and then they see your internet address. To turn it off: Settings, Network, Straight to the players.",
+        "check": ("Updates", "When it starts, the early version looks for a newer one on our site and on GitHub, which see your IP address, as with any download. It sends nothing about you.")},
+    "ru": {
+        "title": "Скачать раннюю версию", "menu": "Ранняя версия для компьютера", "button": "Скачать раннюю версию", "mb": "МБ", "get": "Скачать для",
+        "lead": "Весь город открыт: трафик, полиция, аварии. Версия ранняя, поэтому что-нибудь сломается, и не только машины.",
+        "until": "Без интернета игра работает 14 дней, потом просит один раз подключиться. Когда выйдет новая версия, старая попросит обновиться, настройки сохранятся.",
+        "state": "Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.",
+        "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
+        "ask": "Где скачать RiverD?",
+        "systems": {
+            "windows": ("64-битная Windows.", ["Распакуй весь архив в папку.", "Запусти RiverD.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
+            "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Распакуй архив и перенеси RiverD в «Программы».", "Открой игру. В первый раз macOS откажет: ранняя версия не заверена в Apple.",
+                      "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
+            "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD. Если не запускается, разреши в свойствах файла запускать его как программу."])},
+        "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
+                 ("Игра по сети", "Игра по сети пока экспериментальная. Удары между машинами друзей и рация ещё шалят, мы их чиним. Версия у всех в комнате должна быть одна."),
+                 ("Что-то пошло не так?", "Напиши на {mail}: что делал, что случилось, какой компьютер и видеокарта. Скриншот очень поможет."),
+                 ("Есть телефон на Android?", "Собираем людей, чтобы испытать версию для телефона. Напиши на {mail} слово Android, и мы скажем, когда начнём.")],
+        "direct": "В игре по сети игроки твоей комнаты могут соединяться с тобой напрямую и тогда видят твой адрес в интернете. Выключить: Настройки → Сеть → Напрямую к игрокам.",
+        "check": ("Обновления", "При запуске ранняя версия ищет новую на нашем сайте и на GitHub: они видят твой IP-адрес, как при любом скачивании. О тебе игра ничего не отправляет.")}}
+
+
+def amend(t: dict) -> None:
+    """The words that say there is nothing to download, put right."""
+    w = WORDS[t["lang"]]
+    t["menu"] = [(i, w["title"], w["menu"]) if i == "soon" else (i, n, h) for i, n, h in t["menu"]]
+    t["about"] = t["about"].replace("Coming soon.", "Early version for computers.").replace("Скоро.", "Ранняя версия для компьютера.")
+    title, updated, parts = t["faq"]
+    t["faq"] = (title, updated, [parts[0], (w["ask"], w["when"]), *parts[2:]])
+    name, rules = t["privacy"]
+    t["privacy"] = (name, [*rules[:-2], (t["online"], w["direct"]), w["check"], *rules[-2:]])
+
+
+def teaser(t: dict) -> str:
+    w = WORDS[t["lang"]]
+    return f'<h2>{w["title"]}</h2><p>{e(w["state"])}</p><p>{e(w["lead"])}</p><p><a class="button" href="download.html">{w["button"]}</a></p>'
+
+
+def body(t: dict, repo: str, mail: str) -> str:
+    w = WORDS[t["lang"]]
+    cards = "".join(
+        f'<section id="{k}"><h2>{n}</h2><p>{e(w["systems"][k][0])}</p><p><a class="button" href="{repo}/releases/download/{NOW["tag"]}/RiverD-{k}.zip">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>'
+        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol></section>' for k, n in SYSTEMS)
+    more = "".join(f'<h2>{e(h)}</h2><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p>' for h, p in w["more"])
+    return (f'<main class="band text"><p><a href="./">{t["home"]}</a></p><h1>{w["title"]}</h1><p>{e(w["lead"])}</p>'
+            f'<p><b>{e(w["until"])}</b></p>{cards}{more}</main>')

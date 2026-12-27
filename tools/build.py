@@ -3,6 +3,10 @@
 import html
 import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import early  # noqa: E402
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
@@ -280,7 +284,7 @@ def index(t: dict) -> str:
 {screen("city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places">{places}</ul>')}
 {screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
 {screen("crash", crash(t))}
-{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>')}
+{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t))}
 </main>
 <div class="radio" role="group" aria-label="{radio}" data-media="{u}media/" hidden>
 <button type="button" id="power" data-on="{on}" data-off="{off}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -290,6 +294,11 @@ def index(t: dict) -> str:
 <label><input type="checkbox" id="sounds" checked> {t['sounds']}</label></div>
 <div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>"""
     return shell(t, t["title"], body, "", f'<script src="{u}site.js"></script>\n', markup(t))
+
+
+def download(t: dict) -> str:
+    w = early.WORDS[t["lang"]]
+    return shell(t, f"{w['title']} — RiverD", early.body(t, REPO, MAIL), "download.html", about=w["state"])
 
 
 def markup(t: dict) -> str:
@@ -335,6 +344,8 @@ def readme(t: dict) -> str:
     tales = ("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%" valign="top"><img src="docs/img/{n}-800.webp" alt="{e(a)}"><br><b>{e(h)}</b><br>{e(p)}</td>'
                                                        for n, a, h, p in t["pairs"][i:i + 2]) + "</tr>\n" for i in (0, 2, 4)) + "</table>")
     keys = "| | " + " | ".join(t["head"][1:]) + " |\n| :- | :- | :- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in t["rows"])
+    soon = (f'<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w["platforms"])}"></p>' if not early.NOW else
+            f'<h3 align="center"><a href="{home}download.html">{early.WORDS[lang]["button"]}</a></h3>\n\n<p align="center">{early.WORDS[lang]["state"]}</p>')
     asks = "\n".join(f"<details>\n<summary><b>{e(h)}</b></summary>\n\n{p}\n\n</details>\n" for h, p in t["faq"][2][1:])
     return f"""<!-- Made by tools/build.py from the site's words: change them there. -->
 <p align="right">{w['langs']}</p>
@@ -348,7 +359,7 @@ def readme(t: dict) -> str:
 <p align="center">
 {nav}</p>
 
-<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w['platforms'])}"></p>
+{soon}
 
 ## {t['crash'][0]}
 
@@ -392,6 +403,9 @@ def readme(t: dict) -> str:
 
 for words, folder in ((RU, DOCS / "ru"), (EN, DOCS)):
     folder.mkdir(exist_ok=True)
+    if early.NOW:
+        early.amend(words)
+        (folder / "download.html").write_text(download(words), encoding="utf-8")
     (folder / "index.html").write_text(index(words), encoding="utf-8")
     (folder / "privacy.html").write_text(privacy(words), encoding="utf-8")
     (folder / "about.html").write_text(faq(words), encoding="utf-8")
@@ -406,11 +420,11 @@ for page in ("index.html", "about.html", "privacy.html"):
 (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                   + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>"
-                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html")) + "</urlset>\n")
+                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html", *(("/download.html", "/ru/download.html") if early.NOW else ()))) + "</urlset>\n")
 # The same answers as one plain file, for assistants (llmstxt.org).
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
-    f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n- [Questions and answers]({SITE}/about.html)\n"
+    f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n" + (f"- [Download the early version]({SITE}/download.html)\n" if early.NOW else "") + f"- [Questions and answers]({SITE}/about.html)\n"
     f"- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
