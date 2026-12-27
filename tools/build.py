@@ -42,6 +42,10 @@ RU = {
         ("hydrant", "Из сбитого гидранта бьёт вода, рядом оранжевая машина", "Фонтан на углу",
          "Гидрант на этом углу сбивают так часто, что соседи зовут его фонтаном. В жару кто-нибудь обязательно вздыхает: «Скорей бы опять не вписались»."),
     ],
+    "join": {"title": "Тебя зовут в игру", "code": "Код комнаты", "copy": "Скопировать код", "copied": "Скопирован", "steps": [
+        ("Нужна игра", "Windows, macOS, Linux или Android.", "Скачать RiverD"),
+        ("Открой «По сети»", "Дальше «Войти по коду» и «Вставить».", ""),
+        ("Не пускает?", "Версия игры у всех должна быть одна, а комната открыта: попроси друга не выходить.", "")]},
     "online": "Позови друзей", "online_lead": "До восьми машин в одном городе. Телефон, Windows, Mac и Linux играют вместе.",
     "steps": [("Создай игру", "В меню «По сети»."), ("Позови", "Друзья увидят её в списке или войдут по коду из пяти букв."), ("Поехали", "По домашнему Wi-Fi или через интернет, хоть с телефона в дороге.")],
     "modes": [
@@ -134,6 +138,10 @@ EN = {
         ("hydrant", "Water shoots out of a broken hydrant, an orange car beside it", "The corner fountain",
          "The hydrant on this corner gets knocked over so often that the neighbours call it the fountain. On a hot day somebody always sighs: \u201cIsn't it time someone missed the turn again?\u201d"),
     ],
+    "join": {"title": "You are invited to play", "code": "Room code", "copy": "Copy the code", "copied": "Copied", "steps": [
+        ("Get the game", "Windows, macOS, Linux or Android.", "Download RiverD"),
+        ("Open “Multiplayer”", "Then “Join by code” and “Paste”.", ""),
+        ("Cannot get in?", "Everybody needs the same version, and the room has to be open: ask your friend to stay in it.", "")]},
     "online": "Bring your friends", "online_lead": "Up to eight cars in one city. Phones, Windows, Mac and Linux play together.",
     "steps": [("Make a game", "In the Multiplayer menu."), ("Call your friends", "They see it in the list or join by a five-letter code."), ("Drive", "Over home Wi-Fi or over the internet, even from a phone on the road.")],
     "modes": [
@@ -313,6 +321,14 @@ def crash(t: dict) -> str:
             f'<i aria-hidden="true">{marks}</i></label></div><p class="small">{e(t["crash_note"])}</p>')
 
 
+def join(t: dict) -> str:
+    """What a friend's link opens, #join-ABCDE: site.js puts the code in. Nothing on the site leads here."""
+    w = t["join"]
+    steps = "".join(f'<li><h3>{e(h)}</h3><p>{e(p)}' + (f'<br><a href="#install" data-open="install">{e(a)}</a>' if a else "") + "</p></li>" for h, p, a in w["steps"])
+    return (f'<h2>{e(w["title"])}</h2><p class="code"><span>{e(w["code"])}</span><b></b></p>'
+            f'<p><button type="button" class="button" data-done="{e(w["copied"])}">{e(w["copy"])}</button></p><ol>{steps}</ol>')
+
+
 def keys(t: dict) -> str:
     head = "".join(f'<th scope="col">{h}</th>' if h else "<td></td>" for h in t["head"])
     rows = "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"])
@@ -348,6 +364,7 @@ def index(t: dict) -> str:
 <p>{e(t['trailer_note'])}</p>""")}
 {screen(t, "city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places picks">{places}</ul>')}
 {screen(t, "online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
+{screen(t, "join", join(t)).replace('id="join"', 'id="join" hidden') if early.NOW else ""}
 {screen(t, "crash", crash(t))}
 {screen(t, "soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t, REPO))}
 {screen(t, "install", early.steps(t, REPO, MAIL)) if early.NOW else ""}

@@ -16,7 +16,7 @@
     body: JSON.stringify({ api_key: key, event, distinct_id: visit, properties: { $process_person_profile: false, $session_id: visit, $host: location.hostname, $pathname: location.pathname,
       $current_url: location.origin + location.pathname, $referring_domain: from, $referrer: from === '$direct' ? from : `https://${from}/`, $os: os, $device_type: /Mobi|Android|iPhone/.test(agent) ? 'Mobile' : 'Desktop',
       $browser_language: navigator.language, page_language: document.documentElement.lang, ...marks, ...more } }) }).catch(() => {});
-  send('$pageview');
+  send('$pageview', /^#join-/.test(location.hash) ? { invited: true } : {});
   document.addEventListener('click', (event) => {
     const link = event.target.closest && event.target.closest('a[href]'); if (!link) return;
     const file = link.href.match(/releases\/download\/(v[\d.]+)\/RiverD-(\w+)\./);

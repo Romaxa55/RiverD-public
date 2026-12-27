@@ -27,6 +27,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .inside { padding: 2rem var(--side); }
 .button { display: inline-block; padding: .8rem 1.4rem; background: var(--plum); color: var(--cream); font-weight: 700; text-decoration: none; text-align: center; }
 .button:hover { background: var(--plum-soft); }
+button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+#join .button { background: var(--sun); color: var(--plum); }
+#join .button:hover { background: var(--cream); }
+#join a { color: inherit; }
+.code { margin: 0 0 .8rem; }
+.code span { display: block; }
+.code b { font-size: clamp(3rem, 13vw, 6rem); line-height: 1.1; letter-spacing: .12em; user-select: all; }
 
 /* The menu: the cover as it is, the choices at its right. The canvas over it holds the moving smoke alone. */
 .cover { position: relative; }
@@ -52,7 +59,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .places li { margin-bottom: 2.5rem; }
 .places button { padding: 0; font: inherit; text-align: left; }
 #city { background: var(--sun); color: var(--plum); --e2: var(--cream); }
-#online { background: var(--lagoon); --e1: var(--sun); --e2: var(--coral); --e3: var(--plum); }
+#online, #join { background: var(--lagoon); --e1: var(--sun); --e2: var(--coral); --e3: var(--plum); }
 #online h2 { margin-bottom: .8rem; }
 .modes { list-style: none; margin: .4rem 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 1.6rem 2rem; }
 .modes h3 { font: 400 1.9rem/1.15 Lobster, cursive; color: var(--sun); margin: .8rem 0 .3rem; }
@@ -63,11 +70,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .clip button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 3.6rem; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--sun); }
 .clip button::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-38%, -50%); border: solid transparent; border-width: .8rem 0 .8rem 1.3rem; border-left-color: var(--plum); }
 .clip.playing button::before, .clip.playing button::after { display: none; }
-#online ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 1rem 2rem; }
-#online ol li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-content: start; }
-#online ol li::before { content: counter(s); grid-row: 1 / 3; font: 400 2.8rem/1 Lobster, cursive; color: var(--sun); }
-#online ol h3 { margin: 0; }
-#online ol p { margin: 0; font-size: 1rem; line-height: 1.4; }
+:is(#online, #join) ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 1rem 2rem; }
+:is(#online, #join) ol li { counter-increment: s; display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-content: start; }
+:is(#online, #join) ol li::before { content: counter(s); grid-row: 1 / 3; font: 400 2.8rem/1 Lobster, cursive; color: var(--sun); }
+:is(#online, #join) ol h3 { margin: 0; }
+:is(#online, #join) ol p { margin: 0; font-size: 1rem; line-height: 1.4; }
 #controls table { border-collapse: collapse; width: 100%; max-width: 60rem; margin-bottom: 1.5rem; font-size: 1.15rem; }
 #controls th, #controls td { text-align: left; padding: .7rem 1.5rem .7rem 0; border-bottom: 1px solid var(--plum-soft); vertical-align: top; }
 #controls td:first-child { font-weight: 600; }
@@ -260,7 +267,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .modes h3 { font-size: 1.6rem; margin: 0 0 .1rem; }
   .modes p { font-size: .98rem; line-height: 1.42; }
   .clip { margin-bottom: 1.3rem; }
-  #online ol p { font-size: .92rem; }
+  :is(#online, #join) ol p { font-size: .92rem; }
   .js .in-menu { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
   .js .in-menu main, .js .in-menu .screen { flex: 1; min-height: 0; }
   .js .in-menu main { display: flex; }
@@ -343,7 +350,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   #controls th, #controls td { padding-top: .45rem; padding-bottom: .45rem; }
   #controls table { font-size: 1.08rem; margin-bottom: 1rem; }
   @media (max-height: 799px) { #crash .small, .tales { display: none; } .js .places li p { min-height: 0; } }
-  .modes, #online ol { grid-template-columns: repeat(3, 1fr); gap: 1rem 1.3rem; }
+  .modes, :is(#online, #join) ol { grid-template-columns: repeat(3, 1fr); gap: 1rem 1.3rem; }
 }
 @keyframes window { from { transform: translateX(-3rem); opacity: 0; } }
 @keyframes deck { from { transform: translateX(100%); } }

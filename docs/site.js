@@ -102,8 +102,21 @@ function show(name) {
   scrollTo(0, 0);
   $(name).scrollTop = 0;
 }
+// A friend's link, #join-ABCDE: only five letters the game itself gives to rooms are taken from it.
+function invited() {
+  const code = (/^#join-([A-HJ-NP-Z]{5})$/i.exec(location.hash) || [])[1];
+  if (!code || !$('join')) return false;
+  document.querySelector('.code b').textContent = code.toUpperCase();
+  return true;
+}
+const copy = document.querySelector('#join button');
+if (copy) copy.addEventListener('click', () => {
+  const code = document.querySelector('.code b'); copy.dataset.ask ||= copy.textContent;
+  navigator.clipboard.writeText(code.textContent).then(() => { copy.textContent = copy.dataset.done; setTimeout(() => { copy.textContent = copy.dataset.ask; }, 2000); },
+    () => getSelection().selectAllChildren(code));
+});
 function go() {
-  const name = names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'menu';
+  const asked = location.hash.slice(1), name = invited() ? 'join' : asked !== 'join' && names.includes(asked) ? asked : 'menu';
   if (name === goal) return;
   const first = !goal, back = name === 'menu';
   goal = name;
