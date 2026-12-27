@@ -120,6 +120,13 @@
 </details>
 
 <details>
+<summary><b>Что значит название?</b></summary>
+
+Мы читаем RiverD как River Drive, «дорога у воды». Из таких дорог и состоит город.
+
+</details>
+
+<details>
 <summary><b>Кто делает RiverD?</b></summary>
 
 Независимая игра на движке Godot. Создатель — Roman Shamagin. Написать: support@riverd.org.

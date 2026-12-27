@@ -120,6 +120,13 @@ No. The game asks for no registration and collects no statistics.
 </details>
 
 <details>
+<summary><b>What does the name mean?</b></summary>
+
+We read RiverD as River Drive: a road by the water, like the ones the city is made of.
+
+</details>
+
+<details>
 <summary><b>Who makes RiverD?</b></summary>
 
 It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: support@riverd.org.
