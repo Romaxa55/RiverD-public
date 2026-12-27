@@ -25,7 +25,7 @@ WORDS = {
         "art": ("Logo and cover", [("logo.png", "Logo, transparent PNG"), ("cover.jpg", "Cover"), ("icon.png", "Icon")]),
         "alts": ("The orange muscle car in the air over a dune", "Four patrol cars chase the orange car and a taxi, seen from a roof", "The orange car drives into the sea by the beach", "A wrecked car burns by a cafe, a fireman beside it", "The orange car crushed at a broken hydrant", "The orange car passes a street cafe"),
         "videos": ("Videos", ("Trailer", "A rookie cop misses the turn", "Smoke off the line")),
-        "use": ("How you may use this", "The pictures and videos on this page may be used in articles, reviews and videos about RiverD. You may also record and stream the game. A link to riverd.org is welcome."),
+        "use": ("How you may use this", "The pictures and videos on this page may be used in articles, reviews and videos about RiverD. You may also record RiverD, stream it and earn from your videos: no need to ask. The songs on the car radio are ours and are covered by this too. If a site ever flags your video over them, write to us. A link to riverd.org is welcome."),
         "about": "RiverD press kit: facts, descriptions, screenshots, logo and videos of the open-world driving game set in 1970s Miami Beach.", "foot": "Press kit"},
     "ru": {
         "title": "Для прессы", "lead": "Всё для статьи, обзора или ролика о RiverD.", "all": "Скачать все картинки",
@@ -44,7 +44,7 @@ WORDS = {
         "art": ("Логотип и обложка", [("logo.png", "Логотип, прозрачный PNG"), ("cover.jpg", "Обложка"), ("icon.png", "Значок")]),
         "alts": ("Оранжевый маслкар в воздухе над дюной", "Четыре патруля гонятся за оранжевой машиной, рядом такси, вид с крыши", "Оранжевая машина въезжает в море у пляжа", "У кафе горит разбитая машина, рядом пожарный", "Оранжевая машина разбита о сбитый гидрант", "Оранжевая машина едет мимо уличного кафе"),
         "videos": ("Ролики", ("Трейлер", "Коп-новичок проскочил поворот", "Дым на старте")),
-        "use": ("Как это можно использовать", "Картинки и ролики с этой страницы можно брать для статей, обзоров и видео о RiverD. Игру можно записывать и показывать в эфире. Ссылка на riverd.org приветствуется."),
+        "use": ("Как это можно использовать", "Картинки и ролики с этой страницы можно брать в статьи, обзоры и видео о RiverD. Игру можно снимать, стримить и зарабатывать на своих видео, спрашивать не нужно. Песни в радио наши, на них это тоже распространяется. Если площадка придерётся к видео из-за музыки, напиши нам. Ссылке на riverd.org будем рады."),
         "about": "RiverD для прессы: факты, описания, снимки, логотип и ролики игры со свободной ездой по Майами-Бич семидесятых.", "foot": "Для прессы"}}
 
 
@@ -62,4 +62,5 @@ def window(t: dict, mail: str, size: int) -> str:
     w, u = WORDS[t["lang"]], t["up"] + "press/riverd-"
     shots = "".join(f'<a href="{u}{n}.jpg" target="_blank" rel="noopener"><img src="{u}{n}-800.webp" width="800" height="450" alt="{e(a)}" loading="lazy"></a>' for n, a in zip(SHOTS, w["alts"]))
     return (f'<h2>{w["title"]}</h2><div class="shelf">{shots}</div><p>{e(w["texts"][1][1][1])}</p>'
-            f'<p class="kit"><a class="button" href="{u}press-kit.zip">{w["all"]}, {size} {"MB" if t["lang"] == "en" else "МБ"}</a> <a href="mailto:{mail}">{mail}</a></p>')
+            f'<p class="kit"><a class="button" href="{u}press-kit.zip">{w["all"]}, {size} {"MB" if t["lang"] == "en" else "МБ"}</a> <a href="mailto:{mail}">{mail}</a></p>'
+            f'<h3>{e(w["use"][0])}</h3><p>{e(w["use"][1])}</p>')
