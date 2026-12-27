@@ -115,6 +115,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-bottom: .
 footer p { margin: 0; }
 .text .button { background: var(--sun); color: var(--plum); }
 .text .button:hover { background: var(--cream); }
+/* The press kit. */
+.press table { border-collapse: collapse; width: 100%; }
+.press th, .press td { text-align: left; vertical-align: top; padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--plum-soft); }
+.press th { font-weight: 600; width: 34%; }
+.press li { margin-bottom: .3rem; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .8rem; }
 .command { display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch; }
 .command code { flex: 1 1 18rem; min-width: 0; padding: .8rem 1rem; background: var(--plum-soft); font: 500 .95rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
 .text { max-width: 50rem; padding: 4rem var(--side); }
@@ -232,8 +238,8 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js .in-menu { height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
   .js .in-menu main, .js .in-menu .screen { flex: 1; min-height: 0; }
   .js .in-menu main { display: flex; }
-  .js .in-menu footer { position: absolute; z-index: 3; left: 0; bottom: var(--radio); padding: .6rem var(--side); font-size: .88rem; background: none; text-shadow: 0 1px 4px var(--plum), 0 0 12px var(--plum); }
-  .js .in-menu footer nav { margin: 0; }
+  .js .in-menu footer { position: absolute; z-index: 3; left: 0; right: min(31rem, 44vw); bottom: var(--radio); padding: .6rem 0 .6rem var(--side); font-size: .88rem; background: none; text-shadow: 0 1px 4px var(--plum), 0 0 12px var(--plum); }
+  .js .in-menu footer nav { margin: 0; gap: .2rem 1.4rem; }
   .js .in-menu footer p { display: none; }
   .js .cover { position: absolute; inset: 0; }
   .cover > * { object-position: 30% 40%; }

@@ -9,6 +9,7 @@ Updated 2026-12-27. Contact: support@riverd.org.
 - [Home](https://riverd.org/): trailer, city, multiplayer, crash test
 - [Download the early version](https://riverd.org/download.html)
 - [Questions and answers](https://riverd.org/about.html)
+- [Press kit](https://riverd.org/press.html): facts, texts, screenshots, logo
 - [Privacy](https://riverd.org/privacy.html)
 - [Russian version](https://riverd.org/ru/)
 - [Videos on YouTube](https://www.youtube.com/@RiverDGame)

@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import early  # noqa: E402
+import press  # noqa: E402
 
 DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
@@ -65,7 +66,7 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("about.html", "Об игре: вопросы и ответы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
+    "foot": [("about.html", "Об игре: вопросы и ответы"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии")],
     "small": "Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре.",
     "privacy": ("Конфиденциальность", [
         ("Что игра не делает", "Не просит аккаунт, не собирает статистику и не читает контакты, фото и место."),
@@ -139,7 +140,7 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("about.html", "About the game: questions and answers"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
+    "foot": [("about.html", "About the game: questions and answers"), ("press.html", "Press kit"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences")],
     "small": "The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game.",
     "privacy": ("Privacy", [
         ("What the game does not do", "It asks for no account, collects no statistics and does not read your contacts, photos or location."),
@@ -310,7 +311,7 @@ def markup(t: dict) -> str:
             "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "creativeWorkStatus": "In development",
             "gameLocation": {"@type": "Place", "name": "South Beach, Miami Beach, Florida, 1970s"},
             "author": {"@type": "Person", "name": "Roman Shamagin", "url": "https://github.com/Romaxa55"},
-            "sameAs": [REPO, TUBE], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED}
+            "sameAs": [REPO, TUBE], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "download.html"} if early.NOW else {})}
     return f'<script type="application/ld+json">{json.dumps(game, ensure_ascii=False)}</script>\n'
 
 
@@ -402,12 +403,15 @@ def readme(t: dict) -> str:
 """
 
 
+KIT = press.pack()
 for words, folder in ((RU, DOCS / "ru"), (EN, DOCS)):
     folder.mkdir(exist_ok=True)
     if early.NOW:
         early.amend(words)
         (folder / "download.html").write_text(download(words), encoding="utf-8")
     (folder / "index.html").write_text(index(words), encoding="utf-8")
+    w = press.WORDS[words["lang"]]
+    (folder / "press.html").write_text(shell(words, f"{w['title']} — RiverD", press.body(words, REPO, MAIL, KIT), "press.html", about=w["about"]), encoding="utf-8")
     (folder / "privacy.html").write_text(privacy(words), encoding="utf-8")
     (folder / "about.html").write_text(faq(words), encoding="utf-8")
 # The English pages lived in /en/ till 2026-12-27.
@@ -421,12 +425,12 @@ for page in ("index.html", "about.html", "privacy.html"):
 (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                   + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>"
-                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html", *(("/download.html", "/ru/download.html") if early.NOW else ()))) + "</urlset>\n")
+                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html", "/press.html", "/ru/press.html", *(("/download.html", "/ru/download.html") if early.NOW else ()))) + "</urlset>\n")
 # The same answers as one plain file, for assistants (llmstxt.org).
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
     f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n" + (f"- [Download the early version]({SITE}/download.html)\n" if early.NOW else "") + f"- [Questions and answers]({SITE}/about.html)\n"
-    f"- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
+    f"- [Press kit]({SITE}/press.html): facts, texts, screenshots, logo\n- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
     + f"\n{EN['phone']}\n", encoding="utf-8")
