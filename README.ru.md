@@ -15,9 +15,9 @@
 <a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
-<h3 align="center"><a href="https://riverd.org/ru/download.html">Скачать раннюю версию</a></h3>
+<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-macos.zip">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.4/RiverD-linux.zip">Linux</a></h3>
 
-<p align="center">Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.</p>
+<p align="center">Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже. <a href="https://riverd.org/ru/download.html">Как установить</a></p>
 
 ## Краш-тест
 

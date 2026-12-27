@@ -38,7 +38,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .deck ul { list-style: none; margin: 1.2rem 0; padding: 0; }
 .deck li a { display: block; padding: .35rem 1rem; text-decoration: none; font: 400 1.85rem/1.15 Lobster, cursive; transition: transform .15s; }
 .deck li small { display: block; font: 400 1rem/1.35 Onest, sans-serif; }
-.deck li a.on { background: var(--sun); color: var(--plum); }
+.deck li a.on { background: var(--cream); color: var(--plum); }
+/* The early version: a button for each system, the file comes at once. */
+.early p { margin: 0; }
+.gets { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .5rem 0 .6rem; max-width: 34rem; }
+.gets .button { padding: .6rem .4rem; line-height: 1.25; }
+.gets small { display: block; font-size: .85rem; font-weight: 400; }
+.deck .button { background: var(--sun); color: var(--plum); }
+.deck .button:hover { background: var(--cream); }
 .loading { display: none; }
 
 .places { list-style: none; margin: 0; padding: 0; }
@@ -108,6 +115,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-bottom: .
 footer p { margin: 0; }
 .text .button { background: var(--sun); color: var(--plum); }
 .text .button:hover { background: var(--cream); }
+.command { display: flex; flex-wrap: wrap; gap: .6rem; align-items: stretch; }
+.command code { flex: 1 1 18rem; min-width: 0; padding: .8rem 1rem; background: var(--plum-soft); font: 500 .95rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
 .text { max-width: 50rem; padding: 4rem var(--side); }
 .text h1 { font-size: clamp(1.6rem, 9.5vw, 3.4rem); }
 .text h2 { text-shadow: none; font: 700 1.35rem/1.3 Onest, sans-serif; margin: 2rem 0 .5rem; }
@@ -161,7 +170,6 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
 }
 @media (min-width: 600px) {
   .deck ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
-  .deck li:first-child { grid-column: 1 / -1; }
   .places li { display: grid; grid-template-columns: 1fr 1.35fr; grid-template-rows: auto 1fr; column-gap: 2rem; }
   .places li img { grid-area: 1 / 2 / 3 / 3; }
 }
@@ -213,6 +221,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .deck li a { padding: .1rem 1rem .2rem; }
   .deck p { margin-bottom: .6rem; }
   .deck ul, .places li { display: block; }
+  @media (max-height: 999px) { .deck li small { display: none; } }
   #online h2 { font-size: 2.6rem; margin-bottom: .5rem; }
   #online h2 + p { margin-bottom: .6rem; }
   .modes { margin-bottom: .9rem; }

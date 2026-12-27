@@ -132,6 +132,13 @@ function look(i) {
 places.forEach((li, i) => li.querySelector('button').addEventListener('click', () => look(i)));
 look(0);
 
+// --- The early version: the file is coming, now the way to that system's steps ---
+for (const get of document.querySelectorAll('.gets a')) get.addEventListener('click', () => {
+  const how = get.closest('.early').querySelector('[data-went]');
+  how.textContent = `${how.dataset.went} ${get.firstChild.textContent}`;
+  how.href = `download.html#${get.dataset.system}`;
+});
+
 // --- The crash test: the slider lays one picture over another ---
 const speed = $('speed'), hits = [...document.querySelectorAll('.shots figure')], shots = document.querySelector('.shots');
 function drive(i, quiet) {

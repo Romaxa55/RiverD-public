@@ -257,7 +257,7 @@ def controls(t: dict) -> str:
 
 def index(t: dict) -> str:
     u = t["up"]
-    menu = "".join(f'<li><a href="#{i}">{e(n)}<small>{e(h)}</small></a></li>' for i, n, h in t["menu"])
+    menu = "".join(f'<li><a href="#{i}">{e(n)}<small>{e(h)}</small></a></li>' for i, n, h in t["menu"][bool(early.NOW):])  # the early version has its own buttons there
     tabs = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n, _ in t["menu"][1:] + t["menu"][:1])
     places = "".join(f'<li><h3><button type="button">{e(h)}</button></h3><p>{e(p)}</p>{picture(t, n, a, sizes="(max-width: 599px) 100vw, 60vw")}</li>\n'
                      for n, a, h, p in t["pairs"])
@@ -272,7 +272,7 @@ def index(t: dict) -> str:
 <main>
 <section class="screen" id="menu" tabindex="-1">
 <div class="cover">{picture(t, "cover", t["cover"], 'fetchpriority="high"')}<canvas width="1600" height="900" data-mask="{u}img/smoke.png" aria-hidden="true"></canvas></div>
-<div class="deck"><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>
+<div class="deck"><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p>{early.buttons(t, REPO) if early.NOW else ''}
 <nav><ul>{menu}</ul></nav></div>
 <div class="loading" aria-hidden="true"><span>{t['loading']}</span><b>0 %</b><i></i></div>
 </section>
@@ -284,7 +284,7 @@ def index(t: dict) -> str:
 {screen("city", f'<h2>{e(t["play"])}</h2><p class="tales">{e(t["tales"])}</p><ul class="places">{places}</ul>')}
 {screen("online", f"""<h2>{e(t['online'])}</h2><p>{e(t['online_lead'])}</p><ul class="modes">{modes}</ul><ol>{steps}</ol>""")}
 {screen("crash", crash(t))}
-{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t))}
+{screen("soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t, REPO))}
 </main>
 <div class="radio" role="group" aria-label="{radio}" data-media="{u}media/" hidden>
 <button type="button" id="power" data-on="{on}" data-off="{off}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
@@ -345,7 +345,8 @@ def readme(t: dict) -> str:
                                                        for n, a, h, p in t["pairs"][i:i + 2]) + "</tr>\n" for i in (0, 2, 4)) + "</table>")
     keys = "| | " + " | ".join(t["head"][1:]) + " |\n| :- | :- | :- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in t["rows"])
     soon = (f'<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w["platforms"])}"></p>' if not early.NOW else
-            f'<h3 align="center"><a href="{home}download.html">{early.WORDS[lang]["button"]}</a></h3>\n\n<p align="center">{early.WORDS[lang]["state"]}</p>')
+            f'<h3 align="center">{early.WORDS[lang]["title"]}: ' + " · ".join(f'<a href="{early.url(REPO, k)}">{n}</a>' for k, n in early.SYSTEMS)
+            + f'</h3>\n\n<p align="center">{early.WORDS[lang]["state"]} <a href="{home}download.html">{early.WORDS[lang]["how"]}</a></p>')
     asks = "\n".join(f"<details>\n<summary><b>{e(h)}</b></summary>\n\n{p}\n\n</details>\n" for h, p in t["faq"][2][1:])
     return f"""<!-- Made by tools/build.py from the site's words: change them there. -->
 <p align="right">{w['langs']}</p>

@@ -10,7 +10,7 @@ SYSTEMS = (("windows", "Windows"), ("macos", "macOS"), ("linux", "Linux"))
 e = html.escape
 WORDS = {
     "en": {
-        "title": "Get the early version", "menu": "Early version for computers", "button": "Get the early version", "mb": "MB", "get": "Download for",
+        "title": "Get the early version", "menu": "Early version for computers", "tab": "Download", "how": "How to install", "went": "Downloading. How to install it on", "button": "Get the early version", "mb": "MB", "get": "Download for",
         "lead": "Drive around the whole city: traffic, police, crashes. It is an early version, so something will break, and not only the cars.",
         "until": "It plays without the internet for 14 days, then asks to connect once. When a newer version is out, the old one asks to be updated; your settings stay.",
         "state": "The early version for Windows, macOS and Linux is out. Android and iPhone come later.",
@@ -21,6 +21,7 @@ WORDS = {
             "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Unpack the archive and move RiverD to Applications.", "Open it. macOS will refuse the first time, because the early version is not notarized by Apple.",
                       "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
             "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."])},
+        "terminal": ("Or do it with one command. Move the game to Applications, open Terminal, paste this and press Return. It removes the mark macOS puts on downloaded files, from RiverD only. Then open the game as usual.", "Copy", "Copied"),
         "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
                  ("Playing online", "Online play is experimental. Bumps between friends' cars and the radio still misbehave, and we are fixing them. Everybody in the room needs the same version. On macOS, to talk on the radio, turn the microphone on in the settings and restart the game."),
                  ("Something went wrong?", "Write to {mail}: what you did, what happened, your computer and its graphics card. A screenshot helps."),
@@ -28,7 +29,7 @@ WORDS = {
         "direct": "In an online game the players in your room may connect to you directly, and then they see your internet address. To turn it off: Settings, Network, Straight to the players.",
         "check": ("Updates", "When it starts, the early version downloads a small file that says whether there is a newer one: from GitHub, and if that fails, from riverd.org or our room server. To tell whether you have internet at all, it asks gstatic.com, cloudflare.com and ya.ru. It sends nothing about you, but each of these sees your IP address, as with any visit.")},
     "ru": {
-        "title": "Скачать раннюю версию", "menu": "Ранняя версия для компьютера", "button": "Скачать раннюю версию", "mb": "МБ", "get": "Скачать для",
+        "title": "Скачать раннюю версию", "menu": "Ранняя версия для компьютера", "tab": "Скачать", "how": "Как установить", "went": "Скачивается. Как установить на", "button": "Скачать раннюю версию", "mb": "МБ", "get": "Скачать для",
         "lead": "Весь город открыт: трафик, полиция, аварии. Версия ранняя, поэтому что-нибудь сломается, и не только машины.",
         "until": "Без интернета игра работает 14 дней, потом просит один раз подключиться. Когда выйдет новая версия, старая попросит обновиться, настройки сохранятся.",
         "state": "Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.",
@@ -39,6 +40,7 @@ WORDS = {
             "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Распакуй архив и перенеси RiverD в «Программы».", "Открой игру. В первый раз macOS откажет: ранняя версия не заверена в Apple.",
                       "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
             "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."])},
+        "terminal": ("Или одной командой. Перенеси игру в «Программы», открой «Терминал», вставь эту строку и нажми Return. Она снимает отметку, которую macOS ставит на скачанные файлы, и только с RiverD. Потом открывай игру как обычно.", "Скопировать", "Скопировано"),
         "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
                  ("Игра по сети", "Игра по сети пока экспериментальная. Удары между машинами друзей и рация ещё шалят, мы их чиним. Версия у всех в комнате должна быть одна. На macOS, чтобы говорить по рации, включи микрофон в настройках и перезапусти игру."),
                  ("Что-то пошло не так?", "Напиши на {mail}: что делал, что случилось, какой компьютер и видеокарта. Скриншот очень поможет."),
@@ -47,10 +49,13 @@ WORDS = {
         "check": ("Обновления", "При запуске ранняя версия скачивает маленький файл, где написано, есть ли новая: с GitHub, а если не вышло, с riverd.org или нашего сервера комнат. Чтобы понять, есть ли интернет вообще, она обращается к gstatic.com, cloudflare.com и ya.ru. О тебе игра ничего не отправляет, но твой IP-адрес эти сайты видят, как при любом заходе.")}}
 
 
+TERMINAL = "xattr -dr com.apple.quarantine /Applications/RiverD.app"
+
+
 def amend(t: dict) -> None:
     """The words that say there is nothing to download, put right."""
     w = WORDS[t["lang"]]
-    t["menu"] = [(i, w["title"], w["menu"]) if i == "soon" else (i, n, h) for i, n, h in t["menu"]]
+    t["menu"] = [(i, w["tab"], w["menu"]) if i == "soon" else (i, n, h) for i, n, h in t["menu"]]
     t["about"] = t["about"].replace("Coming soon.", "Early version for computers.").replace("Скоро.", "Ранняя версия для компьютера.")
     title, updated, parts = t["faq"]
     t["faq"] = (title, updated, [parts[0], (w["ask"], w["when"]), *parts[2:]])
@@ -58,16 +63,30 @@ def amend(t: dict) -> None:
     t["privacy"] = (name, [*rules[:-2], (t["online"], w["direct"]), w["check"], *rules[-2:]])
 
 
-def teaser(t: dict) -> str:
+def url(repo: str, system: str) -> str:
+    return f'{repo}/releases/download/{NOW["tag"]}/RiverD-{system}.zip'
+
+
+def buttons(t: dict, repo: str) -> str:
+    """One press and the file comes. Then the line under the buttons leads to that system's steps (site.js)."""
     w = WORDS[t["lang"]]
-    return f'<h2>{w["title"]}</h2><p>{e(w["state"])}</p><p>{e(w["lead"])}</p><p><a class="button" href="download.html">{w["button"]}</a></p>'
+    gets = "".join(f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
+    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="download.html" data-went="{w["went"]}">{w["how"]}</a></p></div>'
+
+
+def teaser(t: dict, repo: str) -> str:
+    w = WORDS[t["lang"]]
+    return f'<h2>{w["title"]}</h2><p>{e(w["state"])}</p><p>{e(w["lead"])}</p>{buttons(t, repo)}'
 
 
 def body(t: dict, repo: str, mail: str) -> str:
     w = WORDS[t["lang"]]
+    how, copy, copied = w["terminal"]
+    terminal = (f'<p>{e(how)}</p><p class="command"><code>{TERMINAL}</code><button type="button" class="button" hidden onclick="navigator.clipboard.writeText(this.previousSibling.textContent).then(() => {{ this.textContent = \'{copied}\' }})">{copy}</button></p>'
+                '<script>if (navigator.clipboard) document.querySelector(".command button").hidden = false</script>')
     cards = "".join(
-        f'<section id="{k}"><h2>{n}</h2><p>{e(w["systems"][k][0])}</p><p><a class="button" href="{repo}/releases/download/{NOW["tag"]}/RiverD-{k}.zip">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>'
-        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol></section>' for k, n in SYSTEMS)
+        f'<section id="{k}"><h2>{n}</h2><p>{e(w["systems"][k][0])}</p><p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>'
+        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>{terminal if k == "macos" else ""}</section>' for k, n in SYSTEMS)
     more = "".join(f'<h2>{e(h)}</h2><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p>' for h, p in w["more"])
     return (f'<main class="band text"><p><a href="./">{t["home"]}</a></p><h1>{w["title"]}</h1><p>{e(w["lead"])}</p>'
             f'<p><b>{e(w["until"])}</b></p>{cards}{more}</main>')
