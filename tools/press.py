@@ -59,23 +59,8 @@ def pack() -> int:
     return round(out.stat().st_size / 1e6)
 
 
-def body(t: dict, repo: str, mail: str, size: int) -> str:
-    w, u = WORDS[t["lang"]], t["up"] + "press/riverd-"
-    (facts, rows), (texts, copies), (numbers, city), (made, how), (art, files), (videos, names), (use, rule) = (w[k] for k in ("facts", "texts", "numbers", "made", "art", "videos", "use"))
-    table = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows) + f'<tr><th scope="row">{w["contact"]}</th><td><a href="mailto:{mail}">{mail}</a></td></tr>'
-    shots = "".join(f'<a href="{u}{n}.jpg"><img src="{u}{n}-800.webp" width="800" height="450" alt="{e(a)}" loading="lazy"></a>' for n, a in zip(SHOTS, w["alts"]))
-    credits = f'<a href="{repo}/blob/main/CREDITS.txt">{w["credits"]}</a>'
-    return (f'<main class="band text press"><p><a href="./">{t["home"]}</a></p><h1>{w["title"]}</h1><p>{e(w["lead"])}</p>'
-            f'<p><a class="button" href="{t["up"]}press/riverd-press-kit.zip">{w["all"]}, {size} {"MB" if t["lang"] == "en" else "МБ"}</a></p>'
-            f"<h2>{facts}</h2><table>{table}</table><h2>{texts}</h2>" + "".join(f"<p><b>{e(k)}.</b> {e(v)}</p>" for k, v in copies)
-            + f'<h2>{w["shots"]}</h2><p>{e(w["shots_note"])}</p><div class="shelf">{shots}</div>'
-            f"<h2>{art}</h2><ul>" + "".join(f'<li><a href="{u}{f}">{e(n)}</a></li>' for f, n in files) + f"</ul><h2>{videos}</h2><ul>"
-            + "".join(f'<li><a href="https://youtu.be/{i}">{e(names[n])}</a></li>' for i, n in VIDEOS)
-            + f"</ul><h2>{numbers}</h2><p>{e(city)}</p><h2>{made}</h2><p>{e(how).replace('{credits}', credits)}</p><h2>{use}</h2><p>{e(rule)}</p></main>")
-
-
 def window(t: dict, mail: str, size: int) -> str:
-    """The same for the first screen: the pictures, the archive, the words to copy. The whole page is press.html."""
+    """The same for the first screen: the pictures, the archive, the words to copy."""
     w, u = WORDS[t["lang"]], t["up"] + "press/riverd-"
     shots = "".join(f'<a href="{u}{n}.jpg" target="_blank" rel="noopener"><img src="{u}{n}-800.webp" width="800" height="450" alt="{e(a)}" loading="lazy"></a>' for n, a in zip(SHOTS, w["alts"]))
     return (f'<h2>{w["title"]}</h2><div class="shelf">{shots}</div><p>{e(w["texts"][1][1][1])}</p>'

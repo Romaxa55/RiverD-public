@@ -114,6 +114,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .more { margin-bottom: 1rem; }
 details { border-top: 1px solid rgb(43 20 30 / .3); }
 summary { padding: .5rem 0; font-weight: 600; cursor: pointer; }
+.all { padding: 0 var(--side) 2rem; }
+.all h3 { margin: 0 0 .5rem; }
+.all details p { font-size: 1rem; line-height: 1.5; }
 #press .shelf { margin-bottom: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
 .kit { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; align-items: center; }
 .rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem 2rem; }
@@ -322,6 +325,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js .places li.on img { opacity: 1; }
   .js .places li p { grid-area: 2 / 1 / 3 / -1; margin: 0; padding: .3rem 0 .4rem; max-width: none; min-height: 5.2rem; font-size: 1.12rem; line-height: 1.45; visibility: hidden; }
   .js .places li.on p { visibility: visible; }
+  .all { padding: .4rem 1.5rem 1.4rem; }
   /* The set and the crash test, by the window's own size. */
   #trailer { --edge: .7rem; --panel: 0rem; }
   .tv { flex-direction: column; width: min(100%, calc((100dvh - var(--radio) - 17rem) * 16 / 9)); margin-bottom: 1.4rem; }

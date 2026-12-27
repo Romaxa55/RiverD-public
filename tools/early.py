@@ -17,7 +17,7 @@ WORDS = {
         "lead": "Drive around the whole city: traffic, police, crashes. It is an early version, so something will break, and not only the cars.",
         "until": "It plays without the internet for 14 days, then asks to connect once. When a newer version is out, the old one asks to be updated; your settings stay.",
         "state": "The early version for Windows, macOS and Linux is out. Android and iPhone come later.",
-        "when": "The early version for Windows, macOS and Linux is on riverd.org/download.html. There is no date yet for the finished game, Android or iPhone.",
+        "when": "The early version for Windows, macOS and Linux is on riverd.org. There is no date yet for the finished game, Android or iPhone.",
         "ask": "Where can I get RiverD?",
         "systems": {
             "windows": ("64-bit Windows, best with a graphics card that supports Vulkan. Without Vulkan the game opens with simpler graphics. Not yet tried on a Windows computer with a real graphics card, so your report matters.", ["Unpack the whole archive into a folder.", "Start RiverD.exe.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
@@ -38,7 +38,7 @@ WORDS = {
         "lead": "Весь город открыт: трафик, полиция, аварии. Версия ранняя, поэтому что-нибудь сломается, и не только машины.",
         "until": "Без интернета игра работает 14 дней, потом просит один раз подключиться. Когда выйдет новая версия, старая попросит обновиться, настройки сохранятся.",
         "state": "Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.",
-        "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
+        "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
         "ask": "Где скачать RiverD?",
         "systems": {
             "windows": ("64-битная Windows, лучше с видеокартой, которая поддерживает Vulkan. Без Vulkan игра откроется с упрощённой графикой. На Windows с настоящей видеокартой ещё не проверяли, поэтому твой отзыв очень важен.", ["Распакуй весь архив в папку.", "Запусти RiverD.exe.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
@@ -90,7 +90,7 @@ def buttons(t: dict, repo: str) -> str:
     """One press and the file comes. Then the line under the buttons leads to that system's steps (site.js)."""
     w = WORDS[t["lang"]]
     gets = "".join(f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
-    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="download.html" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p></div>'
+    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="#install" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p></div>'
 
 
 def teaser(t: dict, repo: str) -> str:
@@ -113,13 +113,3 @@ def steps(t: dict, repo: str, mail: str) -> str:
         f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p></div></li>' for k, n in SYSTEMS)
     more = "".join(f'<details><summary>{e(h)}</summary><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p></details>' for h, p in w["more"])
     return f'<h2>{w["how"]}</h2><ul class="systems picks">{kinds}</ul><div class="more">{more}</div><p class="note">{e(w["until"])}</p>'
-
-
-def body(t: dict, repo: str, mail: str) -> str:
-    w = WORDS[t["lang"]]
-    cards = "".join(
-        f'<section id="{k}"><h2>{n}</h2><p>{e(w["systems"][k][0])}</p><p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>'
-        f'<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>{terminal(w) if k == "macos" else ""}</section>' for k, n in SYSTEMS)
-    more = "".join(f'<h2>{e(h)}</h2><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p>' for h, p in w["more"])
-    return (f'<main class="band text"><p><a href="./">{t["home"]}</a></p><h1>{w["title"]}</h1><p>{e(w["lead"])}</p>'
-            f'<p><b>{e(w["until"])}</b></p>{cards}{more}</main>')

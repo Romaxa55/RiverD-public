@@ -12,12 +12,12 @@
 <a href="https://riverd.org/ru/#city"><img src="docs/img/readme/nav-1-ru.png" width="19%" alt="Город"></a>
 <a href="https://riverd.org/ru/#online"><img src="docs/img/readme/nav-2-ru.png" width="19%" alt="По сети"></a>
 <a href="https://riverd.org/ru/#crash"><img src="docs/img/readme/nav-3-ru.png" width="19%" alt="Краш-тест"></a>
-<a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
+<a href="https://riverd.org/ru/#about"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
 <h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-android.apk">Android</a></h3>
 
-<p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/download.html">Как установить</a></p>
+<p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/#install">Как установить</a></p>
 
 ## Краш-тест
 
@@ -73,7 +73,7 @@
 <details>
 <summary><b>Где скачать RiverD?</b></summary>
 
-Ранняя версия для Windows, macOS, Linux и Android лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версии для iPhone пока нет.
+Ранняя версия для Windows, macOS, Linux и Android лежит на riverd.org/ru/. Даты выхода готовой игры и версии для iPhone пока нет.
 
 </details>
 
@@ -87,7 +87,7 @@
 <details>
 <summary><b>Как ведёт себя полиция?</b></summary>
 
-Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз.
+Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз. Можно спрятаться, заглушив мотор, а в мастерской перекрасить машину.
 
 </details>
 
@@ -102,6 +102,20 @@
 <summary><b>Есть ли игра по сети?</b></summary>
 
 Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв.
+
+</details>
+
+<details>
+<summary><b>Какие системные требования?</b></summary>
+
+Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 игра идёт с частотой 24–26 кадров в секунду на улицах. Архив весит около 500 МБ, для Android около 800 МБ.
+
+</details>
+
+<details>
+<summary><b>Сколько стоит игра?</b></summary>
+
+За раннюю версию сейчас ничего не просят, рекламы в ней нет. Цены и даты выхода готовой игры пока нет.
 
 </details>
 

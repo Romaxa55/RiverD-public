@@ -13,7 +13,7 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
 MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
-UPDATED = "2026-12-27"  # the day the words last changed: the about page, the sitemap, the markup
+UPDATED = "2026-12-28"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
@@ -68,8 +68,9 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("about.html", "Об игре"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("about.html#controls", "Управление")],
+    "foot": [("#about", "Об игре"), ("#press", "Для прессы"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Сообщить об ошибке"), ("#privacy", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("#controls", "Управление")],
     "shut": "Закрыть",
+    "all": "Все вопросы",
     "cards": ("Коротко об игре", [
         ("img/streets", "Перекрёсток с пальмами и прохожими", "Город настоящий?",
          "Да, это Саут-Бич в Майами-Бич, два на четыре километра. 2256 домов и 4013 пальм. Пальмы считали до того, как ты сел за руль."),
@@ -98,9 +99,11 @@ RU = {
         ("Что такое RiverD?", "RiverD — игра про свободную езду по Майами-Бич семидесятых: открытый город, трафик, прохожие, полицейские погони и машины, которые мнутся и разваливаются от ударов. Миссий, таймера и финиша нет. Играть можно одному или по сети, до восьми машин в одном городе."),
         ("Когда выйдет игра и на чём она пойдёт?", "RiverD ещё делается, даты выхода и цены пока нет, скачать её нельзя. Готовятся версии для Windows, macOS, Linux, Android и iPhone. Ссылки появятся на riverd.org."),
         ("Город настоящий?", "Да, это Саут-Бич, южная часть Майами-Бич, примерно 2 на 4 километра. Улицы взяты из OpenStreetMap, контуры и высоты домов — из открытых данных округа Майами-Дейд, а вид возвращён в семидесятые. В городе 2256 домов, 4013 пальм и 2778 машин у обочин."),
-        ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз."),
+        ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз. Можно спрятаться, заглушив мотор, а в мастерской перекрасить машину."),
         ("Что можно сломать?", "Машины мнутся там, куда пришёлся удар, теряют двери и капоты, горят и взрываются. Падают фонарные столбы, провода и пальмы, из сбитых гидрантов бьёт вода."),
         ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв."),
+        ("Какие системные требования?", "Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 игра идёт с частотой 24–26 кадров в секунду на улицах. Архив весит около 500 МБ, для Android около 800 МБ."),
+        ("Сколько стоит игра?", "За раннюю версию сейчас ничего не просят, рекламы в ней нет. Цены и даты выхода готовой игры пока нет."),
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет, игра не просит регистрации."),
         ("Что значит название?", "Мы читаем RiverD как River Drive, «дорога у воды». Из таких дорог и состоит город."),
@@ -157,8 +160,9 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("about.html", "About the game"), ("press.html", "Press kit"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("about.html#controls", "Controls")],
+    "foot": [("#about", "About the game"), ("#press", "Press kit"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Report a bug"), ("#privacy", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("#controls", "Controls")],
     "shut": "Close",
+    "all": "All the questions",
     "cards": ("The short version", [
         ("img/streets", "A crossing with palms and people", "Is the city real?",
          "Yes: South Beach in Miami Beach, two kilometres by four. 2,256 buildings and 4,013 palms. The palms were counted before you got behind the wheel."),
@@ -186,9 +190,11 @@ EN = {
         ("What is RiverD?", "RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city."),
         ("When does it come out, and on what?", "RiverD is still being made: there is no release date or price yet and nothing to download. Versions for Windows, macOS, Linux, Android and iPhone are in the works. The links will appear on riverd.org."),
         ("Is the city real?", "Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs."),
-        ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you."),
+        ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you. You can hide with the engine off, and a garage can repaint a wanted car."),
         ("What can you destroy?", "Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water."),
         ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code."),
+        ("What are the system requirements?", "Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: a low-cost POCO M7 runs it at 24 to 26 frames a second in the streets. The download is about 500 MB, about 800 MB for Android."),
+        ("How much does it cost?", "Nothing is charged for the early version right now, and it has no ads. There is no price or release date yet for the finished game."),
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No, the game asks for no registration."),
         ("What does the name mean?", "We read RiverD as River Drive: a road by the water, like the ones the city is made of."),
@@ -248,7 +254,7 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
 <a class="lang" href="{href}{page}" hreflang="{code}" lang="{code}" onclick="try {{ localStorage.lang = '{code}' }} catch {{}}">{name}</a>
 {body}
 <footer>
-<nav>{''.join(foot_link(h, n) for h, n in t['foot'])}</nav>
+<nav>{''.join(foot_link(h, n, page) for h, n in t['foot'])}</nav>
 <p>{maker(t)}. {e(t['small'])}</p>
 </footer>
 {script}<script src="{u}count.js" data-key="{COUNT}" defer></script>
@@ -257,11 +263,10 @@ def shell(t: dict, title: str, body: str, page: str, script: str = "", marked: s
 """
 
 
-def foot_link(to: str, name: str) -> str:
-    """The site's own pages open as windows on the first screen (site.js, data-open); others' sites in a new tab."""
-    page, _, part = to.partition("#")
-    way = f' data-open="{part or page.removesuffix(".html")}"' if page.endswith(".html") else ' target="_blank" rel="noopener"'
-    return f'<a href="{to}"{way}>{e(name)}</a>'
+def foot_link(to: str, name: str, page: str = "") -> str:
+    """The site's own words are windows of its only screen; others' sites open in a new tab."""
+    way = f' data-open="{to[1:]}"' if to[0] == "#" and not page else "" if to[0] == "#" else ' target="_blank" rel="noopener"'
+    return f'<a href="{"./" if to[0] == "#" and page else ""}{to}"{way}>{e(name)}</a>'
 
 
 def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: str = "100vw") -> str:
@@ -271,12 +276,12 @@ def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: 
 
 
 def maker(t: dict) -> str:
-    return f'{t["maker"]} <a href="{t["up"]}{"" if t["lang"] == "en" else "ru/"}about.html" rel="author" data-open="about">Roman Shamagin</a>, Kerbside Games'
+    return f'{t["maker"]} <a href="{t["up"]}{"" if t["lang"] == "en" else "ru/"}#about" rel="author">Roman Shamagin</a>, Kerbside Games'
 
 
-def screen(t: dict, name: str, body: str) -> str:
+def screen(t: dict, name: str, body: str, after: str = "") -> str:
     return (f'<section class="screen" id="{name}" tabindex="-1"><a class="shut" href="#menu" aria-label="{t["shut"]}">\u00d7</a>'
-            f'<div class="inside">{body}</div></section>\n')
+            f'<div class="inside">{body}</div>{after}</section>\n')
 
 
 def cards(t: dict) -> str:
@@ -288,6 +293,13 @@ def cards(t: dict) -> str:
     title, rows = t["cards"]
     return f'<h2>{e(title)}</h2><ul class="places picks">' + "".join(
         f'<li><h3><button type="button">{e(h)}</button></h3><p>{e(p)}</p>{shot(n, a)}</li>\n' for n, a, h, p in rows) + "</ul>"
+
+
+def answers(t: dict) -> str:
+    """Every question with its whole answer, folded under the postcards. Each stands on its own: assistants quote them one by one."""
+    _, updated, parts = t["faq"]
+    return (f'<div class="more all"><h3>{e(t["all"])}</h3>' + "".join(f"<details><summary>{e(h)}</summary><p>{e(a)}</p></details>" for h, a in parts)
+            + f'<p class="note">{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p></div>')
 
 
 def crash(t: dict) -> str:
@@ -339,7 +351,7 @@ def index(t: dict) -> str:
 {screen(t, "crash", crash(t))}
 {screen(t, "soon", f'<h2>{e(soon)}</h2><p>{e(state)}</p><p>{e(plans)}</p><p><a class="button" href="{REPO}">{e(follow)}</a></p>' if not early.NOW else early.teaser(t, REPO))}
 {screen(t, "install", early.steps(t, REPO, MAIL)) if early.NOW else ""}
-{screen(t, "about", cards(t))}
+{screen(t, "about", cards(t), answers(t))}
 {screen(t, "controls", keys(t))}
 {screen(t, "press", press.window(t, MAIL, KIT))}
 {screen(t, "privacy", f'<h2>{t["privacy"][0]}</h2><ul class="rules">' + "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["privacy"][1]) + "</ul>")}
@@ -354,30 +366,19 @@ def index(t: dict) -> str:
     return shell(t, t["title"], body, "", f'<script src="{u}site.js"></script>\n', markup(t))
 
 
-def download(t: dict) -> str:
-    w = early.WORDS[t["lang"]]
-    return shell(t, f"{w['title']} — RiverD", early.body(t, REPO, MAIL), "download.html", about=w["state"])
-
-
 def markup(t: dict) -> str:
     """The game for search engines and assistants, schema.org: no price, date or rating until there is one."""
     game = {"@context": "https://schema.org", "@type": "VideoGame", "@id": SITE + "/#game", "name": "RiverD", "url": SITE + t["path"],
             "description": t["faq"][2][0][1], "image": SITE + "/img/og.jpg", "inLanguage": ["en", "ru"],
             "genre": ["Driving", "Open world", "Racing"], "playMode": ["SinglePlayer", "MultiPlayer"],
             "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8},
-            "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "creativeWorkStatus": "In development",
+            "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "applicationCategory": "GameApplication", "operatingSystem": "Windows, macOS 14+, Linux, Android 7+", **({"softwareVersion": early.NOW["tag"].lstrip("v")} if early.NOW else {}), "creativeWorkStatus": "Early version; the finished game is in development",
             "gameLocation": {"@type": "Place", "name": "South Beach, Miami Beach, Florida, 1970s"},
             "author": {"@type": "Person", "name": "Roman Shamagin", "url": "https://github.com/Romaxa55"}, "publisher": {"@type": "Organization", "name": "Kerbside Games", "url": SITE + "/"},
-            "sameAs": [REPO, TUBE, GROUP], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "download.html"} if early.NOW else {})}
-    return f'<script type="application/ld+json">{json.dumps(game, ensure_ascii=False)}</script>\n'
-
-
-def faq(t: dict) -> str:
-    title, updated, parts = t["faq"]
-    words = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in parts)
-    return shell(t, f"{title} — {t['title'].split(' — ')[-1].split(': ')[-1]}", f'<main class="band text"><p><a href="./">{t["home"]}</a></p>'
-                 f'<h1>{title}</h1><p>{updated}: <time datetime="{UPDATED}">{UPDATED}</time></p>{words}<section id="controls">{keys(t)}</section></main>', "about.html",
-                 marked=markup(t), about=parts[0][1])
+            "sameAs": [REPO, TUBE, GROUP], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "#install"} if early.NOW else {})}
+    asked = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": t["lang"], "about": {"@id": SITE + "/#game"}, "dateModified": UPDATED,
+             "mainEntity": [{"@type": "Question", "name": h, "acceptedAnswer": {"@type": "Answer", "text": a}} for h, a in t["faq"][2]]}
+    return "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in (game, asked))
 
 
 def privacy(t: dict) -> str:
@@ -392,7 +393,7 @@ def readme(t: dict) -> str:
     lang, home, art = t["lang"], SITE + t["path"], "docs/img/readme/"
     w = t["readme"]
     nav = "".join(f'<a href="{home}{to}"><img src="{art}nav-{i}-{lang}.png" width="19%" alt="{e(name)}"></a>\n'
-                  for i, (name, to) in enumerate(zip(w["nav"], ("#trailer", "#city", "#online", "#crash", "about.html"))))
+                  for i, (name, to) in enumerate(zip(w["nav"], ("#trailer", "#city", "#online", "#crash", "#about"))))
     stripes = f'<img src="{art}stripes.png" width="100%" alt="">'
     _, crash_lead, _, unit, hits = t["crash"]
     crashes = ("<table>\n<tr>" + "".join(f'<td width="25%"><img src="docs/img/crash-{v}-800.webp" alt="{e(a)}"></td>' for v, a, _ in hits)
@@ -404,7 +405,7 @@ def readme(t: dict) -> str:
     keys = "| | " + " | ".join(t["head"][1:]) + " |\n| :- | :- | :- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in t["rows"])
     soon = (f'<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w["platforms"])}"></p>' if not early.NOW else
             f'<h3 align="center">{early.WORDS[lang]["title"]}: ' + " · ".join(f'<a href="{early.url(REPO, k)}">{n}</a>' for k, n in early.SYSTEMS)
-            + f'</h3>\n\n<p align="center">{early.WORDS[lang]["state"]} <a href="{home}download.html">{early.WORDS[lang]["how"]}</a></p>')
+            + f'</h3>\n\n<p align="center">{early.WORDS[lang]["state"]} <a href="{home}#install">{early.WORDS[lang]["how"]}</a></p>')
     asks = "\n".join(f"<details>\n<summary><b>{e(h)}</b></summary>\n\n{p}\n\n</details>\n" for h, p in t["faq"][2][1:])
     return f"""<!-- Made by tools/build.py from the site's words: change them there. -->
 <p align="right">{w['langs']}</p>
@@ -460,17 +461,24 @@ def readme(t: dict) -> str:
 """
 
 
+def moved(t: dict, window: str) -> str:
+    """An address that used to be a page: releases, videos and search engines still lead there."""
+    to = f"{SITE}{t['path']}#{window}"
+    ru = "" if t["lang"] != "en" else 'try { if (!localStorage.lang && /^ru/i.test(navigator.language)) to = to.replace("/#", "/ru/#"); } catch {} '
+    return (f'<!doctype html><html lang="{t["lang"]}"><meta charset="utf-8"><title>RiverD</title><link rel="canonical" href="{SITE}{t["path"]}">'
+            f'<script>let to = "{to}"; {ru}location.replace(to)</script><meta http-equiv="refresh" content="0; url={to}"><a href="{to}">RiverD</a></html>\n')
+
+
 KIT = press.pack()
 for words, folder in ((RU, DOCS / "ru"), (EN, DOCS)):
     folder.mkdir(exist_ok=True)
     if early.NOW:
         early.amend(words)
-        (folder / "download.html").write_text(download(words), encoding="utf-8")
     (folder / "index.html").write_text(index(words), encoding="utf-8")
-    w = press.WORDS[words["lang"]]
-    (folder / "press.html").write_text(shell(words, f"{w['title']} — RiverD", press.body(words, REPO, MAIL, KIT), "press.html", about=w["about"]), encoding="utf-8")
+    for page, window in (("download", "install" if early.NOW else "soon"), ("about", "about"), ("press", "press")):
+        (folder / f"{page}.html").write_text(moved(words, window), encoding="utf-8")
+    # The one page left: the shops ask for a policy at an address of its own. Nothing on the site leads to it.
     (folder / "privacy.html").write_text(privacy(words), encoding="utf-8")
-    (folder / "about.html").write_text(faq(words), encoding="utf-8")
 # The English pages lived in /en/ till 2026-12-27.
 (DOCS / "en").mkdir(exist_ok=True)
 for page in ("index.html", "about.html", "privacy.html"):
@@ -482,12 +490,12 @@ for page in ("index.html", "about.html", "privacy.html"):
 (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 (DOCS / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                   + "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod></url>"
-                                            for p in ("/", "/ru/", "/about.html", "/ru/about.html", "/press.html", "/ru/press.html", *(("/download.html", "/ru/download.html") if early.NOW else ()))) + "</urlset>\n")
+                                            for p in ("/", "/ru/")) + "</urlset>\n")
 # The same answers as one plain file, for assistants (llmstxt.org).
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
-    f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n" + (f"- [Download the early version]({SITE}/download.html)\n" if early.NOW else "") + f"- [Questions and answers]({SITE}/about.html)\n"
-    f"- [Press kit]({SITE}/press.html): facts, texts, screenshots, logo\n- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Players' group on Telegram]({GROUP})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
+    f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n" + (f"- [Download the early version]({SITE}/#install)\n" if early.NOW else "") + f"- [Questions and answers]({SITE}/#about)\n"
+    f"- [Press kit]({SITE}/#press): facts, texts, screenshots, logo\n- [Privacy]({SITE}/#privacy)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Players' group on Telegram]({GROUP})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
     + f"\n{EN['phone']}\n", encoding="utf-8")

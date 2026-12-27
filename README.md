@@ -12,12 +12,12 @@
 <a href="https://riverd.org/#city"><img src="docs/img/readme/nav-1-en.png" width="19%" alt="The city"></a>
 <a href="https://riverd.org/#online"><img src="docs/img/readme/nav-2-en.png" width="19%" alt="Multiplayer"></a>
 <a href="https://riverd.org/#crash"><img src="docs/img/readme/nav-3-en.png" width="19%" alt="Crash test"></a>
-<a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
+<a href="https://riverd.org/#about"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
 <h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.7/RiverD-android.apk">Android</a></h3>
 
-<p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/download.html">How to install</a></p>
+<p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
 ## Crash test
 
@@ -73,7 +73,7 @@ On a phone the buttons are on the screen; steer with a stick or by tilting.
 <details>
 <summary><b>Where can I get RiverD?</b></summary>
 
-The early version for Windows, macOS, Linux and Android is on riverd.org/download.html. There is no date yet for the finished game or iPhone.
+The early version for Windows, macOS, Linux and Android is on riverd.org. There is no date yet for the finished game or iPhone.
 
 </details>
 
@@ -87,7 +87,7 @@ Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometre
 <details>
 <summary><b>How do the police work?</b></summary>
 
-The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you.
+The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you. You can hide with the engine off, and a garage can repaint a wanted car.
 
 </details>
 
@@ -102,6 +102,20 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 <summary><b>Is there multiplayer?</b></summary>
 
 Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code.
+
+</details>
+
+<details>
+<summary><b>What are the system requirements?</b></summary>
+
+Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: a low-cost POCO M7 runs it at 24 to 26 frames a second in the streets. The download is about 500 MB, about 800 MB for Android.
+
+</details>
+
+<details>
+<summary><b>How much does it cost?</b></summary>
+
+Nothing is charged for the early version right now, and it has no ads. There is no price or release date yet for the finished game.
 
 </details>
 
