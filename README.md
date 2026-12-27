@@ -15,7 +15,9 @@
 <a href="https://riverd.org/about.html"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<p align="center"><img src="docs/img/readme/platforms-en.png" width="880" alt="Coming soon: Windows, macOS, Linux, Android, iPhone"></p>
+<h3 align="center"><a href="https://riverd.org/download.html">Get the early version</a></h3>
+
+<p align="center">The early version for Windows, macOS and Linux is out. Android and iPhone come later.</p>
 
 ## Crash test
 
@@ -69,9 +71,9 @@ On a phone the buttons are on the screen; steer with a stick or by tilting.
 ## Questions and answers
 
 <details>
-<summary><b>When does it come out, and on what?</b></summary>
+<summary><b>Where can I get RiverD?</b></summary>
 
-RiverD is still being made: there is no release date or price yet and nothing to download. Versions for Windows, macOS, Linux, Android and iPhone are in the works. The links will appear on riverd.org.
+The early version for Windows, macOS and Linux is on riverd.org/download.html. There is no date yet for the finished game, Android or iPhone.
 
 </details>
 

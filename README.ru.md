@@ -15,7 +15,9 @@
 <a href="https://riverd.org/ru/about.html"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
-<p align="center"><img src="docs/img/readme/platforms-ru.png" width="880" alt="Скоро: Windows, macOS, Linux, Android, iPhone"></p>
+<h3 align="center"><a href="https://riverd.org/ru/download.html">Скачать раннюю версию</a></h3>
+
+<p align="center">Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.</p>
 
 ## Краш-тест
 
@@ -69,9 +71,9 @@
 ## Вопросы и ответы
 
 <details>
-<summary><b>Когда выйдет игра и на чём она пойдёт?</b></summary>
+<summary><b>Где скачать RiverD?</b></summary>
 
-RiverD ещё делается, даты выхода и цены пока нет, скачать её нельзя. Готовятся версии для Windows, macOS, Linux, Android и iPhone. Ссылки появятся на riverd.org.
+Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.
 
 </details>
 

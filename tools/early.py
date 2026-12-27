@@ -17,16 +17,16 @@ WORDS = {
         "when": "The early version for Windows, macOS and Linux is on riverd.org/download.html. There is no date yet for the finished game, Android or iPhone.",
         "ask": "Where can I get RiverD?",
         "systems": {
-            "windows": ("64-bit Windows.", ["Unpack the whole archive into a folder.", "Start RiverD.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
+            "windows": ("64-bit Windows. Not yet tried on a Windows computer with a real graphics card, so your report matters.", ["Unpack the whole archive into a folder.", "Start RiverD.exe.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
             "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Unpack the archive and move RiverD to Applications.", "Open it. macOS will refuse the first time, because the early version is not notarized by Apple.",
                       "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
-            "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD. If it does not start, allow the file to run as a program in its properties."])},
+            "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."])},
         "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
                  ("Playing online", "Online play is experimental. Bumps between friends' cars and the radio still misbehave, and we are fixing them. Everybody in the room needs the same version."),
                  ("Something went wrong?", "Write to {mail}: what you did, what happened, your computer and its graphics card. A screenshot helps."),
                  ("Have an Android phone?", "We are gathering people to test the phone version. Write to {mail} with the word Android, and we will tell you when it starts.")],
         "direct": "In an online game the players in your room may connect to you directly, and then they see your internet address. To turn it off: Settings, Network, Straight to the players.",
-        "check": ("Updates", "When it starts, the early version looks for a newer one on our site and on GitHub, which see your IP address, as with any download. It sends nothing about you.")},
+        "check": ("Updates", "When it starts, the early version downloads a small file that says whether there is a newer one: from GitHub, and if that fails, from riverd.org or our room server. To tell whether you have internet at all, it asks gstatic.com, cloudflare.com and ya.ru. It sends nothing about you, but each of these sees your IP address, as with any visit.")},
     "ru": {
         "title": "Скачать раннюю версию", "menu": "Ранняя версия для компьютера", "button": "Скачать раннюю версию", "mb": "МБ", "get": "Скачать для",
         "lead": "Весь город открыт: трафик, полиция, аварии. Версия ранняя, поэтому что-нибудь сломается, и не только машины.",
@@ -35,16 +35,16 @@ WORDS = {
         "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
         "ask": "Где скачать RiverD?",
         "systems": {
-            "windows": ("64-битная Windows.", ["Распакуй весь архив в папку.", "Запусти RiverD.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
+            "windows": ("64-битная Windows. На Windows с настоящей видеокартой ещё не проверяли, поэтому твой отзыв очень важен.", ["Распакуй весь архив в папку.", "Запусти RiverD.exe.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
             "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Распакуй архив и перенеси RiverD в «Программы».", "Открой игру. В первый раз macOS откажет: ранняя версия не заверена в Apple.",
                       "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
-            "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD. Если не запускается, разреши в свойствах файла запускать его как программу."])},
+            "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."])},
         "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
                  ("Игра по сети", "Игра по сети пока экспериментальная. Удары между машинами друзей и рация ещё шалят, мы их чиним. Версия у всех в комнате должна быть одна."),
                  ("Что-то пошло не так?", "Напиши на {mail}: что делал, что случилось, какой компьютер и видеокарта. Скриншот очень поможет."),
                  ("Есть телефон на Android?", "Собираем людей, чтобы испытать версию для телефона. Напиши на {mail} слово Android, и мы скажем, когда начнём.")],
         "direct": "В игре по сети игроки твоей комнаты могут соединяться с тобой напрямую и тогда видят твой адрес в интернете. Выключить: Настройки → Сеть → Напрямую к игрокам.",
-        "check": ("Обновления", "При запуске ранняя версия ищет новую на нашем сайте и на GitHub: они видят твой IP-адрес, как при любом скачивании. О тебе игра ничего не отправляет.")}}
+        "check": ("Обновления", "При запуске ранняя версия скачивает маленький файл, где написано, есть ли новая: с GitHub, а если не вышло, с riverd.org или нашего сервера комнат. Чтобы понять, есть ли интернет вообще, она обращается к gstatic.com, cloudflare.com и ya.ru. О тебе игра ничего не отправляет, но твой IP-адрес эти сайты видят, как при любом заходе.")}}
 
 
 def amend(t: dict) -> None:
