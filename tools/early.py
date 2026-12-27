@@ -17,7 +17,7 @@ WORDS = {
         "when": "The early version for Windows, macOS and Linux is on riverd.org/download.html. There is no date yet for the finished game, Android or iPhone.",
         "ask": "Where can I get RiverD?",
         "systems": {
-            "windows": ("64-bit Windows. Not yet tried on a Windows computer with a real graphics card, so your report matters.", ["Unpack the whole archive into a folder.", "Start RiverD.exe.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
+            "windows": ("64-bit Windows and a graphics card with Vulkan. Not yet tried on a Windows computer with a real graphics card, so your report matters.", ["Unpack the whole archive into a folder.", "Start RiverD.exe.", "Windows may say it does not know the publisher, because the early version is not signed. Press More info, then Run anyway."]),
             "macos": ("macOS 14 or newer. Tried on Apple silicon only.", ["Unpack the archive and move RiverD to Applications.", "Open it. macOS will refuse the first time, because the early version is not notarized by Apple.",
                       "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
             "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."])},
@@ -35,7 +35,7 @@ WORDS = {
         "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/download.html. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
         "ask": "Где скачать RiverD?",
         "systems": {
-            "windows": ("64-битная Windows. На Windows с настоящей видеокартой ещё не проверяли, поэтому твой отзыв очень важен.", ["Распакуй весь архив в папку.", "Запусти RiverD.exe.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
+            "windows": ("64-битная Windows и видеокарта с поддержкой Vulkan. На Windows с настоящей видеокартой ещё не проверяли, поэтому твой отзыв очень важен.", ["Распакуй весь архив в папку.", "Запусти RiverD.exe.", "Windows может сказать, что не знает издателя: ранняя версия не подписана. Нажми «Подробнее», потом «Выполнить в любом случае»."]),
             "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple.", ["Распакуй архив и перенеси RiverD в «Программы».", "Открой игру. В первый раз macOS откажет: ранняя версия не заверена в Apple.",
                       "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
             "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."])},
