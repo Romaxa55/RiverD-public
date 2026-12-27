@@ -12,7 +12,7 @@ WORDS = {
         "title": "Press kit", "lead": "Everything for an article, a review or a video about RiverD.", "all": "Download all the pictures",
         "facts": ("Facts", [
             ("Game", "RiverD"), ("Genre", "Open-world driving"), ("Setting", "South Beach, Miami Beach, the 1970s"),
-            ("Early version", "Out since December 27, 2026 for Windows, macOS and Linux"), ("Later", "Android and iPhone"),
+            ("Early version", "Out since December 27, 2026 for Windows, macOS, Linux and Android"), ("Later", "iPhone"),
             ("Finished game", "No release date or price yet"), ("Players", "One, or up to eight online"), ("Languages", "English and Russian"),
             ("Engine", "Godot"), ("Created by", "Roman Shamagin")]),
         "contact": "Contact",
@@ -32,7 +32,7 @@ WORDS = {
         "title": "Для прессы", "lead": "Всё для статьи, обзора или ролика о RiverD.", "all": "Скачать все картинки",
         "facts": ("Факты", [
             ("Игра", "RiverD"), ("Жанр", "Свободная езда в открытом городе"), ("Место", "Саут-Бич, Майами-Бич, 1970-е"),
-            ("Ранняя версия", "Вышла 27 декабря 2026 года для Windows, macOS и Linux"), ("Позже", "Android и iPhone"),
+            ("Ранняя версия", "Вышла 27 декабря 2026 года для Windows, macOS, Linux и Android"), ("Позже", "iPhone"),
             ("Готовая игра", "Даты выхода и цены пока нет"), ("Игроки", "Один или до восьми по сети"), ("Языки", "Русский и английский"),
             ("Движок", "Godot"), ("Создатель", "Roman Shamagin")]),
         "contact": "Связь",
