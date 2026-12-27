@@ -88,7 +88,7 @@ RU = {
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет. Игра не просит регистрации и не собирает статистику."),
         ("Что значит название?", "Мы читаем RiverD как River Drive, «дорога у воды». Из таких дорог и состоит город."),
-        ("Кто делает RiverD?", f"Независимая игра на движке Godot. Создатель — Roman Shamagin. Написать: {MAIL}."),
+        ("Кто делает RiverD?", f"Kerbside Games, маленькая семейная студия. Игра независимая, на движке Godot. Написать: {MAIL}."),
         ("RiverD связана с riverd.com или riverd.app?", "Нет. riverd.com — приборы для исследования кожи, riverd.app — программа записи клиентов. Игра живёт на riverd.org."),
     ]),
 }
@@ -162,7 +162,7 @@ EN = {
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No. The game asks for no registration and collects no statistics."),
         ("What does the name mean?", "We read RiverD as River Drive: a road by the water, like the ones the city is made of."),
-        ("Who makes RiverD?", f"It is an independent game made with the Godot engine and created by Roman Shamagin. Contact: {MAIL}."),
+        ("Who makes RiverD?", f"Kerbside Games, a small family studio. It is an independent game made with the Godot engine. Contact: {MAIL}."),
         ("Is RiverD related to riverd.com or riverd.app?", "No. riverd.com makes instruments for skin analysis and riverd.app is booking software. The game lives at riverd.org."),
     ]),
 }
@@ -171,14 +171,14 @@ RU["readme"] = {
     "platforms": "Скоро: Windows, macOS, Linux, Android, iPhone", "slider": "Подвигай ползунок скорости на сайте", "online": "По сети, до восьми машин",
     "city": "Город", "numbers": "2256 домов, 4013 пальм, 2778 машин у обочин, 2 × 4 км Саут-Бич, до 8 машин по сети",
     "tales": "Настоящий Саут-Бич по открытым картам, возвращённый в семидесятые. А истории про него — выдуманные:", "asks": "Вопросы и ответы",
-    "foot": "**Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues). **Ролики:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nСоздатель — [Roman Shamagin](https://github.com/Romaxa55). Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.",
+    "foot": "**Следить за выходом:** кнопка **Watch → Custom → Releases** вверху страницы. **Вопрос или идея:** [напиши](../../issues). **Ролики:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nСоздатель — Kerbside Games. Движок, модели, звуки, карты и их авторы — в [CREDITS.txt](CREDITS.txt). Обложка — рисунок нейросети по кадру из игры, остальные картинки сняты в игре. Музыка сделана в Suno, часть звуков и голоса — в ElevenLabs. Здесь лежит сайт игры, её кода здесь нет.",
 }
 EN["readme"] = {
     "langs": '<b>English</b> · <a href="README.ru.md">Русский</a>', "nav": ("Trailer", "The city", "Multiplayer", "Crash test", "Questions"),
     "platforms": "Coming soon: Windows, macOS, Linux, Android, iPhone", "slider": "Drag the speed slider on the site", "online": "Multiplayer, up to eight cars",
     "city": "The city", "numbers": "2,256 buildings, 4,013 palms, 2,778 parked cars, 2 × 4 km of South Beach, up to 8 cars online",
     "tales": "The real South Beach from open maps, taken back to the seventies. The stories about it are made up:", "asks": "Questions and answers",
-    "foot": "**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues). **Videos:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nCreated by [Roman Shamagin](https://github.com/Romaxa55). The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.",
+    "foot": "**Hear about the release:** press **Watch → Custom → Releases** at the top of the page. **A question or an idea:** [tell us](../../issues). **Videos:** [YouTube](https://www.youtube.com/@RiverDGame).\n\nCreated by Kerbside Games. The engine, models, sounds, maps and their authors are in [CREDITS.txt](CREDITS.txt). The cover is painted by a neural network from a frame of the game; the other pictures are taken in the game. The music is made with Suno, some of the sounds and the voices with ElevenLabs. This repository holds the game's site; the game's code is not here.",
 }
 e = html.escape
 
@@ -233,7 +233,7 @@ def picture(t: dict, name: str, alt: str, extra: str = 'loading="lazy"', sizes: 
 
 
 def maker(t: dict) -> str:
-    return f'{t["maker"]} <a href="https://github.com/Romaxa55" rel="author">Roman Shamagin</a>'
+    return f'{t["maker"]} <a href="{t["up"]}{"" if t["lang"] == "en" else "ru/"}about.html" rel="author">Kerbside Games</a>'
 
 
 def screen(name: str, body: str) -> str:
@@ -312,7 +312,7 @@ def markup(t: dict) -> str:
             "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 8},
             "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "creativeWorkStatus": "In development",
             "gameLocation": {"@type": "Place", "name": "South Beach, Miami Beach, Florida, 1970s"},
-            "author": {"@type": "Person", "name": "Roman Shamagin", "url": "https://github.com/Romaxa55"},
+            "author": {"@type": "Organization", "name": "Kerbside Games", "url": SITE + "/"},
             "sameAs": [REPO, TUBE], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "download.html"} if early.NOW else {})}
     return f'<script type="application/ld+json">{json.dumps(game, ensure_ascii=False)}</script>\n'
 
