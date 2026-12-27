@@ -16,6 +16,7 @@ INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
 UPDATED = "2026-12-27"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
+GROUP = "https://t.me/riverdgame"
 
 RU = {
     "lang": "ru", "path": "/ru/", "other": ("../", "en", "English"), "up": "../",
@@ -66,7 +67,7 @@ RU = {
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
     "radio": ("Радио", "Включить радио", "Выключить радио", "Другая песня"), "loading": "Строим город…", "sounds": "Звуки",
     "maker": "Создатель —",
-    "foot": [("about.html", "Об игре"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("about.html#controls", "Управление")],
+    "foot": [("about.html", "Об игре"), ("press.html", "Для прессы"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Сообщить об ошибке"), ("privacy.html", "Конфиденциальность"), (REPO + "/blob/main/CREDITS.txt", "Авторы и лицензии"), ("about.html#controls", "Управление")],
     "shut": "Закрыть",
     "cards": ("Коротко об игре", [
         ("img/streets", "Перекрёсток с пальмами и прохожими", "Город настоящий?",
@@ -155,7 +156,7 @@ EN = {
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
     "radio": ("Radio", "Turn the radio on", "Turn the radio off", "Another song"), "loading": "Building the city…", "sounds": "Sounds",
     "maker": "Created by",
-    "foot": [("about.html", "About the game"), ("press.html", "Press kit"), (TUBE, "YouTube"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("about.html#controls", "Controls")],
+    "foot": [("about.html", "About the game"), ("press.html", "Press kit"), (TUBE, "YouTube"), (GROUP, "Telegram"), (REPO + "/issues", "Report a bug"), ("privacy.html", "Privacy"), (REPO + "/blob/main/CREDITS.txt", "Authors and licences"), ("about.html#controls", "Controls")],
     "shut": "Close",
     "cards": ("The short version", [
         ("img/streets", "A crossing with palms and people", "Is the city real?",
@@ -365,7 +366,7 @@ def markup(t: dict) -> str:
             "gamePlatform": ["Windows", "macOS", "Linux", "Android", "iPhone"], "creativeWorkStatus": "In development",
             "gameLocation": {"@type": "Place", "name": "South Beach, Miami Beach, Florida, 1970s"},
             "author": {"@type": "Person", "name": "Roman Shamagin", "url": "https://github.com/Romaxa55"}, "publisher": {"@type": "Organization", "name": "Kerbside Games", "url": SITE + "/"},
-            "sameAs": [REPO, TUBE], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "download.html"} if early.NOW else {})}
+            "sameAs": [REPO, TUBE, GROUP], "trailer": {"@type": "VideoObject", "name": "RiverD: Police Chase Trailer", "description": t["trailer_alt"], "uploadDate": "2026-12-27", "thumbnailUrl": SITE + "/img/og.jpg", "embedUrl": "https://www.youtube.com/embed/Z05d4XQd9QE", "contentUrl": SITE + "/media/riverd-trailer.mp4"}, "dateModified": UPDATED, **({"downloadUrl": SITE + t["path"] + "download.html"} if early.NOW else {})}
     return f'<script type="application/ld+json">{json.dumps(game, ensure_ascii=False)}</script>\n'
 
 
@@ -484,7 +485,7 @@ for page in ("index.html", "about.html", "privacy.html"):
 (DOCS / "llms.txt").write_text(
     f"# RiverD\n\n> {EN['faq'][2][0][1]}\n\nUpdated {UPDATED}. Contact: {MAIL}.\n\n## Pages\n\n"
     f"- [Home]({SITE}/): trailer, city, multiplayer, crash test\n" + (f"- [Download the early version]({SITE}/download.html)\n" if early.NOW else "") + f"- [Questions and answers]({SITE}/about.html)\n"
-    f"- [Press kit]({SITE}/press.html): facts, texts, screenshots, logo\n- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
+    f"- [Press kit]({SITE}/press.html): facts, texts, screenshots, logo\n- [Privacy]({SITE}/privacy.html)\n- [Russian version]({SITE}/ru/)\n- [Videos on YouTube]({TUBE})\n- [Players' group on Telegram]({GROUP})\n- [Credits and licences]({REPO}/blob/main/CREDITS.txt)\n\n"
     "## Questions and answers\n\n" + "\n".join(f"### {h}\n\n{p}\n" for h, p in EN["faq"][2])
     + f"\n### {EN['how']}\n\n| Action | Keyboard | Gamepad |\n| --- | --- | --- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in EN["rows"])
     + f"\n{EN['phone']}\n", encoding="utf-8")

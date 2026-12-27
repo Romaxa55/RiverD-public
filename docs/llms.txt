@@ -13,6 +13,7 @@ Updated 2026-12-27. Contact: support@riverd.org.
 - [Privacy](https://riverd.org/privacy.html)
 - [Russian version](https://riverd.org/ru/)
 - [Videos on YouTube](https://www.youtube.com/@RiverDGame)
+- [Players' group on Telegram](https://t.me/riverdgame)
 - [Credits and licences](https://github.com/Romaxa55/RiverD-public/blob/main/CREDITS.txt)
 
 ## Questions and answers
