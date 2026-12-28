@@ -196,8 +196,9 @@ const hits = [...document.querySelectorAll('.shots figure')].map((shot) => {
   };
   // Once round by itself, so that it is seen that it turns; the first touch stops it.
   hit.show = () => {
-    hit.load(); cancelAnimationFrame(spin);
+    cancelAnimationFrame(spin);
     if (still) return;
+    hit.load();
     let last = 0, gone = 0;
     const step = (now) => {
       if (!frame.isConnected || current !== 'crash') return;
@@ -207,7 +208,7 @@ const hits = [...document.querySelectorAll('.shots figure')].map((shot) => {
     };
     spin = requestAnimationFrame(step);
   };
-  hit.turn = (by) => { cancelAnimationFrame(spin); if (frame.classList.contains('film')) hit.stop(); hit.load(); hit.at += by; frame.classList.add('held'); draw(); };
+  hit.turn = (by) => { clearTimeout(settle); cancelAnimationFrame(spin); if (frame.classList.contains('film')) hit.stop(); hit.load(); hit.at += by; frame.classList.add('held'); draw(); };
   const hush = () => { if (source) { source.stop(); source = null; } };
   hit.stop = () => { cancelAnimationFrame(spin); hush(); frame.classList.remove('film'); if (film) film.pause(); };
   hit.ready = () => { hit.stop(); hit.at = FRONT; frame.classList.remove('turned'); if (film && !still) { film.poster ||= `${home}road.webp`; if (film.src) film.currentTime = 0; frame.classList.add('film'); } };
@@ -216,7 +217,8 @@ const hits = [...document.querySelectorAll('.shots figure')].map((shot) => {
     hit.ready();
     if (!film.src) film.src = film.dataset.src;
     bang ||= fetch(`${home}hit-${name}.m4a`).then((file) => file.arrayBuffer()).catch(() => null);
-    film.play().catch(() => { if (film.error) { hit.stop(); hit.show(); } });
+    // A phone saving its battery may refuse to play: then the car to turn is shown at once.
+    film.play().catch((error) => { if (error.name !== 'AbortError' && frame.classList.contains('film')) { hit.stop(); hit.show(); } });
   };
   if (film) {
     film.addEventListener('playing', async () => {
@@ -230,10 +232,11 @@ const hits = [...document.querySelectorAll('.shots figure')].map((shot) => {
     film.addEventListener('waiting', hush);
     film.addEventListener('ended', () => { hit.stop(); hit.show(); });
     film.addEventListener('error', () => { if (film.src && frame.classList.contains('film')) { hit.stop(); hit.show(); } });
-    frame.querySelector('.again').addEventListener('click', hit.run);
+    frame.querySelector('.again').addEventListener('click', () => { speed.focus({ preventScroll: true }); hit.run(); });
   }
   frame.addEventListener('pointerdown', (event) => { if (event.button || event.target.closest('button')) return; held = { x: event.clientX, at: null }; hit.load(); });
   frame.addEventListener('pointermove', (event) => {
+    if (held && !event.buttons) held = null;  // let go outside the picture
     if (!held) return;
     if (held.at === null) {
       if (Math.abs(event.clientX - held.x) < 6) return;
@@ -264,6 +267,7 @@ function crashing(on) {
   if (on && +speed.value === 0) hits[0].show();
   else if (!on) for (const hit of hits) hit.stop();
 }
+document.addEventListener('visibilitychange', () => { if (document.hidden) crashing(false); });
 speed.addEventListener('input', () => drive(speed.value));
 document.querySelectorAll('.speed i span').forEach((mark, i) => mark.addEventListener('click', (event) => { event.preventDefault(); if (i !== +speed.value) drive(i); speed.focus(); }));
 drive(0, true);

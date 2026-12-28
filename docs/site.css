@@ -379,4 +379,4 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
 @keyframes wipe { 45%, 55% { transform: translateX(0) skewX(-18deg); } to { transform: translateX(120%) skewX(-18deg); } }
 
 @media (hover: hover) { kbd { display: inline; } }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .frame .again { display: none; } }
