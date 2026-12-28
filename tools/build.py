@@ -13,7 +13,7 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
 MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
-UPDATED = "2026-12-28"  # the day the words last changed: the about page, the sitemap, the markup
+UPDATED = "2026-12-29"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
@@ -60,10 +60,12 @@ RU = {
              "Готовим версии для Windows, macOS, Linux, Android и iPhone. Когда игра выйдет, ссылка появится здесь.", "Следить на GitHub"),
     "crash": ("Краш-тест", "Одна машина, одна стена. Скорость выбираешь ты.", "Скорость удара", "км/ч", [
         (0, "Оранжевый маслкар стоит на улице целый", "Ни царапины. Пока."),
-        (30, "Та же машина: погнута решётка, царапина на капоте", "Решётка погнулась, на капоте царапина. Скажем, что так и было."),
-        (60, "Капот и бампер лежат на асфальте, лобовое стекло треснуло, идёт пар", "Капот и бампер прилегли отдохнуть. Стекло в паутину, из-под фар пар."),
-        (120, "Нос машины смят, капот отлетел на встречную полосу, всё в пару", "Нос стал короче, капот уехал на встречную. Страховая не берёт трубку."),
-    ]), "crash_note": "Всё снято в игре: удар настоящий, вмятины считает физика.",
+        (30, "Та же машина: вмятина в 10 сантиметров и разбитые фары", "Вмятина 10 см, все фары разбиты. Скажем, что так и было."),
+        (60, "Капот задрался, передний бампер повис, лобовое стекло треснуло, идёт пар", "Вмятина 31 см. Капот и бампер держатся на честном слове."),
+        (90, "Нос машины смят, капот и бампер отлетели, боковых стёкол нет", "Вмятина 79 см. Капот и бампер дальше едут без вас."),
+        (120, "Нос машины смят до колёс, капот и бампер отлетели далеко назад, всё в дыму", "Вмятина 90 см, капот улетел за багажник. Страховая не берёт трубку."),
+    ]), "crash_note": "Всё снято в игре: удар настоящий, вмятины считает физика. После касания время замедлено в семь раз.",
+    "crash_turn": "Покрути машину", "crash_again": "Ещё удар",
     "keys": "Управление", "how": "Как управлять?", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
     "phone": "На телефоне кнопки на экране, рулить можно стиком или наклоном.",
@@ -156,10 +158,12 @@ EN = {
              "Versions for Windows, macOS, Linux, Android and iPhone are in the works. The link will appear here when the game is out.", "Follow on GitHub"),
     "crash": ("Crash test", "One car, one wall. You pick the speed.", "Impact speed", "km/h", [
         (0, "An orange muscle car standing in the street, whole", "Not a scratch. Yet."),
-        (30, "The same car: a bent grille, a scratch on the hood", "A bent grille and a scratch on the hood. Let's say it was like that already."),
-        (60, "The hood and the bumper lie on the asphalt, the windscreen is cracked, steam rises", "The hood and the bumper are having a lie-down. Cracked windscreen, steam from the nose."),
-        (120, "The nose is crushed, the hood has flown into the oncoming lane, steam everywhere", "The nose got shorter and the hood changed lanes. The insurance company isn't picking up."),
-    ]), "crash_note": "All of it filmed in the game: a real hit, the dents worked out by its physics.",
+        (30, "The same car with a 10 cm dent and broken headlights", "A 10 cm dent, all the headlights gone. Let's say it was like that already."),
+        (60, "The hood is bent up, the front bumper hangs, the windscreen is cracked, steam rises", "A 31 cm dent. The hood and the bumper are hanging on by a promise."),
+        (90, "The nose is crushed, the hood and the bumper are gone, no side windows left", "A 79 cm dent. The hood and the bumper carry on without you."),
+        (120, "The nose is crushed to the wheels, the hood and the bumper lie far behind, smoke everywhere", "A 90 cm dent, and the hood flew past the trunk. The insurance company isn't picking up."),
+    ]), "crash_note": "All of it filmed in the game: a real hit, the dents worked out by its physics. From the impact on, time runs seven times slower.",
+    "crash_turn": "Turn the car", "crash_again": "Hit it again",
     "keys": "Controls", "how": "What are the controls?", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
     "phone": "On a phone the buttons are on the screen; steer with a stick or by tilting.",
@@ -311,9 +315,14 @@ def answers(t: dict) -> str:
 
 
 def crash(t: dict) -> str:
-    """One car after a hit at each speed, one over another; the slider shows one. Without the script - all four in a row."""
+    """One car after a hit at each speed, one over another; the slider shows one: its hit, then the car to turn round. Without the script - the pictures in a row."""
     title, lead, label, unit, tests = t["crash"]
-    shots = "".join(f'<figure>{picture(t, f"crash-{v}", alt, sizes="(max-width: 1000px) 100vw, 70vw")}'
+    def film(v: int) -> str:
+        return (f'<video muted playsinline preload="none" width="1280" height="720" data-src="{t["up"]}media/crash/hit-{v}.mp4" '
+                f'aria-hidden="true" tabindex="-1"></video>') if v else ""
+    shots = "".join(f'<figure data-speed="{v}"><div class="frame">{picture(t, f"crash-{v}", alt, sizes="(max-width: 1000px) 100vw, 70vw")}'
+                    f'<canvas width="960" height="540" aria-hidden="true"></canvas>{film(v)}<span class="turn" aria-hidden="true">{e(t["crash_turn"])}</span>'
+                    + (f'<button type="button" class="again">{e(t["crash_again"])}</button>' if v else "") + "</div>"
                     f'<figcaption><b>{v} {unit}</b> {e(line)}</figcaption></figure>\n' for v, alt, line in tests)
     marks = "".join(f"<span>{v}</span>" for v, _, _ in tests)
     return (f'<h2>{e(title)}</h2><p class="lead">{e(lead)}</p><div class="test"><div class="shots">{shots}</div>'
@@ -413,7 +422,7 @@ def readme(t: dict) -> str:
                   for i, (name, to) in enumerate(zip(w["nav"], ("#trailer", "#city", "#online", "#crash", "#about"))))
     stripes = f'<img src="{art}stripes.png" width="100%" alt="">'
     _, crash_lead, _, unit, hits = t["crash"]
-    crashes = ("<table>\n<tr>" + "".join(f'<td width="25%"><img src="docs/img/crash-{v}-800.webp" alt="{e(a)}"></td>' for v, a, _ in hits)
+    crashes = ("<table>\n<tr>" + "".join(f'<td width="{100 // len(hits)}%"><img src="docs/img/crash-{v}-800.webp" alt="{e(a)}"></td>' for v, a, _ in hits)
                + "</tr>\n<tr>" + "".join(f'<td align="center" valign="top"><b>{v} {unit}</b><br>{e(p)}</td>' for v, _, p in hits) + "</tr>\n</table>")
     modes = ("<table>\n<tr>" + "".join(f'<td width="33%"><a href="{home}#online"><img src="{art}{n}.webp" alt="{e(a)}"></a></td>' for n, _, a, _ in t["modes"])
              + "</tr>\n<tr>" + "".join(f'<td valign="top"><b>{e(h)}</b><br>{e(p)}</td>' for _, h, _, p in t["modes"]) + "</tr>\n</table>")

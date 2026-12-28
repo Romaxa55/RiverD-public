@@ -21,11 +21,11 @@
 
 ## Crash test
 
-One car, one wall. You pick the speed. All of it filmed in the game: a real hit, the dents worked out by its physics. **[Drag the speed slider on the site](https://riverd.org/#crash)**
+One car, one wall. You pick the speed. All of it filmed in the game: a real hit, the dents worked out by its physics. From the impact on, time runs seven times slower. **[Drag the speed slider on the site](https://riverd.org/#crash)**
 
 <table>
-<tr><td width="25%"><img src="docs/img/crash-0-800.webp" alt="An orange muscle car standing in the street, whole"></td><td width="25%"><img src="docs/img/crash-30-800.webp" alt="The same car: a bent grille, a scratch on the hood"></td><td width="25%"><img src="docs/img/crash-60-800.webp" alt="The hood and the bumper lie on the asphalt, the windscreen is cracked, steam rises"></td><td width="25%"><img src="docs/img/crash-120-800.webp" alt="The nose is crushed, the hood has flown into the oncoming lane, steam everywhere"></td></tr>
-<tr><td align="center" valign="top"><b>0 km/h</b><br>Not a scratch. Yet.</td><td align="center" valign="top"><b>30 km/h</b><br>A bent grille and a scratch on the hood. Let&#x27;s say it was like that already.</td><td align="center" valign="top"><b>60 km/h</b><br>The hood and the bumper are having a lie-down. Cracked windscreen, steam from the nose.</td><td align="center" valign="top"><b>120 km/h</b><br>The nose got shorter and the hood changed lanes. The insurance company isn&#x27;t picking up.</td></tr>
+<tr><td width="20%"><img src="docs/img/crash-0-800.webp" alt="An orange muscle car standing in the street, whole"></td><td width="20%"><img src="docs/img/crash-30-800.webp" alt="The same car with a 10 cm dent and broken headlights"></td><td width="20%"><img src="docs/img/crash-60-800.webp" alt="The hood is bent up, the front bumper hangs, the windscreen is cracked, steam rises"></td><td width="20%"><img src="docs/img/crash-90-800.webp" alt="The nose is crushed, the hood and the bumper are gone, no side windows left"></td><td width="20%"><img src="docs/img/crash-120-800.webp" alt="The nose is crushed to the wheels, the hood and the bumper lie far behind, smoke everywhere"></td></tr>
+<tr><td align="center" valign="top"><b>0 km/h</b><br>Not a scratch. Yet.</td><td align="center" valign="top"><b>30 km/h</b><br>A 10 cm dent, all the headlights gone. Let&#x27;s say it was like that already.</td><td align="center" valign="top"><b>60 km/h</b><br>A 31 cm dent. The hood and the bumper are hanging on by a promise.</td><td align="center" valign="top"><b>90 km/h</b><br>A 79 cm dent. The hood and the bumper carry on without you.</td><td align="center" valign="top"><b>120 km/h</b><br>A 90 cm dent, and the hood flew past the trunk. The insurance company isn&#x27;t picking up.</td></tr>
 </table>
 
 <img src="docs/img/readme/stripes.png" width="100%" alt="">

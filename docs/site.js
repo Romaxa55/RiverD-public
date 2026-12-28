@@ -97,6 +97,7 @@ function show(name) {
   for (const tab of tabs) tab.classList.toggle('on', tab.hash === `#${name}`);
   if (name !== 'trailer') trailer.pause();
   screenClips(name === 'online');
+  crashing(name === 'crash');
   const tab = tabs.find((a) => a.hash === `#${name}`), row = tab && tab.parentElement;
   if (row) row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
   scrollTo(0, 0);
@@ -178,17 +179,90 @@ for (const get of document.querySelectorAll('.gets a')) get.addEventListener('cl
   open('install');
 });
 
-// --- The crash test: the slider lays one picture over another ---
-const speed = $('speed'), hits = [...document.querySelectorAll('.shots figure')], shots = document.querySelector('.shots');
+// --- The crash test: a speed is picked, the car hits the block, then it can be turned round, 48 pictures a circle ---
+const speed = $('speed'), TURN = 48, FRONT = 6;  // the picture the circle starts from, the one the page has anyway
+const hits = [...document.querySelectorAll('.shots figure')].map((shot) => {
+  const frame = shot.querySelector('.frame'), film = frame.querySelector('video'), canvas = frame.querySelector('canvas'), paint = canvas.getContext('2d');
+  const home = `${radio.dataset.media}crash/`, name = shot.dataset.speed, hit = { shot, frame, name, at: FRONT };
+  let ring = null, bang = null, source = null, spin = 0, held = null;
+  const ready = (image) => image && image.complete && image.naturalWidth;
+  const draw = () => {
+    const image = ring && ring[((Math.round(hit.at) % TURN) + TURN) % TURN];
+    if (!ready(image)) return;
+    paint.drawImage(image, 0, 0, canvas.width, canvas.height); frame.classList.add('turned');
+  };
+  hit.load = () => {
+    ring ||= Array.from({ length: TURN }, (_, i) => { const image = new Image(); image.onload = () => { if (held && i === ((Math.round(hit.at) % TURN) + TURN) % TURN) draw(); }; image.src = `${home}${name}/${String(i).padStart(2, '0')}.webp`; return image; });
+  };
+  // Once round by itself, so that it is seen that it turns; the first touch stops it.
+  hit.show = () => {
+    hit.load(); cancelAnimationFrame(spin);
+    if (still) return;
+    let last = 0, gone = 0;
+    const step = (now) => {
+      if (!frame.isConnected || current !== 'crash') return;
+      if (!ring.every((image) => image.complete)) last = now;
+      else { const by = Math.min(now - (last || now), 50) / 7000 * TURN; last = now; gone += by; hit.at += by; draw(); }
+      if (gone < TURN) spin = requestAnimationFrame(step); else { hit.at = FRONT; draw(); }
+    };
+    spin = requestAnimationFrame(step);
+  };
+  hit.turn = (by) => { cancelAnimationFrame(spin); if (frame.classList.contains('film')) hit.stop(); hit.load(); hit.at += by; frame.classList.add('held'); draw(); };
+  const hush = () => { if (source) { source.stop(); source = null; } };
+  hit.stop = () => { cancelAnimationFrame(spin); hush(); frame.classList.remove('film'); if (film) film.pause(); };
+  hit.ready = () => { hit.stop(); hit.at = FRONT; frame.classList.remove('turned'); if (film && !still) { film.poster ||= `${home}road.webp`; if (film.src) film.currentTime = 0; frame.classList.add('film'); } };
+  hit.run = () => {
+    if (!film || still) { hit.show(); return; }
+    hit.ready();
+    if (!film.src) film.src = film.dataset.src;
+    bang ||= fetch(`${home}hit-${name}.m4a`).then((file) => file.arrayBuffer()).catch(() => null);
+    film.play().catch(() => { if (film.error) { hit.stop(); hit.show(); } });
+  };
+  if (film) {
+    film.addEventListener('playing', async () => {
+      hit.load(); hush();
+      const file = ears && sounds.checked && await bang, sound = file && await ears.decodeAudioData(file.slice(0)).catch(() => null);
+      const wait = 1 - film.currentTime;  // the first second is the way to the block
+      if (!sound || film.paused || wait < -.15) return;
+      const gain = ears.createGain(); gain.gain.value = .8;
+      hush(); source = ears.createBufferSource(); source.buffer = sound; source.connect(gain).connect(ears.destination); source.start(ears.currentTime + Math.max(wait, 0));
+    });
+    film.addEventListener('waiting', hush);
+    film.addEventListener('ended', () => { hit.stop(); hit.show(); });
+    film.addEventListener('error', () => { if (film.src && frame.classList.contains('film')) { hit.stop(); hit.show(); } });
+    frame.querySelector('.again').addEventListener('click', hit.run);
+  }
+  frame.addEventListener('pointerdown', (event) => { if (event.button || event.target.closest('button')) return; held = { x: event.clientX, at: null }; hit.load(); });
+  frame.addEventListener('pointermove', (event) => {
+    if (!held) return;
+    if (held.at === null) {
+      if (Math.abs(event.clientX - held.x) < 6) return;
+      frame.setPointerCapture(event.pointerId); hit.turn(0); held.at = hit.at; held.x = event.clientX;
+    }
+    hit.turn(held.at + (event.clientX - held.x) / frame.clientWidth * TURN - hit.at);
+  });
+  for (const end of ['pointerup', 'pointercancel']) frame.addEventListener(end, () => { held = null; });
+  frame.addEventListener('dragstart', (event) => event.preventDefault());
+  return hit;
+});
+let settle = 0;
 function drive(i, quiet) {
   speed.value = i;
-  hits.forEach((shot, n) => shot.classList.toggle('on', n === +speed.value));
-  speed.setAttribute('aria-valuetext', hits[speed.value].querySelector('figcaption').textContent);
+  hits.forEach((hit, n) => { hit.shot.classList.toggle('on', n === +speed.value); if (n !== +speed.value) hit.stop(); });
+  const hit = hits[speed.value];
+  speed.setAttribute('aria-valuetext', hit.shot.querySelector('figcaption').textContent);
   speed.style.setProperty('--done', `${speed.value / speed.max * 100}%`);
+  clearTimeout(settle);
   if (quiet) return;
-  noise(.12 + speed.value * .12, 900, 90, .3 + speed.value * .35);
-  shots.classList.remove('hit');
-  if (+speed.value) { void shots.offsetWidth; shots.classList.add('hit'); }
+  click(300 + speed.value * 90);
+  hit.ready();
+  settle = setTimeout(hit.run, 250);  // a slider on its way past a speed does not fetch it
+}
+// The window opens on the car whole, going round once; closed, everything in it stops.
+function crashing(on) {
+  clearTimeout(settle);
+  if (on && +speed.value === 0) hits[0].show();
+  else if (!on) for (const hit of hits) hit.stop();
 }
 speed.addEventListener('input', () => drive(speed.value));
 document.querySelectorAll('.speed i span').forEach((mark, i) => mark.addEventListener('click', (event) => { event.preventDefault(); if (i !== +speed.value) drive(i); speed.focus(); }));
@@ -208,6 +282,7 @@ addEventListener('keydown', (event) => {
     const to = Math.min(speed.max, Math.max(0, +speed.value + (event.key === 'ArrowRight' ? 1 : -1)));
     if (to !== +speed.value) drive(to);
   }
+  else if (current === 'crash' && /^Key[AD]$/.test(event.code)) { event.preventDefault(); hits[speed.value].turn(event.code === 'KeyD' ? 1 : -1); }
   else if (order.includes(current) && turn) location.hash = order[(order.indexOf(current) + turn + order.length) % order.length];
 });
 go();

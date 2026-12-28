@@ -89,8 +89,22 @@ button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .js .shots figure { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
 .js .shots .on { z-index: 1; visibility: visible; opacity: 1; transition: opacity .35s; }
 .js .shots figcaption { background: var(--coral); min-height: 3.6rem; }
-.shots.hit img { animation: hit .3s; }
-@keyframes hit { 20% { transform: translate(-.5rem, .2rem); } 45% { transform: translate(.4rem, -.2rem); } 70% { transform: translate(-.2rem, .1rem); } }
+.frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.frame > :is(img, canvas, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.frame > :is(canvas, video, .turn, .again) { opacity: 0; transition: opacity .3s; }
+.frame > :is(canvas, video, .turn) { pointer-events: none; }
+.again { visibility: hidden; }
+.js .frame { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.js .frame:active { cursor: grabbing; }
+.frame.turned canvas, .frame.film video, .frame:not(.film, .held) .turn { opacity: 1; }
+.js .frame:not(.film) .again { opacity: 1; visibility: inherit; }
+.frame.film video { transition: none; }
+.turn, .again { position: absolute; bottom: .7rem; padding: .35rem .8rem; font: 600 1rem/1.4 Onest, sans-serif; }
+.turn { left: .7rem; background: rgb(43 20 30 / .72); color: var(--cream); }
+.turn::before { content: "\2194\00a0"; }
+html:not(.js) .turn { display: none; }
+.again { right: .7rem; border: 0; background: var(--sun); color: var(--plum); cursor: pointer; }
+.again:hover { background: var(--cream); }
 .js .speed { display: block; font-weight: 600; }
 .speed input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.6rem; margin: 0; background: none; cursor: pointer; }
 .speed input::-webkit-slider-runnable-track { height: .7rem; background: linear-gradient(90deg, var(--plum) var(--done, 0%), rgb(43 20 30 / .3) var(--done, 0%)); }
@@ -292,8 +306,8 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js #crash .lead { grid-area: 3 / 1; font-size: 1.15rem; margin-bottom: 1.6rem; }
   .js #crash .test, .js #crash .shots { display: contents; }
   .js #crash figure { display: contents; }
-  .js #crash img { grid-area: 1 / 2 / 7 / 3; align-self: center; width: min(62vw, calc((100dvh - var(--bar) - var(--radio) - 5rem) * 16 / 9)); opacity: 0; transition: opacity .35s; }
-  .js #crash .on img { opacity: 1; }
+  .js #crash .frame { grid-area: 1 / 2 / 7 / 3; align-self: center; width: min(62vw, calc((100dvh - var(--bar) - var(--radio) - 5rem) * 16 / 9)); opacity: 0; transition: opacity .35s; }
+  .js #crash .on .frame { opacity: 1; }
   .js #crash figcaption { grid-area: 5 / 1; visibility: hidden; min-height: 8.5rem; padding: 1.4rem 0 0; font-size: 1.25rem; background: none; }
   .js #crash .on figcaption { visibility: visible; }
   .js #crash figcaption b { display: block; font: 400 2.4rem/1.2 Lobster, cursive; }
@@ -305,7 +319,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   .js #crash .inside { column-gap: 1.5rem; }
   .js #crash .lead, .js #crash .small { display: none; }
   .js #crash h2 { font-size: 2rem; margin-bottom: .8rem; }
-  .js #crash img { width: min(56vw, calc((100dvh - var(--bar) - var(--radio) - 3rem) * 16 / 9)); }
+  .js #crash .frame { width: min(56vw, calc((100dvh - var(--bar) - var(--radio) - 3rem) * 16 / 9)); }
   .js #crash figcaption { min-height: 9rem; padding-top: .8rem; font-size: 1rem; }
   .js #crash figcaption b { font-size: 1.6rem; }
 }
@@ -346,7 +360,7 @@ kbd { display: none; font: 600 .85rem/1 Onest, sans-serif; border: 2px solid cur
   #crash .test { flex: 1; min-height: 0; width: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   .js #crash .shots { min-height: 0; grid-template-rows: minmax(0, 1fr); }
   .js #crash figure { min-height: 0; display: flex; flex-direction: column; }
-  #crash img { flex: 1; min-height: 0; object-fit: cover; object-position: 50% 45%; }
+  #crash .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
   .js #crash figcaption { min-height: 0; padding: .5rem 0; }
   #controls th, #controls td { padding-top: .45rem; padding-bottom: .45rem; }
   #controls table { font-size: 1.08rem; margin-bottom: 1rem; }
