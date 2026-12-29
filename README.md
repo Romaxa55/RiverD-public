@@ -15,7 +15,7 @@
 <a href="https://riverd.org/#about"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.8/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.8/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.8/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.8/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-android.apk">Android</a></h3>
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
@@ -108,7 +108,7 @@ Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump
 <details>
 <summary><b>What are the system requirements?</b></summary>
 
-Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: a low-cost POCO M7 runs it at 24 to 26 frames a second in the streets. The download is about 500 MB, about 800 MB for Android.
+Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on a low-cost POCO M7 the earlier versions ran at 24 to 26 frames a second in the streets, and 0.2.9 has not been tried on a phone yet. The download is about 500 MB, about 800 MB for Android.
 
 </details>
 
