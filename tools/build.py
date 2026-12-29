@@ -42,7 +42,7 @@ RU = {
         ("hydrant", "Из сбитого гидранта бьёт вода, рядом оранжевая машина", "Фонтан на углу",
          "Гидрант на этом углу сбивают так часто, что соседи зовут его фонтаном. В жару кто-нибудь обязательно вздыхает: «Скорей бы опять не вписались»."),
     ],
-    "join": {"title": "Тебя зовут в игру", "code": "Код комнаты", "copy": "Скопировать код", "copied": "Скопирован", "steps": [
+    "join": {"title": "Тебя зовут в игру", "code": "Код комнаты", "copy": "Скопировать код", "copied": "Скопирован", "open": "Открыть в игре", "open_note": "Кнопка сработает, если RiverD уже запускали на этом устройстве.", "steps": [
         ("Нужна игра", "Windows, macOS, Linux или Android.", "Скачать RiverD"),
         ("Открой «По сети»", "Дальше «Войти по коду» и «Вставить».", ""),
         ("Не пускает?", "Версия игры у всех должна быть одна, а комната открыта: попроси друга не выходить.", "")]},
@@ -140,7 +140,7 @@ EN = {
         ("hydrant", "Water shoots out of a broken hydrant, an orange car beside it", "The corner fountain",
          "The hydrant on this corner gets knocked over so often that the neighbours call it the fountain. On a hot day somebody always sighs: \u201cIsn't it time someone missed the turn again?\u201d"),
     ],
-    "join": {"title": "You are invited to play", "code": "Room code", "copy": "Copy the code", "copied": "Copied", "steps": [
+    "join": {"title": "You are invited to play", "code": "Room code", "copy": "Copy the code", "copied": "Copied", "open": "Open in the game", "open_note": "The button works once RiverD has been started on this device.", "steps": [
         ("Get the game", "Windows, macOS, Linux or Android.", "Download RiverD"),
         ("Open “Multiplayer”", "Then “Join by code” and “Paste”.", ""),
         ("Cannot get in?", "Everybody needs the same version, and the room has to be open: ask your friend to stay in it.", "")]},
@@ -334,7 +334,10 @@ def join(t: dict) -> str:
     """What a friend's link opens, #join-ABCDE: site.js puts the code in. Nothing on the site leads here."""
     w = t["join"]
     steps = "".join(f'<li><h3>{e(h)}</h3><p>{e(p)}' + (f'<br><a href="#install" data-open="install">{e(a)}</a>' if a else "") + "</p></li>" for h, p, a in w["steps"])
-    return (f'<h2>{e(w["title"])}</h2><p class="code"><span>{e(w["code"])}</span><b></b></p>'
+    # riverd:// is known to the game from 0.2.9 on; the button comes with that release by itself.
+    known = early.NOW and tuple(map(int, early.NOW["tag"].lstrip("v").split("."))) >= (0, 2, 9)
+    into = f'<p class="into"><a class="button" href="#join">{e(w["open"])}</a> <span>{e(w["open_note"])}</span></p>' if known else ""
+    return (f'<h2>{e(w["title"])}</h2><p class="code"><span>{e(w["code"])}</span><b></b></p>{into}'
             f'<p><button type="button" class="button" data-done="{e(w["copied"])}">{e(w["copy"])}</button></p><ol>{steps}</ol>')
 
 

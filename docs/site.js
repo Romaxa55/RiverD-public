@@ -108,6 +108,8 @@ function invited() {
   const code = (/^#join-([A-HJ-NP-Z]{5})$/i.exec(location.hash) || [])[1];
   if (!code || !$('join')) return false;
   document.querySelector('.code b').textContent = code.toUpperCase();
+  const into = document.querySelector('.into a');
+  if (into) into.href = `riverd://join/${code.toUpperCase()}`;
   return true;
 }
 const copy = document.querySelector('#join button');
