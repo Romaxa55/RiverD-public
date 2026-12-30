@@ -15,7 +15,7 @@
 <a href="https://riverd.org/ru/#about"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
-<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.9/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.10/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.10/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.10/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.10/RiverD-android.apk">Android</a></h3>
 
 <p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/#install">Как установить</a></p>
 
@@ -108,7 +108,7 @@
 <details>
 <summary><b>Какие системные требования?</b></summary>
 
-Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 прежние версии шли с частотой 24–26 кадров в секунду на улицах, 0.2.9 на телефоне ещё не проверяли. Архив весит около 500 МБ, для Android около 800 МБ.
+Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 прежние версии шли с частотой 24–26 кадров в секунду на улицах, 0.2.10 на телефоне ещё не проверяли. Архив весит около 500 МБ, для Android около 800 МБ.
 
 </details>
 
