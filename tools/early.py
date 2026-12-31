@@ -24,7 +24,9 @@ WORDS = {
             "macos": ("macOS 14 or newer. Tried on Apple silicon only. Save your work in other apps before you play: once, a Mac froze while the game was closing and had to be restarted. Since 0.2.8 the game leaves the full screen before it closes, but we have not tried this on a Mac yet. Version 0.2.7 still closes the old way: leave the full screen (Cmd+Ctrl+F) before you press Update.", ["Open the downloaded file and drag RiverD onto the Applications folder.", "Open the game from Applications. macOS will refuse the first time, because the early version is not notarized by Apple.",
                       "Go to System Settings, Privacy & Security, scroll down and press Open Anyway."]),
             "linux": ("64-bit, tried on Debian 12.", ["Unpack the archive into a folder.", "Start RiverD.x86_64. If it does not start, allow the file to run as a program in its properties."]),
-            "android": ("Android 7 or newer, 64-bit ARM. Tried on a POCO M7 with Android 14. A big file: better over Wi-Fi. On low-cost phones like that one, with its Adreno 613, expect about 16 to 20 frames a second with the simplest picture. A stronger phone should do better, but we have not tried one yet.", ["Open this page on the phone and download the file.", "Open it. Android will ask you to allow your browser to install apps: allow it, and turn that off again afterwards if you like.", "Press Install, then open RiverD. The version from Google Play, when it comes, will install separately."])},
+            "android": ("Android 7 or newer, 64-bit ARM. Tried on a POCO M7 with Android 14. A big file: better over Wi-Fi. On low-cost phones like that one, with its Adreno 613, expect about 16 to 20 frames a second with the simplest picture. A stronger phone should do better, but we have not tried one yet.", ["Open this page on the phone and download the file.", "Open it. Android will ask you to allow your browser to install apps: allow it, and turn that off again afterwards if you like.", "Press Install, then open RiverD. The version from Google Play installs separately."])},
+        "play": ("Android: get it from Google Play", "On Google Play the game is in a closed test for now, so there are two steps before you install it. Android 10 or newer.",
+                 ["Join the testers group", "Accept the test"], "Use the Google account your phone's Play Store is signed in to. Then press the Google Play link on the page of the test and install RiverD. Please stay in the test for 14 days: Google opens the game to everyone once 12 people have done that. The group sends no mail, and its members do not see each other."),
         "terminal": ("Or do it with one command. Once the game is in Applications, open Terminal, paste this and press Return. It removes the mark macOS puts on downloaded files, from RiverD only. Then open the game as usual.", "Copy", "Copied"),
         "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
                  ("Updating on Windows", "Press Update in the menu. If the game restarts and it is the old version again, take the new archive from this page and unpack it into a new folder. Your settings stay either way, they are kept apart from the game."),
@@ -45,7 +47,9 @@ WORDS = {
             "macos": ("macOS 14 или новее. Проверяли только на Mac с чипом Apple. Перед игрой сохрани работу в других программах: один раз Mac завис, когда игра закрывалась, и его пришлось перезапустить. С версии 0.2.8 игра сначала снимает полный экран и только потом закрывается, но на самом Mac мы это ещё не проверили. 0.2.7 закрывается по-старому: перед кнопкой «Обновить» выйди из полного экрана (Cmd+Ctrl+F).", ["Открой скачанный файл и перетащи RiverD на папку «Программы».", "Открой игру из «Программ». В первый раз macOS откажет: ранняя версия не заверена в Apple.",
                       "Зайди в Системные настройки → Конфиденциальность и безопасность, прокрути вниз и нажми «Всё равно открыть»."]),
             "linux": ("64-битный, проверено на Debian 12.", ["Распакуй архив в папку.", "Запусти RiverD.x86_64. Если не запускается, разреши в свойствах файла запускать его как программу."]),
-            "android": ("Android 7 и новее, 64-битный ARM. Проверяли на POCO M7 с Android 14. Файл большой, лучше качать по Wi-Fi. На недорогих телефонах вроде него, с Adreno 613, жди около 16–20 кадров в секунду на самой простой картинке. На телефоне мощнее должно быть лучше, но мы ещё не проверяли.", ["Открой эту страницу на телефоне и скачай файл.", "Открой его. Android попросит разрешить браузеру устанавливать приложения: разреши, потом можно выключить обратно.", "Нажми «Установить» и открой RiverD. Версия из Google Play, когда выйдет, поставится отдельно."])},
+            "android": ("Android 7 и новее, 64-битный ARM. Проверяли на POCO M7 с Android 14. Файл большой, лучше качать по Wi-Fi. На недорогих телефонах вроде него, с Adreno 613, жди около 16–20 кадров в секунду на самой простой картинке. На телефоне мощнее должно быть лучше, но мы ещё не проверяли.", ["Открой эту страницу на телефоне и скачай файл.", "Открой его. Android попросит разрешить браузеру устанавливать приложения: разреши, потом можно выключить обратно.", "Нажми «Установить» и открой RiverD. Версия из Google Play ставится отдельно."])},
+        "play": ("Android: поставить из Google Play", "В Google Play игра пока в закрытом тесте, поэтому перед установкой два шага. Нужен Android 10 или новее.",
+                 ["Вступить в группу", "Принять участие в тесте"], "Заходи с того аккаунта Google, который стоит в Play Маркете на телефоне. Потом открой на странице теста ссылку на Google Play и установи RiverD. Пожалуйста, не выходи из теста 14 дней: Google откроет игру для всех, когда 12 человек продержатся в нём две недели. Писем группа не шлёт, участники друг друга не видят."),
         "terminal": ("Или одной командой. Когда игра уже в «Программах», открой «Терминал», вставь эту строку и нажми Return. Она снимает отметку, которую macOS ставит на скачанные файлы, и только с RiverD. Потом открывай игру как обычно.", "Скопировать", "Скопировано"),
         "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
                  ("Обновление на Windows", "Нажми «Обновить» в меню. Если игра перезапустилась, а версия прежняя, возьми новый архив с этой страницы и распакуй в новую папку. Настройки в любом случае останутся, они лежат отдельно от игры."),
@@ -56,6 +60,7 @@ WORDS = {
         "check": ("Обновления", "При запуске ранняя версия скачивает маленький файл, где написано, есть ли новая: с GitHub, а если не вышло, с riverd.org или нашего сервера комнат. Чтобы понять, есть ли интернет вообще, она обращается к gstatic.com, cloudflare.com и ya.ru. При этой проверке игра ничего о тебе не отправляет, но твой IP-адрес эти сайты видят, как при любом заходе.")}}
 
 
+PLAY = ("https://groups.google.com/g/riverd-testers", "https://play.google.com/apps/testing/com.games.riverd")  # the closed test: the group first, then the test
 TERMINAL = "xattr -dr com.apple.quarantine /Applications/RiverD.app"
 
 
@@ -90,7 +95,7 @@ def buttons(t: dict, repo: str) -> str:
     """One press and the file comes. Then the line under the buttons leads to that system's steps (site.js)."""
     w = WORDS[t["lang"]]
     gets = "".join(f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
-    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="#install" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p></div>'
+    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="#install" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p>{f'<p><a href="#install" data-open="install" data-look="android">{w["play"][0]}</a></p>' if ANDROID else ""}</div>'
 
 
 def teaser(t: dict, repo: str) -> str:
@@ -104,11 +109,18 @@ def terminal(w: dict) -> str:
             '<script>if (navigator.clipboard) document.querySelector(".command button").hidden = false</script>')
 
 
+def play(w: dict) -> str:
+    """Google Play, while the game is in its closed test."""
+    _, why, names, how = w["play"]
+    return (f'<h4>Google Play</h4><p>{e(why)}</p><p class="two">' + " ".join(f'<a class="button" href="{u}" target="_blank" rel="noopener">{i}. {e(n)}</a>' for i, (u, n) in enumerate(zip(PLAY, names), 1))
+            + f'</p><p class="note">{e(how)}</p><h4>APK</h4>')
+
+
 def steps(t: dict, repo: str, mail: str) -> str:
     """The window on the first screen: a system to press, its steps, the rest folded away."""
     w = WORDS[t["lang"]]
     kinds = "".join(
-        f'<li data-system="{k}"><h3><button type="button">{n}</button></h3><div><ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>'
+        f'<li data-system="{k}"><h3><button type="button">{n}</button></h3><div>{play(w) if k == "android" else ""}<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>'
         f'{terminal(w) if k == "macos" else ""}<p class="note">{e(w["systems"][k][0])}</p>'
         f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p></div></li>' for k, n in SYSTEMS)
     more = "".join(f'<details><summary>{e(h)}</summary><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p></details>' for h, p in w["more"])

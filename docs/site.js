@@ -173,6 +173,8 @@ if (systems) {
   systems.look(Math.max(0, [...document.querySelectorAll('.systems > li')].findIndex((li) => li.dataset.system === mine)));
 }
 
+for (const link of document.querySelectorAll('[data-look]')) link.addEventListener('click', () => systems.look([...document.querySelectorAll('.systems > li')].findIndex((li) => li.dataset.system === link.dataset.look)));
+
 // --- The early version: the file is coming, now the way to that system's steps ---
 for (const get of document.querySelectorAll('.gets a')) get.addEventListener('click', () => {
   const how = get.closest('.early').querySelector('[data-went]');
