@@ -13,7 +13,7 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
 MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
-UPDATED = "2026-12-30"  # the day the words last changed: the about page, the sitemap, the markup
+UPDATED = "2026-12-31"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
@@ -111,7 +111,7 @@ RU = {
         ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз. Можно спрятаться, заглушив мотор, а в мастерской перекрасить машину."),
         ("Что можно сломать?", "Машины мнутся там, куда пришёлся удар, теряют двери и капоты, горят и взрываются. Падают фонарные столбы, провода и пальмы, из сбитых гидрантов бьёт вода."),
         ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв."),
-        ("Какие системные требования?", "Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 прежние версии шли с частотой 24–26 кадров в секунду на улицах, 0.2.10 на телефоне ещё не проверяли. Архив весит около 500 МБ, для Android около 800 МБ."),
+        ("Какие системные требования?", "Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогом POCO M7 прежние версии шли с частотой 24–26 кадров в секунду на улицах; 0.2.11 на нём запускается, её скорость ещё не измеряли. Архив весит около 500 МБ, для Android около 800 МБ."),
         ("Сколько стоит игра?", "За раннюю версию сейчас ничего не просят, рекламы в ней нет. Цены и даты выхода готовой игры пока нет."),
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет, игра не просит регистрации."),
@@ -211,7 +211,7 @@ EN = {
         ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you. You can hide with the engine off, and a garage can repaint a wanted car."),
         ("What can you destroy?", "Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water."),
         ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code."),
-        ("What are the system requirements?", "Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on a low-cost POCO M7 the earlier versions ran at 24 to 26 frames a second in the streets, and 0.2.10 has not been tried on a phone yet. The download is about 500 MB, about 800 MB for Android."),
+        ("What are the system requirements?", "Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on a low-cost POCO M7 the earlier versions ran at 24 to 26 frames a second in the streets; 0.2.11 starts there, its speed has not been measured yet. The download is about 500 MB, about 800 MB for Android."),
         ("How much does it cost?", "Nothing is charged for the early version right now, and it has no ads. There is no price or release date yet for the finished game."),
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No, the game asks for no registration."),
