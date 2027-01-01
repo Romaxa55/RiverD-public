@@ -13,7 +13,7 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
 MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
-UPDATED = "2026-12-31"  # the day the words last changed: the about page, the sitemap, the markup
+UPDATED = "2027-01-01"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
@@ -68,7 +68,7 @@ RU = {
     "crash_turn": "Покрути машину", "crash_again": "Ещё удар",
     "keys": "Управление", "how": "Как управлять?", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
-    "phone": "На телефоне кнопки на экране, рулить можно стиком или наклоном.",
+    "phone": "На телефоне кнопки на экране: две большие стрелки поворачивают. Вместо них можно включить стик или наклон.",
     "menu": [("soon", "Скоро", "Игра ещё делается"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Байки с Ocean Drive"),
              ("online", "По сети", "Езда, сифа, коп и беглец"), ("crash", "Краш-тест", "Скорость удара выбираешь ты")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
@@ -169,7 +169,7 @@ EN = {
     "crash_turn": "Turn the car", "crash_again": "Hit it again",
     "keys": "Controls", "how": "What are the controls?", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
-    "phone": "On a phone the buttons are on the screen; steer with a stick or by tilting.",
+    "phone": "On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting.",
     "menu": [("soon", "Coming soon", "The game is still being made"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Tall tales from Ocean Drive"),
              ("online", "Multiplayer", "Drive, tag, cop and robber"), ("crash", "Crash test", "You pick the speed")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",

@@ -15,7 +15,7 @@
 <a href="https://riverd.org/#about"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.11/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.11/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.11/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.11/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-android.apk">Android</a></h3>
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
@@ -68,7 +68,7 @@ The real South Beach from open maps, taken back to the seventies. The stories ab
 | Camera | C | Y |
 | Pause | Esc | Start |
 
-On a phone the buttons are on the screen; steer with a stick or by tilting.
+On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting.
 
 ## Questions and answers
 
