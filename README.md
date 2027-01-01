@@ -5,7 +5,7 @@
 
 <h1 align="center">Miami Beach, the seventies. The key is in the ignition.</h1>
 
-<p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city.</p>
+<p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city. In Survival, a mode for one, the police come in waves and your score is the time you hold out.</p>
 
 <p align="center">
 <a href="https://riverd.org/#trailer"><img src="docs/img/readme/nav-0-en.png" width="19%" alt="Trailer"></a>
@@ -103,7 +103,7 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 <details>
 <summary><b>Is there multiplayer?</b></summary>
 
-Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code.
+Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
 
 </details>
 
