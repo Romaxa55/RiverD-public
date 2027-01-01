@@ -19,6 +19,8 @@
 
 <p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/#install">Как установить</a></p>
 
+<p align="center"><b>Нужны тестировщики с Android:</b> игра в закрытом тесте Google Play, нужны 12 человек на 14 дней. <a href="https://riverd.org/ru/?utm_source=github#install">Android: поставить из Google Play</a></p>
+
 ## Краш-тест
 
 Одна машина, одна стена. Скорость выбираешь ты. Всё снято в игре: удар настоящий, вмятины считает физика. После касания время замедлено в семь раз. **[Подвигай ползунок скорости на сайте](https://riverd.org/ru/#crash)**

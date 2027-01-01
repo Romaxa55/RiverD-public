@@ -19,6 +19,8 @@
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
+<p align="center"><b>Android testers wanted:</b> the game is in a closed test on Google Play and needs 12 people for 14 days. <a href="https://riverd.org/?utm_source=github#install">Android: get it from Google Play</a></p>
+
 ## Crash test
 
 One car, one wall. You pick the speed. All of it filmed in the game: a real hit, the dents worked out by its physics. From the impact on, time runs seven times slower. **[Drag the speed slider on the site](https://riverd.org/#crash)**

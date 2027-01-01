@@ -440,7 +440,7 @@ def readme(t: dict) -> str:
     keys = "| | " + " | ".join(t["head"][1:]) + " |\n| :- | :- | :- |\n" + "".join("| " + " | ".join(r) + " |\n" for r in t["rows"])
     soon = (f'<p align="center"><img src="{art}platforms-{lang}.png" width="880" alt="{e(w["platforms"])}"></p>' if not early.NOW else
             f'<h3 align="center">{early.WORDS[lang]["title"]}: ' + " · ".join(f'<a href="{early.url(REPO, k)}">{n}</a>' for k, n in early.SYSTEMS)
-            + f'</h3>\n\n<p align="center">{early.WORDS[lang]["state"]} <a href="{home}#install">{early.WORDS[lang]["how"]}</a></p>')
+            + f'</h3>\n\n<p align="center">{early.WORDS[lang]["state"]} <a href="{home}#install">{early.WORDS[lang]["how"]}</a></p>\n\n<p align="center">{early.WORDS[lang]["testers"]} <a href="{home}?utm_source=github#install">{early.WORDS[lang]["play"][0]}</a></p>')
     asks = "\n".join(f"<details>\n<summary><b>{e(h)}</b></summary>\n\n{p}\n\n</details>\n" for h, p in t["faq"][2][1:])
     return f"""<!-- Made by tools/build.py from the site's words: change them there. -->
 <p align="right">{w['langs']}</p>
