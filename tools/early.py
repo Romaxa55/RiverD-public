@@ -27,8 +27,10 @@ WORDS = {
             "android": ("Android 7 or newer, 64-bit ARM. Tried on a POCO M7 with Android 14. A big file: better over Wi-Fi. On low-cost phones like that one, with its Adreno 613, expect about 16 to 20 frames a second with the simplest picture. A stronger phone should do better, but we have not tried one yet.", ["Open this page on the phone and download the file.", "Open it. Android will ask you to allow your browser to install apps: allow it, and turn that off again afterwards if you like.", "Press Install, then open RiverD. The version from Google Play installs separately."])},
         "testers": "<b>Android testers wanted:</b> the game is in a closed test on Google Play and needs 12 people for 14 days.",
         "apk": "Without Google Play: the APK file",
-        "play": ("Android: get it from Google Play", "On Google Play the game is in a closed test for now, so there are three steps. Android 10 or newer on a 64-bit phone. If Google Play says the game is not compatible, it does not support this phone yet: write to us which one it is.",
-                 ["Join the testers group", "Accept the test", "Install from Google Play"], "Open this page in Chrome: inside Telegram and other apps the Google sign-in often fails. Use the Google account your phone's Play Store is signed in to. On the group's page press Join group, then come back here for step 2. On the page of the test press Become a tester and come back for step 3: it opens the game in Google Play, press Install there. If Google Play says the game is not found, check that the account is the same one in all three steps and try again in a few minutes. Please stay in the test for 14 days: Google opens the game to everyone once 12 people have done that. The group sends no mail, and its members do not see each other."),
+        "play": ("Android: get it from Google Play", "Press these one after another, in Chrome, with your phone's Google account:",
+                 ["Group: press Join", "Test: press Become a tester", "Google Play: install the game"],
+                 [("Something does not work?", "The links do not work inside Telegram and other apps: open this page in Chrome. Google Play says the game is not found: use one and the same Google account in all three steps and try again in a few minutes. It says the phone is not compatible: the game needs a 64-bit phone with Android 10 or newer, and some of those do not suit it either."),
+                  ("Why three steps?", "The game is in a closed test. Google opens it to everyone once 12 people have stayed in the test for 14 days, so please do not leave it. The group sends no mail, and its members do not see each other.")]),
         "terminal": ("Or do it with one command. Once the game is in Applications, open Terminal, paste this and press Return. It removes the mark macOS puts on downloaded files, from RiverD only. Then open the game as usual.", "Copy", "Copied"),
         "more": [("The first start is slow", "The first time, the game gets its picture ready for your graphics card. It may take a few minutes. The next starts are quicker."),
                  ("Updating on Windows", "Press Update in the menu. If the game restarts and it is the old version again, take the new archive from this page and unpack it into a new folder. Your settings stay either way, they are kept apart from the game."),
@@ -52,8 +54,10 @@ WORDS = {
             "android": ("Android 7 и новее, 64-битный ARM. Проверяли на POCO M7 с Android 14. Файл большой, лучше качать по Wi-Fi. На недорогих телефонах вроде него, с Adreno 613, жди около 16–20 кадров в секунду на самой простой картинке. На телефоне мощнее должно быть лучше, но мы ещё не проверяли.", ["Открой эту страницу на телефоне и скачай файл.", "Открой его. Android попросит разрешить браузеру устанавливать приложения: разреши, потом можно выключить обратно.", "Нажми «Установить» и открой RiverD. Версия из Google Play ставится отдельно."])},
         "testers": "<b>Нужны тестировщики с Android:</b> игра в закрытом тесте Google Play, нужны 12 человек на 14 дней.",
         "apk": "Без Google Play: файл APK",
-        "play": ("Android: поставить из Google Play", "В Google Play игра пока в закрытом тесте, поэтому шагов три. Нужен Android 10 или новее и 64-битный телефон. Если Google Play пишет, что игра несовместима, этот телефон пока не поддерживается: напиши нам, какой он.",
-                 ["Вступить в группу", "Принять участие в тесте", "Установить из Google Play"], "Открой эту страницу в Chrome: внутри Telegram, ВКонтакте и других приложений вход в Google часто не срабатывает. Заходи с того аккаунта Google, который стоит в Play Маркете на телефоне. На странице группы нажми «Вступить в группу» и вернись сюда за вторым шагом. На странице теста нажми «Стать тестировщиком» и вернись за третьим: он откроет игру в Google Play, там нажми «Установить». Если Google Play пишет, что игра не найдена, проверь, что во всех трёх шагах один и тот же аккаунт, и попробуй ещё раз через несколько минут. Пожалуйста, не выходи из теста 14 дней: Google откроет игру для всех, когда 12 человек продержатся в нём две недели. Писем группа не шлёт, участники друг друга не видят."),
+        "play": ("Android: поставить из Google Play", "Нажимай по порядку, в Chrome, с аккаунтом Google этого телефона:",
+                 ["Группа: нажми «Вступить»", "Тест: нажми «Стать тестировщиком»", "Google Play: установи игру"],
+                 [("Что-то не получается?", "Внутри Telegram, ВКонтакте и других приложений ссылки не срабатывают: открой эту страницу в Chrome. Google Play пишет, что игра не найдена: во всех трёх шагах нужен один и тот же аккаунт Google, попробуй ещё раз через несколько минут. Пишет, что телефон не подходит: нужен 64-битный телефон с Android 10 или новее, и некоторые из таких тоже не подходят."),
+                  ("Зачем три шага?", "Игра в закрытом тесте. Google откроет её для всех, когда 12 человек пробудут в тесте 14 дней, поэтому, пожалуйста, не выходи из него. Писем группа не шлёт, участники друг друга не видят.")]),
         "terminal": ("Или одной командой. Когда игра уже в «Программах», открой «Терминал», вставь эту строку и нажми Return. Она снимает отметку, которую macOS ставит на скачанные файлы, и только с RiverD. Потом открывай игру как обычно.", "Скопировать", "Скопировано"),
         "more": [("Первый запуск долгий", "В первый раз игра готовит картинку под твою видеокарту. Это может занять несколько минут. Дальше запускается быстрее."),
                  ("Обновление на Windows", "Нажми «Обновить» в меню. Если игра перезапустилась, а версия прежняя, возьми новый архив с этой страницы и распакуй в новую папку. Настройки в любом случае останутся, они лежат отдельно от игры."),
@@ -98,8 +102,8 @@ def url(repo: str, system: str) -> str:
 def buttons(t: dict, repo: str) -> str:
     """One press and the file comes. Then the line under the buttons leads to that system's steps (site.js)."""
     w = WORDS[t["lang"]]
-    gets = "".join(f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
-    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="#install" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p>{f'<p><a href="#install" data-open="install" data-look="android">{w["play"][0]}</a></p>' if ANDROID else ""}</div>'
+    gets = "".join('<a class="button" href="#install" data-open="install" data-look="android">Android<small>Google Play</small></a>' if k == "android" else f'<a class="button" href="{url(repo, k)}" data-system="{k}" aria-label="{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}">{n}<small>{NOW["sizes"][k]} {w["mb"]}</small></a>' for k, n in SYSTEMS)
+    return f'<div class="early"><p><b>{w["menu"]}</b></p><div class="gets">{gets}</div><p aria-live="polite"><a href="#install" data-open="install" data-went="{w["went"]}">{w["how"]}</a></p></div>'
 
 
 def teaser(t: dict, repo: str) -> str:
@@ -115,17 +119,17 @@ def terminal(w: dict) -> str:
 
 def play(w: dict) -> str:
     """Google Play, while the game is in its closed test."""
-    _, why, names, how = w["play"]
-    return (f'<h4>Google Play</h4><p>{e(why)}</p><p class="two">' + " ".join(f'<a class="button" href="{u}" target="_blank" rel="noopener">{i}. {e(n)}</a>' for i, (u, n) in enumerate(zip(PLAY, names), 1))
-            + f'</p><p class="note">{e(how)}</p><h4>{w["apk"]}</h4>')
+    _, lead, names, more = w["play"]
+    return (f'<p>{e(lead)}</p><p class="play">' + " ".join(f'<a class="button" href="{u}" target="_blank" rel="noopener">{i}. {e(n)}</a>' for i, (u, n) in enumerate(zip(PLAY, names), 1))
+            + '</p>' + "".join(f'<details><summary>{e(h)}</summary><p>{e(p)}</p></details>' for h, p in more))
 
 
 def steps(t: dict, repo: str, mail: str) -> str:
     """The window on the first screen: a system to press, its steps, the rest folded away."""
     w = WORDS[t["lang"]]
     kinds = "".join(
-        f'<li data-system="{k}"><h3><button type="button">{n}</button></h3><div>{play(w) if k == "android" else ""}<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>'
+        f'<li data-system="{k}"><h3><button type="button">{n}</button></h3><div>{play(w) + f"<details><summary>{w['apk']}</summary>" if k == "android" else ""}<ol>{"".join(f"<li>{e(s)}</li>" for s in w["systems"][k][1])}</ol>'
         f'{terminal(w) if k == "macos" else ""}<p class="note">{e(w["systems"][k][0])}</p>'
-        f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p></div></li>' for k, n in SYSTEMS)
+        f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>{"</details>" if k == "android" else ""}</div></li>' for k, n in SYSTEMS)
     more = "".join(f'<details><summary>{e(h)}</summary><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p></details>' for h, p in w["more"])
     return f'<h2>{w["how"]}</h2><ul class="systems picks">{kinds}</ul><div class="more">{more}</div><p class="note">{e(w["until"])}</p>'

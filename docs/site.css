@@ -134,7 +134,8 @@ html:not(.js) .turn { display: none; }
 .js .systems > .on > div { display: block; }
 #install .command code { background: #f3dcae; }
 .more { margin-bottom: 1rem; }
-.two { display: flex; flex-wrap: wrap; gap: .5rem; }
+.play { display: grid; gap: .5rem; max-width: 26rem; }
+.play .button { text-align: left; }
 details { border-top: 1px solid rgb(43 20 30 / .3); }
 summary { padding: .5rem 0; font-weight: 600; cursor: pointer; }
 .all { padding: 0 var(--side) 2rem; }
