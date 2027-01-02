@@ -15,6 +15,8 @@ WORDS = {
     "en": {
         "title": "Get the early version", "menu": "Early version for computers", "tab": "Download", "how": "How to install", "went": "Downloading. How to install it on", "button": "Get the early version", "mb": "MB", "get": "Download for",
         "lead": "Drive around the whole city: traffic, police, crashes. It is an early version, so something will break, and not only the cars.",
+        # 0.2.15 only: out with 0.2.16 (#471).
+        "warn": '<b>Version 0.2.15: please do not build a car in the garage.</b> After that the game may not open again; 0.2.16 with the fix is on its way. Already stuck? <a href="https://github.com/Romaxa55/RiverD-public/releases/tag/v0.2.15">How to bring it back</a>. On a phone, leave Motion blur off.',
         "until": "It plays without the internet for 14 days, then asks to connect once. When a newer version is out, the old one asks to be updated; your settings stay.",
         "state": "The early version for Windows, macOS and Linux is out. Android and iPhone come later.",
         "when": "The early version for Windows, macOS and Linux is on riverd.org. There is no date yet for the finished game, Android or iPhone.",
@@ -42,6 +44,7 @@ WORDS = {
     "ru": {
         "title": "Скачать раннюю версию", "menu": "Ранняя версия для компьютера", "tab": "Скачать", "how": "Как установить", "went": "Скачивается. Как установить на", "button": "Скачать раннюю версию", "mb": "МБ", "get": "Скачать для",
         "lead": "Весь город открыт: трафик, полиция, аварии. Версия ранняя, поэтому что-нибудь сломается, и не только машины.",
+        "warn": '<b>Версия 0.2.15: пожалуйста, не собирай машину в гараже.</b> После этого игра может больше не открыться, исправление выйдет в 0.2.16. Уже не открывается? <a href="https://github.com/Romaxa55/RiverD-public/releases/tag/v0.2.15">Как вернуть</a>. На телефоне не включай «Размытие в движении».',
         "until": "Без интернета игра работает 14 дней, потом просит один раз подключиться. Когда выйдет новая версия, старая попросит обновиться, настройки сохранятся.",
         "state": "Вышла ранняя версия для Windows, macOS и Linux. Android и iPhone будут позже.",
         "when": "Ранняя версия для Windows, macOS и Linux лежит на riverd.org/ru/. Даты выхода готовой игры и версий для Android и iPhone пока нет.",
@@ -132,4 +135,5 @@ def steps(t: dict, repo: str, mail: str) -> str:
         f'{terminal(w) if k == "macos" else ""}<p class="note">{e(w["systems"][k][0])}</p>'
         f'<p><a class="button" href="{url(repo, k)}">{w["get"]} {n}, {NOW["sizes"][k]} {w["mb"]}</a></p>{"</details>" if k == "android" else ""}</div></li>' for k, n in SYSTEMS)
     more = "".join(f'<details><summary>{e(h)}</summary><p>{e(p).replace("{mail}", f'<a href="mailto:{mail}">{mail}</a>')}</p></details>' for h, p in w["more"])
-    return f'<h2>{w["how"]}</h2><ul class="systems picks">{kinds}</ul><div class="more">{more}</div><p class="note">{e(w["until"])}</p>'
+    warn = f'<p class="note">{w["warn"]}</p>' if NOW["tag"] == "v0.2.15" else ""
+    return f'<h2>{w["how"]}</h2>{warn}<ul class="systems picks">{kinds}</ul><div class="more">{more}</div><p class="note">{e(w["until"])}</p>'
