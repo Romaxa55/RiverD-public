@@ -5,7 +5,7 @@
 
 <h1 align="center">Miami Beach, the seventies. The key is in the ignition.</h1>
 
-<p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city. In Survival, a mode for one, the police come in waves and your score is the time you hold out.</p>
+<p align="center">RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions and no finish line. You drive alone or online. Besides the free drive there are modes: Survival, where the police come in waves, Derby in an arena, and a Circle that keeps narrowing.</p>
 
 <p align="center">
 <a href="https://riverd.org/#trailer"><img src="docs/img/readme/nav-0-en.png" width="19%" alt="Trailer"></a>
@@ -15,7 +15,7 @@
 <a href="https://riverd.org/#about"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.13/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-android.apk">Android</a></h3>
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
@@ -68,7 +68,7 @@ The real South Beach from open maps, taken back to the seventies. The stories ab
 | Camera | C | Y |
 | Pause | Esc | Start |
 
-On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting.
+On a phone the buttons are on the screen: two big arrows steer. You can switch to two sticks or to tilting.
 
 ## Questions and answers
 
@@ -103,14 +103,14 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 <details>
 <summary><b>Is there multiplayer?</b></summary>
 
-Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
+Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
 
 </details>
 
 <details>
 <summary><b>What are the system requirements?</b></summary>
 
-Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on low-cost phones like the POCO M7 expect about 16 to 20 frames a second with the simplest picture. The download is about 500 MB, about 800 MB for Android.
+Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on low-cost phones like the POCO M7 expect about 18 frames a second, less in a big chase, with the simplest picture. The download is about 500 MB, about 850 MB for Android.
 
 </details>
 

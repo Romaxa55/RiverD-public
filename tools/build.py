@@ -13,7 +13,7 @@ DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
 SITE = "https://riverd.org"
 MAIL = "support@riverd.org"
 INDEXNOW = "d5a223dc84bd130865973fe629de22c1"  # public by design
-UPDATED = "2027-01-01"  # the day the words last changed: the about page, the sitemap, the markup
+UPDATED = "2027-01-02"  # the day the words last changed: the about page, the sitemap, the markup
 REPO = "https://github.com/Romaxa55/RiverD-public"
 TUBE = "https://www.youtube.com/@RiverDGame"
 GROUP = "https://t.me/riverdgame"
@@ -68,7 +68,7 @@ RU = {
     "crash_turn": "Покрути машину", "crash_again": "Ещё удар",
     "keys": "Управление", "how": "Как управлять?", "head": ["", "Клавиатура", "Геймпад"],
     "rows": [("Газ, тормоз, руль", "WASD или стрелки", "Курки, левый стик"), ("Ручник", "Пробел", "A"), ("Пробуксовка", "Shift", "X"), ("Гудок", "H", "RB"), ("Камера", "C", "Y"), ("Пауза", "Esc", "Start")],
-    "phone": "На телефоне кнопки на экране: две большие стрелки поворачивают. Вместо них можно включить стик или наклон.",
+    "phone": "На телефоне кнопки на экране: две большие стрелки поворачивают. Вместо них можно включить два стика или наклон.",
     "menu": [("soon", "Скоро", "Игра ещё делается"), ("trailer", "Трейлер", "Погоня. Всё снято в игре"), ("city", "Город", "Байки с Ocean Drive"),
              ("online", "По сети", "Езда, сифа, коп и беглец"), ("crash", "Краш-тест", "Скорость удара выбираешь ты")],
     "nav": "Меню", "trailer": "Трейлер", "trailer_note": "Всё снято в игре. Музыка из неё же.", "trailer_alt": "Трейлер RiverD: погоня по Майами-Бич",
@@ -105,13 +105,13 @@ RU = {
     ]), "home": "На главную",
     # Plain answers for people and for the assistants people ask: each stands on its own, only what is true today.
     "faq": ("Что такое RiverD", "Обновлено", [
-        ("Что такое RiverD?", "RiverD — игра про свободную езду по Майами-Бич семидесятых: открытый город, трафик, прохожие, полицейские погони и машины, которые мнутся и разваливаются от ударов. Миссий, таймера и финиша нет. Играть можно одному или по сети, до восьми машин в одном городе. В режиме «Выживание», он для одного, полиция идёт волнами, а счёт – сколько ты продержался."),
+        ("Что такое RiverD?", "RiverD — игра про свободную езду по Майами-Бич семидесятых: открытый город, трафик, прохожие, полицейские погони и машины, которые мнутся и разваливаются от ударов. Миссий и финиша нет. Играть можно одному или по сети. Кроме свободной езды есть режимы: «Выживание», где полиция идёт волнами, «Дерби» на арене и сужающийся «Круг»."),
         ("Когда выйдет игра и на чём она пойдёт?", "RiverD ещё делается, даты выхода и цены пока нет, скачать её нельзя. Готовятся версии для Windows, macOS, Linux, Android и iPhone. Ссылки появятся на riverd.org."),
         ("Город настоящий?", "Да, это Саут-Бич, южная часть Майами-Бич, примерно 2 на 4 километра. Улицы взяты из OpenStreetMap, контуры и высоты домов — из открытых данных округа Майами-Дейд, а вид возвращён в семидесятые. В городе 2256 домов, 4013 пальм и 2778 машин у обочин."),
         ("Как ведёт себя полиция?", "Чем больше разрушений, тем больше патрулей. Они таранят, зажимают и ставят блокпосты. Если уйти из виду, тебя ищут там, где видели в последний раз. Можно спрятаться, заглушив мотор, а в мастерской перекрасить машину."),
         ("Что можно сломать?", "Машины мнутся там, куда пришёлся удар, теряют двери и капоты, горят и взрываются. Падают фонарные столбы, провода и пальмы, из сбитых гидрантов бьёт вода."),
-        ("Есть ли игра по сети?", "Да, до восьми человек, три режима. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв. Ещё есть общий город, открытый всегда: «По сети», потом «Играть». В нём восемь мест."),
-        ("Какие системные требования?", "Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогих телефонах вроде POCO M7 жди около 16–20 кадров в секунду на самой простой картинке. Архив весит около 500 МБ, для Android около 800 МБ."),
+        ("Есть ли игра по сети?", "Да, до восьми человек. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Ещё по сети есть «Выживание», «Дерби» и «Круг», для них всем нужна версия 0.2.15. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв. Ещё есть общий город, открытый всегда: «По сети», потом «Играть». В нём восемь мест."),
+        ("Какие системные требования?", "Windows: 64-битная, лучше с видеокартой, которая поддерживает Vulkan. macOS 14 или новее, проверено на Mac с чипом Apple. Linux: 64-битный, проверено на Debian 12. Android 7 или новее, 64-битный ARM: на недорогих телефонах вроде POCO M7 жди около 18 кадров в секунду, в большой погоне меньше, на самой простой картинке. Архив весит около 500 МБ, для Android около 850 МБ."),
         ("Сколько стоит игра?", "За раннюю версию сейчас ничего не просят, рекламы в ней нет. Цены и даты выхода готовой игры пока нет."),
         ("Есть ли в игре миссии или сюжет?", "Нет. Это игра про саму езду: выбираешь улицу и едешь."),
         ("Нужен ли аккаунт?", "Нет, игра не просит регистрации."),
@@ -169,7 +169,7 @@ EN = {
     "crash_turn": "Turn the car", "crash_again": "Hit it again",
     "keys": "Controls", "how": "What are the controls?", "head": ["", "Keyboard", "Gamepad"],
     "rows": [("Throttle, brake, steering", "WASD or arrows", "Triggers, left stick"), ("Handbrake", "Space", "A"), ("Burnout", "Shift", "X"), ("Horn", "H", "RB"), ("Camera", "C", "Y"), ("Pause", "Esc", "Start")],
-    "phone": "On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting.",
+    "phone": "On a phone the buttons are on the screen: two big arrows steer. You can switch to two sticks or to tilting.",
     "menu": [("soon", "Coming soon", "The game is still being made"), ("trailer", "Trailer", "A police chase, all of it filmed in the game"), ("city", "City", "Tall tales from Ocean Drive"),
              ("online", "Multiplayer", "Drive, tag, cop and robber"), ("crash", "Crash test", "You pick the speed")],
     "nav": "Menu", "trailer": "Trailer", "trailer_note": "Everything is filmed in the game. The music is from it too.", "trailer_alt": "RiverD trailer: a chase through Miami Beach",
@@ -205,13 +205,13 @@ EN = {
         ("Questions", f"Write to {MAIL} or in the issues section on GitHub. The link is below."),
     ]), "home": "Home",
     "faq": ("What is RiverD", "Updated", [
-        ("What is RiverD?", "RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions, no timer and no finish line. You drive alone or online, up to eight cars in one city. In Survival, a mode for one, the police come in waves and your score is the time you hold out."),
+        ("What is RiverD?", "RiverD is an open-world driving game set in 1970s Miami Beach, with traffic, pedestrians, police chases and cars that crumple and fall apart where they are hit. There are no missions and no finish line. You drive alone or online. Besides the free drive there are modes: Survival, where the police come in waves, Derby in an arena, and a Circle that keeps narrowing."),
         ("When does it come out, and on what?", "RiverD is still being made: there is no release date or price yet and nothing to download. Versions for Windows, macOS, Linux, Android and iPhone are in the works. The links will appear on riverd.org."),
         ("Is the city real?", "Yes. It is South Beach, the southern part of Miami Beach, about 2 by 4 kilometres. The streets come from OpenStreetMap and the outlines and heights of the buildings from Miami-Dade County open data, taken back to the look of the seventies. The city has 2,256 buildings, 4,013 palms and 2,778 cars parked along the kerbs."),
         ("How do the police work?", "The more you wreck, the more patrol cars come. They ram, box you in and set up roadblocks. Get out of sight and they search where they last saw you. You can hide with the engine off, and a garage can repaint a wanted car."),
         ("What can you destroy?", "Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street poles, wires and palms come down, and broken hydrants shoot water."),
-        ("Is there multiplayer?", "Yes, for up to eight people, in three modes. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places."),
-        ("What are the system requirements?", "Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on low-cost phones like the POCO M7 expect about 16 to 20 frames a second with the simplest picture. The download is about 500 MB, about 800 MB for Android."),
+        ("Is there multiplayer?", "Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it \"it\", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places."),
+        ("What are the system requirements?", "Windows: 64-bit, best with a graphics card that supports Vulkan. macOS 14 or newer, tried on Apple silicon. Linux: 64-bit, tried on Debian 12. Android 7 or newer, 64-bit ARM: on low-cost phones like the POCO M7 expect about 18 frames a second, less in a big chase, with the simplest picture. The download is about 500 MB, about 850 MB for Android."),
         ("How much does it cost?", "Nothing is charged for the early version right now, and it has no ads. There is no price or release date yet for the finished game."),
         ("Are there missions or a story?", "No. The game is about the driving itself: pick a street and go."),
         ("Do I need an account?", "No, the game asks for no registration."),
