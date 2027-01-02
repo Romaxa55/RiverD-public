@@ -15,7 +15,7 @@
 <a href="https://riverd.org/#about"><img src="docs/img/readme/nav-4-en.png" width="19%" alt="Questions"></a>
 </p>
 
-<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Get the early version: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-android.apk">Android</a></h3>
 
 <p align="center">The early version for Windows, macOS, Linux and Android is out. iPhone comes later. <a href="https://riverd.org/#install">How to install</a></p>
 
@@ -68,7 +68,7 @@ The real South Beach from open maps, taken back to the seventies. The stories ab
 | Camera | C | Y |
 | Pause | Esc | Start |
 
-On a phone the buttons are on the screen: two big arrows steer. You can switch to two sticks or to tilting.
+On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting, use buttons or a second stick for the gas, and set how sensitive each is.
 
 ## Questions and answers
 
@@ -103,7 +103,7 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 <details>
 <summary><b>Is there multiplayer?</b></summary>
 
-Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
+Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 or newer on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
 
 </details>
 

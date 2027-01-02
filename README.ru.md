@@ -15,7 +15,7 @@
 <a href="https://riverd.org/ru/#about"><img src="docs/img/readme/nav-4-ru.png" width="19%" alt="Вопросы"></a>
 </p>
 
-<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.15/RiverD-android.apk">Android</a></h3>
+<h3 align="center">Скачать раннюю версию: <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-windows.zip">Windows</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-macos.dmg">macOS</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-linux.zip">Linux</a> · <a href="https://github.com/Romaxa55/RiverD-public/releases/download/v0.2.16/RiverD-android.apk">Android</a></h3>
 
 <p align="center">Вышла ранняя версия для Windows, macOS, Linux и Android. iPhone будет позже. <a href="https://riverd.org/ru/#install">Как установить</a></p>
 
@@ -68,7 +68,7 @@
 | Камера | C | Y |
 | Пауза | Esc | Start |
 
-На телефоне кнопки на экране: две большие стрелки поворачивают. Вместо них можно включить два стика или наклон.
+На телефоне кнопки на экране: две большие стрелки поворачивают. Вместо них можно включить стик или наклон, газ – кнопками или вторым стиком, и настроить чувствительность.
 
 ## Вопросы и ответы
 
@@ -103,7 +103,7 @@
 <details>
 <summary><b>Есть ли игра по сети?</b></summary>
 
-Да, до восьми человек. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Ещё по сети есть «Выживание», «Дерби» и «Круг», для них всем нужна версия 0.2.15. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв. Ещё есть общий город, открытый всегда: «По сети», потом «Играть». В нём восемь мест.
+Да, до восьми человек. «Езда» — без правил. «Сифа» — салки на машинах: ударил другого, и водит он; побеждает тот, кто дольше не водил. «Коп и беглец» — один на патрульной машине ловит остальных; побеждает тот, кто дольше был на свободе. Ещё по сети есть «Выживание», «Дерби» и «Круг», для них всем нужна версия 0.2.15 или новее. Телефоны и компьютеры играют вместе. Играть можно по домашнему Wi-Fi и через интернет: друзья находят игру в списке или вводят код из пяти букв. Ещё есть общий город, открытый всегда: «По сети», потом «Играть». В нём восемь мест.
 
 </details>
 

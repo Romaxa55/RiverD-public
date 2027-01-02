@@ -40,7 +40,7 @@ Cars crumple where they were hit, lose doors and hoods, burn and blow up. Street
 
 ### Is there multiplayer?
 
-Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
+Yes, for up to eight people. Drive has no rules. In Tag you bump another car to make it "it", and whoever stays clean the longest wins. In Cop and Robber one patrol car hunts everybody else, and whoever stays free the longest wins. Survival, Derby and Circle work online too, with 0.2.15 or newer on every device. Phones and computers play together. You can play over home Wi-Fi or over the internet: friends find the game in a list or type in a five-letter code. There is also a shared city that is always open: press Online, then Play. It has eight places.
 
 ### What are the system requirements?
 
@@ -81,4 +81,4 @@ No. riverd.com makes instruments for skin analysis and riverd.app is booking sof
 | Camera | C | Y |
 | Pause | Esc | Start |
 
-On a phone the buttons are on the screen: two big arrows steer. You can switch to two sticks or to tilting.
+On a phone the buttons are on the screen: two big arrows steer. You can switch to a stick or to tilting, use buttons or a second stick for the gas, and set how sensitive each is.
